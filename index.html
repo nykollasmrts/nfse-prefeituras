@@ -51,6 +51,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 .novbox{background:var(--card);border:2px solid var(--hot);border-radius:14px;padding:16px 18px}.novbox h2 small{font:400 13px Inter,sans-serif;color:var(--mute);margin-left:8px}#novs{display:grid;gap:8px;margin-top:10px}
 .nvi{display:block;text-decoration:none;padding:8px 10px;background:var(--card2);border-radius:8px;font-size:15px}.nvi:hover{outline:1px solid var(--hot)}
 .nv{display:inline-block;background:var(--hot);color:#fff;font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:2px}.cnv{font-size:12px;font-weight:700;background:var(--hot);color:#fff;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.guia-btn{display:flex;align-items:center;min-height:52px;padding:12px 18px;border-radius:12px;background:var(--warn);color:#111418;font-weight:700;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-size:17px}
 .gen{background:var(--card);border-top:1px solid var(--line);margin-top:28px}
 .gen ul{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px 28px}
 .gen li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -68,6 +69,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
  </div>
 </header>
 <section class="band" style="padding-top:8px;padding-bottom:8px"><div class="wrap novbox"><h2>Novidades <small>últimos 7 dias · verificado em <span data-atual>10/12/2026</span></small></h2><div id="novs"></div></div></section>
+<section class="band" style="padding-top:0;padding-bottom:8px"><div class="wrap"><a class="guia-btn" href="#notas">🧾 Guia: como emitir cada nota (obra, loteamento, corretagem, publicidade) →</a></div></section>
 <div class="bar"><div class="in" id="filtros"><span class="lbl">Filtrar:</span></div></div>
 <main class="band" style="padding-top:20px">
  <div class="grid" id="grid">
@@ -364,11 +366,69 @@ document.getElementById('fichas').innerHTML=CID.map(c=>`<section class="band fic
  <div class="blk up"><h2>Atualizações recentes <small>verificado em <span data-atual>${ATUAL}</span></small></h2>${(UP[c.id]||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)).map(i=>item(Object.assign({},i,{lei:dbr(i.d)+' · '+i.lei}))).join('')||'<p class="gaptxt">Nenhuma novidade encontrada.</p>'}</div>
  <div class="blk pz"><h2>⏱ Prazos da prefeitura com a empresa</h2>${(PZ[c.id]||[]).map(item).join('')||'<p class="gaptxt">Prazo legal de vencimento do ISS e de entrega da declaração não localizado em norma on-line. Os dias abaixo são do seu controle interno.</p>'}</div>
  <div class="meus">${c.meus.map(m=>`<div><small>${esc(m[0])}</small><b>${esc(m[1])}</b></div>`).join('')}</div>
- ${BL.map(([t,cls,tit])=>{const its=c.it.filter(i=>i.t===t);const b=its.length?`<div class="blk ${cls}"><h2>${tit}</h2>${its.map(item).join('')}</div>`:'';return t!=='base'?b:b+`<div class="blk obra"><h2>🏗 Leis-base: construção, incorporação e loteamento</h2><p class="obi">Regras desta prefeitura</p>${(OB[c.id]||[]).map(item).join('')}${OBGAP[c.id]?`<p class="gaptxt">${esc(OBGAP[c.id])}</p>`:''}<details class="nat"><summary>Regras nacionais que valem aqui (${NAT.length})</summary>${NAT.map(item).join('')}</details></div>`}).join('')}
+ ${BL.map(([t,cls,tit])=>{const its=c.it.filter(i=>i.t===t);const b=its.length?`<div class="blk ${cls}"><h2>${tit}</h2>${its.map(item).join('')}</div>`:'';return t!=='base'?b:b+`<div class="blk obra"><h2>🏗 Leis-base: construção, incorporação e loteamento</h2><p class="obi">Regras desta prefeitura · <a href="#notas">ver o guia de como emitir cada nota →</a></p>${(OB[c.id]||[]).map(item).join('')}${OBGAP[c.id]?`<p class="gaptxt">${esc(OBGAP[c.id])}</p>`:''}<details class="nat"><summary>Regras nacionais que valem aqui (${NAT.length})</summary>${NAT.map(item).join('')}</details></div>`}).join('')}
  <div class="blk gap"><h2>Não localizado</h2><p class="gaptxt">${esc(c.gap)}</p></div>
 </section>`).join('');
 };
 window.__desenha();
+}
+</script>
+
+<!-- ===================== GUIA DE NOTAS ===================== -->
+<style>
+.gn-intro{color:var(--mute);max-width:75ch;margin:8px 0 14px}
+.gn-filt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.gn{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.gn[data-g=com]{border-left-color:var(--nat)}.gn[data-g=pub]{border-left-color:var(--hot)}.gn[data-g=venda]{border-left-color:var(--ok)}
+.gn h3{font-size:19px;margin-bottom:2px}.gn .cod{font-family:"Space Grotesk",sans-serif;color:var(--warn);font-weight:700;margin-right:6px}
+.gn .ex{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.gn dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:7px 14px;margin:0}
+.gn dt{font-size:13px;color:var(--mute);font-weight:600;padding-top:2px}.gn dd{margin:0;font-size:15px}
+.gn .fts{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.sim{color:var(--no);font-weight:700}.nao{color:var(--ok);font-weight:700}
+@media(max-width:560px){.gn dl{grid-template-columns:1fr;gap:2px}.gn dd{margin-bottom:8px}}
+</style>
+<section class="band ficha hide" data-city="notas" data-s="pro">
+ <a class="back" href="#">← Todas as prefeituras</a>
+ <div class="fh"><h1>Guia: como emitir cada nota</h1></div>
+ <p class="sum gn-intro">Todos os serviços ligados a incorporação, construção, loteamento, comercialização e publicidade. Para cada um: o código da LC 116, em qual cidade o ISS é devido, se quem contrata retém o ISS e o INSS, se há dedução de materiais e o que precisa constar na nota. A lei de cada cidade pode acrescentar regras: veja também a ficha da prefeitura.</p>
+ <div class="gn-filt" id="gnf"></div>
+ <div id="gnl"></div>
+</section>
+<script>
+{
+const L116='https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm';
+const INSS={u:'https://tce.sp.gov.br/sites/default/files/publicacoes/IN%20RFB%20%C2%A0N%C2%BA%C2%A02110%20%C2%A0-%C2%A0%202022.pdf',f:'IN RFB 2.110/2022, arts. 110 a 114',of:1};
+const LEI={u:L116,f:'LC 116/2003, arts. 3º, 6º e 7º',of:1};
+const GN=[
+ {g:'obra',cod:'7.02',nome:'Execução de obra (empreitada ou subempreitada)',ex:'Construir casas e prédios, infraestrutura do loteamento (rede de água e esgoto, drenagem, pavimentação, meio-fio), obras elétricas e hidráulicas.',local:'Na cidade onde está a obra.',iss:'<span class="sim">Sim.</span> A empresa que contrata (pessoa jurídica) retém o ISS.',inss:'<span class="sim">Sim, 11%</span> quando contratado por empreitada parcial ou cessão de mão de obra. Na empreitada total, quem executa inscreve a obra no CNO e responde por ela.',ded:'Só materiais produzidos pelo prestador fora do canteiro e vendidos com ICMS (posição do STJ). Material comprado de terceiros não sai da base.',nota:'Endereço da obra, número de cadastro da obra na prefeitura (SGISS em Goiânia, Cadastro de Obras em SP), CNO, contrato e período de medição. Em Goiânia, uma nota por obra.',fts:[LEI,INSS,{u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/dc_20250825_000002824_ane_000000005.pdf',f:'IN 19/2025 Goiânia, art. 4º',of:1}]},
+ {g:'obra',cod:'7.05',nome:'Reparação, conservação e reforma',ex:'Reformas em unidades, stand de vendas, áreas comuns e manutenção predial.',local:'Na cidade onde está o imóvel.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'<span class="sim">Sim, 11%</span> quando houver empreitada ou cessão de mão de obra.',ded:'Mesma regra do 7.02: só material produzido pelo prestador fora da obra, com ICMS.',nota:'Endereço do imóvel, cadastro da obra quando a prefeitura exigir, contrato e medição.',fts:[LEI,INSS]},
+ {g:'obra',cod:'7.04',nome:'Demolição',ex:'Demolir construções antigas no terreno antes de lançar o empreendimento.',local:'Na cidade da demolição.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'<span class="sim">Sim, 11%</span> quando houver empreitada ou cessão de mão de obra.',ded:'Não há dedução de materiais.',nota:'Endereço do imóvel e contrato.',fts:[LEI,INSS]},
+ {g:'obra',cod:'7.09',nome:'Coleta e remoção de entulho e resíduos',ex:'Caçambas e retirada de entulho do canteiro.',local:'Na cidade onde o serviço é feito.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'Pode haver retenção de 11% se for por cessão de mão de obra. Confira o enquadramento.',ded:'Não há dedução de materiais.',nota:'Endereço da obra e período.',fts:[LEI,INSS]},
+ {g:'obra',cod:'7.10',nome:'Limpeza e manutenção (terrenos, vias, áreas)',ex:'Limpeza de lotes, roçagem, limpeza das ruas do loteamento.',local:'Na cidade onde o serviço é feito.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'<span class="sim">Sim, 11%</span> quando for por cessão de mão de obra ou empreitada.',ded:'Não há dedução de materiais.',nota:'Endereço ou área do loteamento e período.',fts:[LEI,INSS]},
+ {g:'obra',cod:'7.16 e 7.17',nome:'Florestamento, semeadura e contenção de encostas',ex:'Plantio e recuperação de áreas verdes e taludes; escoramento e contenção de encostas.',local:'Na cidade onde o serviço é feito.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'Confira se é empreitada ou cessão de mão de obra (aí são 11%).',ded:'Não há dedução de materiais.',nota:'Local do serviço e contrato.',fts:[LEI,INSS]},
+ {g:'obra',cod:'7.19',nome:'Acompanhamento e fiscalização de obras',ex:'Engenheiro ou empresa que fiscaliza a execução e as medições.',local:'Na cidade onde está a obra.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'Em regra não é empreitada de obra. Confira o contrato.',ded:'Não há dedução de materiais.',nota:'Endereço da obra e período.',fts:[LEI]},
+ {g:'obra',cod:'3.05',nome:'Cessão de andaimes, palcos e coberturas',ex:'Aluguel de andaimes e estruturas para a obra ou para o evento de lançamento.',local:'Na cidade onde a estrutura é montada.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'Só se houver mão de obra cedida junto.',ded:'Não há.',nota:'Local de montagem e período.',fts:[LEI]},
+ {g:'obra',cod:'7.01 e 7.03',nome:'Engenharia, arquitetura, urbanismo e projetos',ex:'Projeto urbanístico do loteamento, projetos arquitetônico, estrutural e complementares, estudos de viabilidade.',local:'Na cidade do estabelecimento do prestador (regra geral).',iss:'<span class="nao">Não</span> pela lei nacional (não está no art. 6º). A lei da cidade pode exigir: confira a ficha.',inss:'Em regra não.',ded:'Não há.',nota:'Descrição do projeto e do empreendimento.',fts:[LEI]},
+ {g:'obra',cod:'7.20',nome:'Topografia, aerofotogrametria e cartografia',ex:'Levantamento topográfico do terreno, georreferenciamento, voo de drone.',local:'Na cidade do estabelecimento do prestador (regra geral).',iss:'<span class="nao">Não</span> pela lei nacional. Confira a lei da cidade.',inss:'Em regra não.',ded:'Não há.',nota:'Área ou gleba levantada.',fts:[LEI]},
+ {g:'obra',cod:'11.02',nome:'Vigilância e segurança',ex:'Vigilância do canteiro de obras ou do stand de vendas.',local:'Na cidade onde estão os bens vigiados.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'<span class="sim">Sim, 11%</span> (cessão de mão de obra).',ded:'Não há.',nota:'Local vigiado e período.',fts:[LEI,INSS]},
+ {g:'obra',cod:'17.05',nome:'Fornecimento de mão de obra',ex:'Trabalhador temporário ou terceirizado cedido para a obra.',local:'Na cidade do estabelecimento do tomador.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'<span class="sim">Sim, 11%</span>.',ded:'Não há.',nota:'Local, período e quantidade de pessoas.',fts:[LEI,INSS]},
+ {g:'com',cod:'10.05',nome:'Corretagem e intermediação de imóveis',ex:'Comissão de imobiliária ou corretor na venda de lotes e unidades.',local:'Na cidade do estabelecimento do corretor ou imobiliária.',iss:'<span class="nao">Não</span> pela lei nacional (não está no art. 6º). Algumas cidades exigem: confira a ficha.',inss:'Não. Corretor pessoa física (autônomo) segue outras regras.',ded:'Não há.',nota:'A nota é sobre o valor da comissão, não sobre o preço do imóvel. Identifique o imóvel ou lote vendido. Em SP há solução de consulta sobre o momento de emitir a nota.',fts:[LEI,{u:'https://capital.sp.gov.br/documents/d/fazenda/sc-15-2025-pdf',f:'SP: Solução de Consulta 15/2025',of:1}]},
+ {g:'com',cod:'17.10',nome:'Organização de feiras e eventos',ex:'Evento de lançamento do empreendimento, feira imobiliária, stand em exposição.',local:'Na cidade onde o evento acontece.',iss:'<span class="sim">Sim.</span> O tomador retém.',inss:'Só se houver cessão de mão de obra.',ded:'Não há.',nota:'Nome, local e data do evento.',fts:[LEI]},
+ {g:'pub',cod:'17.06',nome:'Propaganda e publicidade',ex:'Agência que cria a campanha de lançamento, planeja mídia, cria peças e textos.',local:'Na cidade do estabelecimento da agência.',iss:'<span class="nao">Não</span> pela lei nacional. Confira a lei da cidade.',inss:'Não.',ded:'Não há.',nota:'Campanha e período. Se a agência repassar custo de veiculação, ele deve vir separado.',fts:[LEI]},
+ {g:'pub',cod:'17.25',nome:'Inserção de propaganda em qualquer meio',ex:'Outdoor, painéis, placas em mídia exterior, anúncios na internet (exceto jornal, revista, rádio e TV aberta).',local:'Na cidade do estabelecimento do prestador.',iss:'<span class="nao">Não</span> pela lei nacional.',inss:'Não.',ded:'Não há.',nota:'A nota é de serviço (ISS), não de ICMS: o STF confirmou que esse serviço paga ISS.',fts:[LEI,{u:'https://legis.senado.leg.br/norma/35564899',f:'STF, ADI 6.034',of:1}]},
+ {g:'pub',cod:'23.01',nome:'Programação visual e design gráfico',ex:'Identidade visual do empreendimento, logotipo, layout de folders e placas.',local:'Na cidade do estabelecimento do prestador.',iss:'<span class="nao">Não</span> pela lei nacional.',inss:'Não.',ded:'Não há.',nota:'Descrição das peças criadas.',fts:[LEI]},
+ {g:'venda',cod:'—',nome:'Venda do lote ou da unidade',ex:'O contrato de compra e venda com o cliente.',local:'Não é serviço: não tem ISS nem NFS-e.',iss:'Não se aplica.',inss:'Não se aplica.',ded:'Não se aplica.',nota:'Não emite NFS-e. Com a reforma, a venda de imóvel decorrente de incorporação ou loteamento passa a ter IBS/CBS no regime específico de imóveis.',fts:[LEI,{u:'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm',f:'LC 214/2025, arts. 251 e 252',of:1}]}
+];
+const G={todos:'Todos',obra:'Obra e loteamento',com:'Comercialização',pub:'Publicidade',venda:'Venda'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let gf='todos';
+function desenha(){
+ document.getElementById('gnf').innerHTML=Object.entries(G).map(([k,t])=>`<button type="button" class="f" data-g="${k}" aria-pressed="${gf===k}">${t}</button>`).join('');
+ document.getElementById('gnl').innerHTML=GN.filter(x=>gf==='todos'||x.g===gf).map(x=>`<article class="gn" data-g="${x.g}"><h3><span class="cod">${esc(x.cod)}</span>${esc(x.nome)}</h3><p class="ex">${esc(x.ex)}</p><dl><dt>ISS é devido em</dt><dd>${esc(x.local)}</dd><dt>Tomador retém ISS?</dt><dd>${x.iss}</dd><dt>Retenção de INSS</dt><dd>${x.inss}</dd><dt>Dedução de materiais</dt><dd>${esc(x.ded)}</dd><dt>O que pôr na nota</dt><dd>${esc(x.nota)}</dd></dl><div class="fts">${x.fts.map(f=>`<a class="src ${f.of?'of':'sec'}" href="${esc(f.u)}">${esc(f.f)} ↗</a>`).join('')}</div></article>`).join('');
+}
+document.getElementById('gnf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gf=b.dataset.g;desenha()}});
+desenha();
 }
 </script>
 
@@ -390,7 +450,7 @@ window.__desenha();
  const PRE=['Prioridade','Conferir com a prefeitura','Atenção','Em dia'];
  function ligaFichas(){
  fichas.forEach(f=>{
-  const id=f.dataset.city;
+  const id=f.dataset.city;if(id==='notas'||f.querySelector('.catbox'))return;
   const box=document.createElement('div');box.className='catbox';
   const lab=document.createElement('label');lab.htmlFor='cat-'+id;lab.textContent='Minha categoria:';
   const inp=document.createElement('input');inp.id='cat-'+id;inp.setAttribute('list','cats');inp.placeholder='Digite e clique em Salvar';inp.value=cats[id]||'';
