@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFS-e nas 9 prefeituras</title>
+<meta name="claude:search" content="Guia de emissão de Nota Fiscal de Serviço Eletrônica (NFS-e) em nove prefeituras de Goiás e São Paulo. A tela inicial mostra um cartão por cidade; ao clicar, abre a página da prefeitura com leis-base, o que pode, o que não pode, retenção, prazos e o link da fonte de cada regra. Dá para dar uma categoria própria a cada cidade e filtrar. Visual escuro, como um painel de consulta fiscal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, de consulta rápida, para iniciante em fiscal.
+   IDEA: fichário: capa com as 9 abas; cada aba abre a ficha completa da prefeitura.
+   PICTURE: a grade de cartões coloridos pela situação de cada cidade.
+   COLOUR and TYPE: grafite #111418, cartões #1a1f25, texto claro, rosa #ff2e7e de acento; Space Grotesk + Inter.
+   LAYOUT: capa (título, filtros, cartões, regras nacionais) e página da cidade (voltar, resumo, blocos). */
+:root{color-scheme:dark;--bg:#111418;--card:#1a1f25;--card2:#222830;--ink:#eceae6;--mute:#9aa3ad;--line:#2c333c;--hot:#ff2e7e;--ok:#4fd1a1;--no:#ff7aa8;--warn:#f2c14e;--nat:#7fb6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.5vw,46px)}h2{font-size:22px}h3{font-size:20px}
+a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.src{font-size:13px;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap;margin-right:8px}
+.src:hover{color:var(--ink);border-color:var(--ink)}.src.of::before{content:"● ";color:var(--ok)}.src.sec::before{content:"○ ";color:var(--mute)}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<div id="capa">
+<style>
+.lede{color:var(--mute);max-width:70ch;margin:12px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{border-bottom:1px solid var(--line)}
+.bar .in{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.f{font:600 14px Inter,sans-serif;padding:8px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl{font-size:13px;color:var(--mute);margin-right:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;max-width:1240px;margin:0 auto}
+.c{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--nat);border-radius:14px;padding:18px;text-decoration:none;min-height:170px;transition:transform .15s,border-color .15s}
+.c:hover{transform:translateY(-2px);border-color:var(--mute)}
+.c[data-s=nac]{border-top-color:var(--ok)}.c[data-s=mig]{border-top-color:var(--warn)}
+.c .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.c .uf{font-size:13px;color:var(--mute)}
+.c p{margin:0;font-size:14px;color:var(--mute)}
+.c .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--ink)}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--hot);color:#fff;white-space:nowrap;align-self:flex-start}
+.novbox{background:var(--card);border:2px solid var(--hot);border-radius:14px;padding:16px 18px}.novbox h2 small{font:400 13px Inter,sans-serif;color:var(--mute);margin-left:8px}#novs{display:grid;gap:8px;margin-top:10px}
+.nvi{display:block;text-decoration:none;padding:8px 10px;background:var(--card2);border-radius:8px;font-size:15px}.nvi:hover{outline:1px solid var(--hot)}
+.nv{display:inline-block;background:var(--hot);color:#fff;font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:2px}.cnv{font-size:12px;font-weight:700;background:var(--hot);color:#fff;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.gen{background:var(--card);border-top:1px solid var(--line);margin-top:28px}
+.gen ul{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px 28px}
+.gen li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.foot{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<header class="band" style="padding-bottom:12px">
+ <div class="wrap">
+  <h1>NFS-e nas 9 prefeituras</h1>
+  <p class="lede">Clique numa cidade para abrir a ficha completa: leis, o que pode, o que não pode, retenção e prazos, com a fonte de cada regra. <span style="color:var(--ok)">●</span> fonte oficial · ○ fonte secundária. Consulta de 10/12/2026.</p>
+  <div class="legend">
+   <span><i class="dot" style="background:var(--ok)"></i>Já 100% no Emissor Nacional</span>
+   <span><i class="dot" style="background:var(--warn)"></i>Migra em jan/2027</span>
+   <span><i class="dot" style="background:var(--nat)"></i>Sistema próprio (Simples e MEI no Nacional)</span>
+  </div>
+ </div>
+</header>
+<section class="band" style="padding-top:8px;padding-bottom:8px"><div class="wrap novbox"><h2>Novidades <small>últimos 7 dias · verificado em <span data-atual>10/12/2026</span></small></h2><div id="novs"></div></div></section>
+<div class="bar"><div class="in" id="filtros"><span class="lbl">Filtrar:</span></div></div>
+<main class="band" style="padding-top:20px">
+ <div class="grid" id="grid">
+  <a class="c" data-s="nac" data-id="goiania" href="#goiania"><div class="top"><h3>Goiânia</h3><span class="uf">GO</span></div><p>SGISS integrado ao nacional. Cancela em 45 dias, substitui em 90.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="nac" data-id="aparecida" href="#aparecida"><div class="top"><h3>Aparecida de Goiânia</h3><span class="uf">GO</span></div><p>Portal Nacional para todos desde 01/11/2026.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="sao-paulo" href="#sao-paulo"><div class="top"><h3>São Paulo</h3><span class="uf">SP</span></div><p>Sistema municipal; Simples e MEI no Nacional. Atenção à NFTS.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="mig" data-id="rio-verde" href="#rio-verde"><div class="top"><h3>Rio Verde</h3><span class="uf">GO</span></div><p>Portal Nacional exclusivo a partir de 01/01/2027.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="trindade" href="#trindade"><div class="top"><h3>Trindade</h3><span class="uf">GO</span></div><p>Sistema municipal. ISS retido vence dia 15 do mês seguinte.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="silvania" href="#silvania"><div class="top"><h3>Silvânia</h3><span class="uf">GO</span></div><p>Sistema municipal; código tributário em revisão.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="mig" data-id="mineiros" href="#mineiros"><div class="top"><h3>Mineiros</h3><span class="uf">GO</span></div><p>GISS Online até 2026; Portal Nacional a partir de jan/2027.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="cacapava" href="#cacapava"><div class="top"><h3>Caçapava</h3><span class="uf">SP</span></div><p>Sistema municipal; pouca norma oficial on-line.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="senador-canedo" href="#senador-canedo"><div class="top"><h3>Senador Canedo</h3><span class="uf">GO</span></div><p>Emissor local no padrão nacional; um item por nota.</p><span class="go">Abrir ficha →</span></a>
+ </div>
+ <p id="vazio" class="hide" style="max-width:1240px;margin:16px auto;color:var(--mute)">Nenhuma prefeitura nessa categoria.</p>
+</main>
+<section class="band gen">
+ <div class="wrap">
+  <h2>Regras nacionais (valem nas 9)</h2>
+  <ul>
+   <li>Desde 01/01/2026 toda prefeitura usa o padrão nacional ou compartilha as notas com ele. <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">LC 214/2025, art. 62 ↗</a></li>
+   <li>Nota emitida não se altera: só cancela ou substitui, e não dá para desfazer. Fora do prazo, existe o pedido de análise fiscal. <a class="src of" href="https://www.gov.br/nfse/pt-br/biblioteca/portarias-e-resolucoes-cgnfs-e/resolucaocgnfsen330082023.pdf">Res. CGNFS-e 3/2023 ↗</a></li>
+   <li>Simples (ME/EPP) só no Emissor Nacional desde 01/11/2026. <a class="src of" href="https://economia.df.gov.br/documents/d/seec/resol-cgsn-n-191-2026-pdf">Res. CGSN 191/2026 ↗</a></li>
+   <li>Competência até 31/10/2026 (retroativa) ainda sai no sistema da prefeitura. <a class="src of" href="https://www.gov.br/nfse/pt-br/noticias/nfs-e-informa-diretrizes-sobre-a-obrigatoriedade-da-emissao-da-nfs-e-nacional-para-optantes-do-simples-nacional">Portal NFS-e ↗</a></li>
+   <li>MEI no Emissor Nacional desde 01/09/2023. <a class="src of" href="https://prefeitura.sp.gov.br/fazenda/w/noticias/34060">Prefeitura SP ↗</a></li>
+   <li>IBS/CBS para o Simples só a partir de 01/01/2027. <a class="src sec" href="https://www.legisweb.com.br/noticia/?id=34185">LegisWeb ↗</a></li>
+   <li>ISS: alíquota de 2% a 5%; o tomador retém nos itens do art. 6º (ex.: 3.05, 7.02, 7.05, 11.02, 17.05). <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm">LC 116/2003 ↗</a></li>
+  </ul>
+  <p class="foot">Guia de estudo, não parecer jurídico. Antes de cancelar ou deixar de reter, abra a fonte e confirme com a prefeitura. Suas categorias ficam salvas só neste navegador.</p>
+ </div>
+</section>
+</div>
+
+<!-- ===================== FICHAS ===================== -->
+<style>
+.ficha{max-width:1000px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:14px}
+.fh{margin:22px 0 6px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.fh .uf{color:var(--mute);font-size:15px}
+.sit{display:inline-block;margin:8px 0 6px;font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--card2);border-left:4px solid var(--nat)}
+.ficha[data-s=nac] .sit{border-color:var(--ok)}.ficha[data-s=mig] .sit{border-color:var(--warn)}
+.ficha .sum{color:var(--mute);max-width:70ch;margin:8px 0 14px}
+.meus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:18px}
+.meus div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.meus small{display:block;color:var(--mute);font-size:13px}.meus b{font-family:"Space Grotesk",sans-serif;font-size:20px;white-space:nowrap}
+.blk{margin-bottom:22px}
+.blk>h2{font-size:18px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.blk.ok>h2{color:var(--ok);border-color:var(--ok)}.blk.no>h2{color:var(--no);border-color:var(--no)}.blk.gap>h2{color:var(--warn);border-color:var(--warn)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 14px}
+.it dt{font-size:13px;color:var(--mute);font-weight:600;padding-top:2px}
+.it dd{margin:0}
+.it .lei{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px}
+.it .src{white-space:normal;font-size:14px}
+.blk.ok .it{border-left:4px solid var(--ok)}.blk.no .it{border-left:4px solid var(--no)}
+.blk.up>h2{color:var(--hot);border-color:var(--hot)}.blk.up>h2 small{font:400 13px Inter,sans-serif;color:var(--mute);margin-left:8px}.blk.up .it{border-left:4px solid var(--hot)}
+.blk.pz>h2{color:var(--nat);border-color:var(--nat)}.blk.pz .it{border-left:4px solid var(--nat)}
+.blk.obra>h2{color:var(--warn);border-color:var(--warn)}.blk.obra .it{border-left:4px solid var(--warn)}.obi{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:600}
+.nat{margin-top:12px}.nat summary{cursor:pointer;font-weight:600;padding:12px 14px;background:var(--card2);border-radius:10px;min-height:44px;margin-bottom:10px}
+.nv{display:inline-block;background:var(--hot);color:#fff;font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:6px;margin-right:4px;vertical-align:2px}.it.novo{box-shadow:0 0 0 2px var(--hot)}
+.gaptxt{background:var(--card2);border-radius:10px;padding:12px 14px;margin:0;color:var(--warn)}
+.catbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:4px 0 18px;display:grid;gap:10px}
+.catbox .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pres{display:flex;flex-wrap:wrap;gap:6px}.pres .f{font-size:13px;min-height:36px;padding:6px 12px}
+.sv{background:var(--hot)!important;border-color:var(--hot)!important;color:#fff!important}.msg{font-size:14px;color:var(--ok);min-height:1em}.tag.big{font-size:14px;padding:4px 12px}
+.catbox label{font-size:14px;color:var(--mute)}
+.catbox input{font:16px Inter,sans-serif;padding:8px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);width:min(100%,280px)}
+@media(max-width:560px){.it{grid-template-columns:1fr;gap:2px}.it dd{margin-bottom:8px}}
+</style>
+<div id="fichas"></div>
+<script>
+{
+/* t: tipo do bloco (base = leis-base, ok = pode, no = não pode, ret = retenção/outros)
+   lei: a norma e o artigo · res: resumo em palavras simples · u: link · f: nome da fonte · of: fonte oficial? */
+const LG='https://www.legisweb.com.br/legislacao/?id=';
+const CID=[
+{id:'goiania',nome:'Goiânia',uf:'GO',s:'nac',sit:'SGISS integrado ao ambiente nacional · sem emissor próprio da prefeitura desde 01/10/2025',
+ sum:'É a regra mais detalhada das nove: em 2026 vieram prazos fixos para cancelar e substituir.',
+ meus:[['Seu vencimento REST','dia 15'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
+ it:[
+ {t:'base',lei:'Lei 5.040/1975 (Código Tributário Municipal)',res:'É a lei que cria e regula o ISS em Goiânia: quem paga, sobre quais serviços e com qual alíquota.',u:LG+'175061',f:'LegisWeb'},
+ {t:'base',lei:'Decreto 2.824/2025',res:'Cria o SGISS, o sistema que gerencia o ISS, e regula a NFS-e, a nota avulsa (NFSA-e), o RPS e as declarações eletrônicas.',u:LG+'482679',f:'LegisWeb'},
+ {t:'base',lei:'Instrução Normativa SMF 16/2025',res:'Explica como cancelar, substituir e corrigir uma NFS-e dentro do SGISS.',u:LG+'484026',f:'LegisWeb'},
+ {t:'base',lei:'Instrução Normativa SMF 2/2026',res:'Fixa os prazos para cancelar e substituir notas no ambiente nacional. Publicada no Diário Oficial de Goiânia em 06/02/2026.',u:LG+'490509',f:'LegisWeb'},
+ {t:'ok',lei:'IN SMF 2/2026, art. 3º',res:'Você pode cancelar a nota em até 45 dias contados da emissão, qualquer que seja o valor.',u:LG+'490509',f:'LegisWeb'},
+ {t:'ok',lei:'IN SMF 2/2026, art. 4º',res:'Você pode substituir a nota (cancelar e emitir outra no lugar) em até 90 dias contados da emissão da nota original.',u:LG+'490509',f:'LegisWeb'},
+ {t:'ok',lei:'IN SMF 2/2026, art. 3º §4º e art. 7º',res:'Passado o prazo, dá para fazer um pedido administrativo à Prefeitura. Ele só ajusta os efeitos fiscais internos; a nota continua valendo no ambiente nacional.',u:LG+'490509',f:'LegisWeb'},
+ {t:'ok',lei:'Decreto 2.824/2025',res:'Você pode emitir RPS (recibo provisório), mas ele tem de virar NFS-e até o 5º dia seguinte à emissão.',u:LG+'482679',f:'LegisWeb'},
+ {t:'no',lei:'IN SMF 2/2026, art. 3º §2º',res:'Não dá para cancelar uma nota em que o tomador do serviço não está identificado.',u:LG+'490509',f:'LegisWeb'},
+ {t:'no',lei:'IN SMF 2/2026, art. 4º §§1º e 2º',res:'Só se substitui uma nota se o tomador e os outros envolvidos estiverem identificados nela. Na nota nova, os dados deles não podem ser alterados.',u:LG+'490509',f:'LegisWeb'},
+ {t:'no',lei:'IN SMF 2/2026, art. 5º',res:'Os limites do sistema nacional valem mais que as normas antigas da cidade: a Prefeitura não pode aceitar cancelamento ou substituição fora dessas regras.',u:LG+'490509',f:'LegisWeb'},
+ {t:'no',lei:'IN SMF 16/2025, art. 3º §4º',res:'Uma nota que já foi cancelada não pode mais ser substituída.',u:LG+'484026',f:'LegisWeb'},
+ {t:'no',lei:'IN SMF 16/2025, art. 5º',res:'Lista situações em que o prestador não pode cancelar pelo SGISS, a começar por quando o serviço já foi prestado. Leia o artigo inteiro antes de cancelar.',u:LG+'484026',f:'LegisWeb'},
+ {t:'ret',lei:'Decreto 1.639/2011, art. 1º',res:'Bancos, shopping centers e outras entidades da lista são substitutos tributários: retêm o ISS de todos os serviços que contratam em Goiânia.',u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2011/decreto16392011.pdf',f:'Prefeitura de Goiânia',of:1},
+ {t:'ret',lei:'Ato Normativo SEFIN 3/2013',res:'Para construção civil (itens 7.02 e 7.05), o tomador que retém usa uma regra própria de base de cálculo.',u:LG+'264185',f:'LegisWeb'},
+ {t:'ret',lei:'FAQ da Prefeitura (Secretaria da Fazenda)',res:'A Prefeitura não tem mais emissor próprio permanente desde 01/10/2025. O emissor gratuito de transição só funcionou até 30/11/2025.',u:'https://www.goiania.go.gov.br/wp-content/uploads/2026/03/FAQ_FINAL_V3.pdf',f:'Prefeitura de Goiânia',of:1}],
+ gap:'O texto completo da IN 16/2025 não pôde ser lido. Confira o art. 5º na fonte.'},
+
+{id:'aparecida',nome:'Aparecida de Goiânia',uf:'GO',s:'nac',sit:'Portal Nacional para todos os contribuintes desde 01/11/2026',
+ sum:'É a única das nove que já passou todos os contribuintes para o Portal Nacional.',
+ meus:[['Seu vencimento REST','dia 10'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
+ it:[
+ {t:'base',lei:'Lei Complementar 046/2011 (Código Tributário Municipal)',res:'Lei do ISS de Aparecida. O Decreto 2.707/2025 regulamenta os arts. 103, 104 e 113 dela.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO (texto do Decreto 2.707)',of:1},
+ {t:'base',lei:'Decreto 2.707/2025, arts. 1º e 2º',res:'Cria o sistema de gestão do ISS e lista os documentos aceitos: NFS-e, RPS, nota avulsa, DMSP, DMRISS, declaração de não movimento, DES-IF e outros. Revoga o Decreto 187/2009.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO',of:1},
+ {t:'base',lei:'Portaria municipal (número não localizado)',res:'Regula emissão, cancelamento, substituição e nota avulsa no Portal Nacional.',u:'https://notagateway.com.br/blog/aparecida-de-goiania-go-adotara-portal-nacional-para-emissao-da-nfs-e/',f:'Nota Gateway'},
+ {t:'ok',lei:'Portaria municipal + regras nacionais',res:'Você emite, cancela e substitui a nota pelo Portal Nacional.',u:'https://tribunadoplanalto.com.br/?p=116511',f:'Tribuna do Planalto'},
+ {t:'no',lei:'Portaria municipal (comunicado da Prefeitura)',res:'Desde 01/11/2026 não se emite mais pelo emissor da Prefeitura. Isso vale para todos os contribuintes da cidade.',u:'https://tribunadoplanalto.com.br/?p=116511',f:'Tribuna do Planalto'},
+ {t:'no',lei:'Decreto 2.707/2025, art. 2º, parágrafo único',res:'É proibido usar outro modelo de documento fiscal além dos previstos no decreto.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO',of:1},
+ {t:'no',lei:'Decreto 2.707/2025, art. 4º',res:'Declaração falsa ou omissão nas obrigações pode ser enquadrada como crime tributário (Leis 4.729/1965 e 8.137/1990), além das multas municipais.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO',of:1}],
+ gap:'Número da portaria e prazos em dias para cancelar e substituir. Peça à Secretaria da Fazenda de Aparecida.'},
+
+{id:'sao-paulo',nome:'São Paulo',uf:'SP',s:'pro',sit:'Sistema municipal (Nota do Milhão) · Simples e MEI no Emissor Nacional',
+ sum:'No seu fluxo não há guia de ISS, só a REST. Mesmo assim, as regras de cancelamento e de NFTS importam.',
+ meus:[['Seu vencimento REST','dia 10'],['Guia de ISS','não tem']],
+ it:[
+ {t:'base',lei:'Decreto 53.151/2012 (Regulamento do ISS)',res:'Regulamento completo do ISS em SP. Os arts. 94 e 95 tratam de cancelamento e substituição da NFS-e; os arts. 96 a 100, da Nota Fiscal Paulistana.',u:'https://www.prefeitura.sp.gov.br/cidade/upload/decreto_53151_17_1343766621.pdf',f:'Prefeitura de SP',of:1},
+ {t:'base',lei:'Decreto 65.599/2026',res:'Junta num só texto todas as leis tributárias municipais em vigor (Consolidação das Leis Tributárias).',u:'https://prefeitura.sp.gov.br/documents/d/fazenda/boletim-sf-outubro-2026-v2-1-pdf',f:'Boletim SF out/2026',of:1},
+ {t:'base',lei:'Decreto 63.021/2023',res:'Altera o regulamento para tratar da NFS-e do MEI no padrão nacional e da NFTS (nota do tomador).',u:LG+'453091',f:'LegisWeb'},
+ {t:'ok',lei:'Resolução CGSN 191/2026 + Boletim SF out/2026',res:'O sistema municipal segue aberto para consulta e para emitir nota retroativa de fato gerador até 31/10/2026.',u:'https://prefeitura.sp.gov.br/documents/d/fazenda/boletim-sf-outubro-2026-v2-1-pdf',f:'Boletim SF',of:1},
+ {t:'ok',lei:'Serviços da Secretaria da Fazenda',res:'O portal da Nota do Milhão tem serviço para pedir cancelamento de nota e para corrigir o regime de tributação.',u:'https://prefeitura.sp.gov.br/web/fazenda/w/quadro_nfe',f:'Prefeitura de SP',of:1},
+ {t:'no',lei:'Resolução CGSN 191/2026',res:'Empresa do Simples não emite mais pelo sistema de SP para fatos a partir de 01/11/2026: só pelo Emissor Nacional.',u:'https://notadomilhao.sf.prefeitura.sp.gov.br/noticias/migracao-de-contribuintes-do-simples-nacional-para-o-ambiente-nacional/',f:'Nota do Milhão',of:1},
+ {t:'no',lei:'Orientação da Secretaria da Fazenda',res:'Se a nota teve ISS retido, o tomador precisa cancelar a guia antes de você cancelar a nota. Se a guia já foi paga, o cancelamento segue um procedimento próprio.',u:'https://www.prefeitura.sp.gov.br/cidade/upload/nfs-numeracao_1596830440.pdf',f:'Prefeitura de SP',of:1},
+ {t:'no',lei:'Decreto 53.151/2012, arts. 116-A e seguintes · Manual NFTS',res:'Quem contrata em SP um prestador que não emitiu o documento fiscal exigido tem de emitir a NFTS.',u:'https://notadomilhao.sf.prefeitura.sp.gov.br/wp-content/uploads/2026/02/Manual_NFTS-v3.1.pdf',f:'Manual NFTS v3.1',of:1},
+ {t:'ret',lei:'Manual do Web Service v3.2',res:'O leiaute da NFS-e mudou com a reforma tributária e ganhou campos de IBS e CBS.',u:'https://prefeitura.sp.gov.br/web/fazenda/w/layoutnotafiscal',f:'Prefeitura de SP',of:1}],
+ gap:'O passo a passo para cancelar uma nota quando a guia de retenção já foi paga.'},
+
+{id:'rio-verde',nome:'Rio Verde',uf:'GO',s:'mig',sit:'Sistema municipal até 31/12/2026 · Portal Nacional exclusivo em 01/01/2027',
+ sum:'Em menos de um mês, toda emissão vai para o Portal Nacional.',
+ meus:[['Seu vencimento REST','dia 10'],['Seu vencimento guia ISS','dia 10'],['Entrega da guia ao financeiro','dia 5']],
+ it:[
+ {t:'base',lei:'Lei Complementar 5.727/2009 (Código Tributário Municipal)',res:'Lei do ISS de Rio Verde, consolidada com as alterações posteriores.',u:'https://rioverde.go.gov.br/wp-uploads/2021/01/CODIGO-TRIBUTARIO-MUNICIPAL-DE-RIO-VERDE-GO.pdf',f:'Prefeitura de Rio Verde',of:1},
+ {t:'base',lei:'Lista de serviços e alíquotas',res:'Tabela da Prefeitura com a alíquota de ISS de cada serviço.',u:'https://www.rioverde.go.gov.br/wp-uploads/2021/01/LISTA-DE-SERVICOS-ALIQUOTAS.pdf',f:'Prefeitura de Rio Verde',of:1},
+ {t:'ok',lei:'Comunicado da Secretaria Municipal da Fazenda',res:'Até 31/12/2026 ainda se emite pelo sistema municipal (menos Simples e MEI, que já usam o Nacional).',u:'https://tribunadoplanalto.com.br/rio-verde-tera-novo-sistema-de-emissao-de-nota-fiscal-de-servicos-em-2027-entenda/',f:'Tribuna do Planalto'},
+ {t:'no',lei:'Comunicado da Secretaria Municipal da Fazenda',res:'A partir de 01/01/2027, empresas, autônomos e escritórios só emitem pelo Portal Nacional.',u:'https://notagateway.com.br/blog/rio-verde-go-migrara-emissao-de-nfs-e-para-o-portal-nacional-a-partir-de-2027/',f:'Nota Gateway'},
+ {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Rio Verde está com a retenção pelo tomador ativada para os serviços da lista da lei federal.',u:'https://buscadorncm.com.br/iss/go/rio-verde',f:'Buscador NCM'}],
+ gap:'O comunicado original da Secretaria da Fazenda e o decreto da migração.'},
+
+{id:'trindade',nome:'Trindade',uf:'GO',s:'pro',sit:'Sistema municipal · Simples e MEI no Emissor Nacional',
+ sum:'O código prevê nota eletrônica e nota avulsa em sistema próprio, e prazo fixo para recolher o ISS retido.',
+ meus:[['Seu vencimento REST','dia 15'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
+ it:[
+ {t:'base',lei:'Lei Complementar 018/2014 (Código Tributário Municipal)',res:'Lei do ISS de Trindade, alterada depois pela LC 026/2016.',u:'https://leis.trindade.go.gov.br/leis/906/codigo-tributario-018-2014',f:'Prefeitura de Trindade',of:1},
+ {t:'ok',lei:'LC 018/2014',res:'A nota é a Nota Fiscal Eletrônica de Serviços, emitida no sistema da Prefeitura. Existe também a nota eletrônica avulsa.',u:'https://leis.trindade.go.gov.br/leis/906/codigo-tributario-018-2014',f:'Prefeitura de Trindade',of:1},
+ {t:'ok',lei:'LC 018/2014',res:'Cada nota tem um código para o tomador conferir na internet se ela é verdadeira.',u:'https://leis.trindade.go.gov.br/leis/906/codigo-tributario-018-2014',f:'Prefeitura de Trindade',of:1},
+ {t:'no',lei:'LC 018/2014 (substituição tributária)',res:'Quem reteve o ISS tem de recolher até o dia 15 do mês seguinte ao da emissão da nota.',u:'https://leis.trindade.go.gov.br/leis/906/codigo-tributario-018-2014',f:'Prefeitura de Trindade',of:1},
+ {t:'ret',lei:'LC 018/2014 (partilha do ISS)',res:'O ISS dos subitens 4.22, 4.23, 5.09, 15.01 e 15.09 é dividido entre a cidade do prestador e a do tomador.',u:'https://leismunicipais.com.br/codigo-tributario-trindade-go',f:'Leis Municipais'}],
+ gap:'Decreto próprio de NFS-e, prazos de cancelamento e data em que todos passam ao Emissor Nacional.'},
+
+{id:'silvania',nome:'Silvânia',uf:'GO',s:'pro',sit:'Sistema municipal · Simples e MEI no Emissor Nacional',
+ sum:'O código tributário está em revisão na Câmara, então a lei-base pode mudar.',
+ meus:[['Seu vencimento REST','dia 15'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
+ it:[
+ {t:'base',lei:'Lei 1.913/2017 (Código Tributário Municipal)',res:'Lei do ISS de Silvânia.',u:'https://silvania.go.leg.br/camara-de-silvania-realiza-audiencia-publica-sobre-o-codigo-tributario/',f:'Câmara de Silvânia',of:1},
+ {t:'base',lei:'Projeto de Lei 133/2025',res:'Proposta da Prefeitura para alterar e revogar partes do código. Foi discutida em audiência pública na Câmara.',u:'https://silvania.go.leg.br/camara-de-silvania-realiza-audiencia-publica-sobre-o-codigo-tributario/',f:'Câmara de Silvânia',of:1},
+ {t:'no',lei:'Código de Tributação Nacional (padrão NFS-e)',res:'Na nota, o serviço é informado pelo código nacional de 6 dígitos (item, subitem e desdobro), e não pelo código municipal antigo.',u:'https://focusnfe.com.br/guides/nfse/municipios-integrados/silvania-go/',f:'Focus NFe'}],
+ gap:'Decreto de NFS-e, prazos de cancelamento e substituição e data de migração total.'},
+
+{id:'mineiros',nome:'Mineiros',uf:'GO',s:'mig',sit:'GISS Online até 31/12/2026 · Portal Nacional exclusivo a partir de jan/2027',
+ sum:'O aviso da migração está no próprio portal de ISS da Prefeitura.',
+ meus:[['Seu vencimento REST','dia 15'],['Seu vencimento guia ISS (dez/26)','18/12'],['Entrega da guia ao financeiro','11/12']],
+ it:[
+ {t:'base',lei:'Lei Complementar 9/2002 (Código Tributário Municipal)',res:'Lei do ISS de Mineiros, com alterações até a LC 78/2024.',u:'https://leismunicipais.com.br/codigo-tributario-mineiros-go',f:'Leis Municipais'},
+ {t:'ok',lei:'Portal GISS Online da Prefeitura',res:'Até o fim de 2026, no GISS você emite NFS-e, declara serviços tomados, apura o ISS e emite a guia (DAM).',u:'https://mineiros.giss.com.br/',f:'GISS Mineiros',of:1},
+ {t:'no',lei:'Aviso da Secretaria Municipal da Fazenda',res:'A partir de janeiro/2027, a NFS-e só pode ser emitida pelo Portal Nacional.',u:'https://mineiros.giss.com.br/',f:'GISS Mineiros',of:1},
+ {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Mineiros não aparece com a retenção pelo tomador ativada. Confirme com a Prefeitura quem deve reter.',u:'https://buscadorncm.com.br/iss/go/mineiros',f:'Buscador NCM'}],
+ gap:'Decreto de NFS-e e prazos de cancelamento.'},
+
+{id:'cacapava',nome:'Caçapava',uf:'SP',s:'pro',sit:'Sistema municipal · Simples e MEI no Emissor Nacional',
+ sum:'Foi a cidade com menos norma oficial on-line. Use como ponto de partida e confirme com a Prefeitura.',
+ meus:[['Seu vencimento REST','dia 10'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
+ it:[
+ {t:'base',lei:'Lei Complementar 194/2003 (Código Tributário Municipal)',res:'Lei do ISS de Caçapava.',u:'https://www.contabeis.com.br/forum/tributos-estaduais-municipais/267404/legislacao-iss-prefeitura-de-cacapava-sp/',f:'Contábeis (fórum)'},
+ {t:'base',lei:'Projeto NFS-e e ISS eletrônico (2014)',res:'A nota eletrônica de serviços e o ISS eletrônico começaram em janeiro de 2014.',u:'https://www.contabeis.com.br/artigos/1557/municipio-de-cacapava-institui-nota-fiscal-de-servicos-eletronica/',f:'Contábeis'},
+ {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Caçapava não aparece com a retenção pelo tomador ativada.',u:'https://buscadorncm.com.br/iss/sp/cacapava',f:'Buscador NCM'}],
+ gap:'Decreto de NFS-e, prazos de cancelamento e data de migração total. Contato: Secretaria de Finanças, Divisão de Fiscalização Tributária.'},
+
+{id:'senador-canedo',nome:'Senador Canedo',uf:'GO',s:'pro',sit:'Emissor local no padrão nacional desde 01/01/2026 · Simples e MEI no Emissor Nacional',
+ sum:'Código tributário novo (2025) e emissor local adaptado ao padrão nacional.',
+ meus:[['Seu vencimento REST','dia 10'],['Seu vencimento guia ISS','dia 10'],['Entrega da guia ao financeiro','dia 5']],
+ it:[
+ {t:'base',lei:'Lei Complementar 2.970/2025 (Código Tributário Municipal)',res:'Novo código tributário de Senador Canedo, que substituiu a Lei 779/2001.',u:'https://www.grancursosonline.com.br/cursos/por-concurso/iss-senador-canedo-go-fiscal-de-tributos-municipais-pos-edital',f:'Edital do concurso ISS'},
+ {t:'ok',lei:'LC 214/2025, art. 62 (adequação local)',res:'Para quem não é do Simples, a emissão continua no emissor local, que segue a tabela nacional de serviços desde 01/01/2026.',u:'https://notagateway.com.br/?p=9646',f:'Nota Gateway'},
+ {t:'no',lei:'Padrão nacional da NFS-e',res:'Cada nota pode ter um único item de serviço.',u:'https://notagateway.com.br/?p=9646',f:'Nota Gateway'},
+ {t:'no',lei:'Resolução CGSN 191/2026',res:'Desde 01/11/2026, ME e EPP do Simples só emitem pelo Emissor Nacional.',u:'https://notagateway.com.br/blog/senador-canedo-go-simples-nacional-passa-a-usar-emissor-nacional-para-nfs-e-a-partir-de-novembro/',f:'Nota Gateway'}],
+ gap:'Texto oficial do código tributário e prazos de cancelamento.'}
+];
+/* Construção, incorporação e loteamento: NAT vale para todas; OB por cidade. */
+const L116='https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm';
+const L214='https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm';
+const NAT=[
+ {lei:'LC 116/2003, art. 3º',res:'O ISS de obra (construção, demolição, reforma, terraplenagem etc.) é devido à cidade onde a obra está, não à cidade da sede da empresa. Por isso cada empreendimento recolhe ISS na sua própria prefeitura.',u:L116,f:'Planalto',of:1},
+ {lei:'LC 116/2003, art. 7º §2º, I',res:'Na construção civil (itens 7.02 e 7.05), os materiais fornecidos pelo prestador não entram na base de cálculo do ISS. É daqui que vem a "dedução de materiais".',u:L116,f:'Planalto',of:1},
+ {lei:'STJ, REsp 1.916.376/RS',res:'O STJ restringiu essa dedução: só podem sair da base os materiais produzidos pelo próprio prestador fora do canteiro e vendidos com ICMS. Material comprado de terceiros continua na base. O Estado de Goiás já aplica essa leitura nas obras da SEINFRA.',u:'https://goias.gov.br/seinfra/wp-content/uploads/sites/6/2025/08/PORTARIA-No-299-DE-20-DE-AGOSTO-DE-2025.pdf',f:'Portaria SEINFRA-GO 299/2025',of:1},
+ {lei:'LC 116/2003, art. 6º §2º, II',res:'Quando a empresa contrata empreiteira ou subempreiteira (itens 7.02, 7.04, 7.05 etc.), ela, como tomadora pessoa jurídica, é responsável por reter o ISS na nota do prestador.',u:L116,f:'Planalto',of:1},
+ {lei:'Súmula 48 do TJGO',res:'Não incide ISS sobre obra feita pelo próprio dono do terreno, por conta própria. É a base do argumento de que a incorporação direta (construir no próprio terreno para vender) não é prestação de serviço a terceiros.',u:'https://www.rotajuridica.com.br/?p=121190',f:'Rota Jurídica'},
+ {lei:'LC 116/2003, lista de serviços',res:'Vender lote ou unidade pronta não é serviço da lista da LC 116. Por isso a venda em si não gera NFS-e nem ISS; a NFS-e aparece nos serviços contratados ou prestados durante a obra.',u:L116,f:'Planalto',of:1},
+ {lei:'LC 214/2025, arts. 251 e 252',res:'Com a reforma, IBS e CBS passam a incidir sobre a venda de imóveis, inclusive a que decorre de incorporação imobiliária e de parcelamento de solo (loteamento).',u:L214,f:'Planalto',of:1},
+ {lei:'LC 214/2025, regime específico de imóveis',res:'Na venda de imóveis as alíquotas de IBS e CBS têm redução de 50%; em locação, cessão onerosa e arrendamento, de 70%.',u:'https://cnbsp.org.br/2025/10/07/artigo-ibs-e-cbs-regime-especifico-de-tributacao-das-operacoes-com-imoveis-por-marcos-pires/',f:'CNB-SP'},
+ {lei:'LC 214/2025, redutor de ajuste',res:'Nas vendas de imóveis a partir de 2027 entra o "redutor de ajuste", que tira da base o custo de aquisição. Para imóvel ainda em construção em 31/12/2026, esse custo leva em conta o terreno e o que já foi gasto na obra.',u:'https://ik.imagekit.io/nct1sybt6/charneski/publicacoes_arquivos/Ebook_ReformaTributária_Imobiliário_Out25_T-I8xjYMX.pdf',f:'Charneski (e-book)'},
+ {lei:'LC 214/2025, art. 485',res:'A incorporação com patrimônio de afetação pode optar por um regime de transição próprio. Quem compra desse regime, mesmo sendo contribuinte, não aproveita crédito de IBS/CBS na compra do imóvel.',u:'https://modeloinicial.com.br/lei/LCP-214-2025/incorporacao-@__III_III_IV_I_I',f:'Texto da LC 214'}
+];
+const OB={
+ 'goiania':[
+  {lei:'IN SMF 19/2025, arts. 1º e 2º',res:'Toda obra precisa ser cadastrada no SGISS, com processo de aprovação, área, tipo (residencial, comercial ou industrial), tipo de dedução, endereço e responsável técnico com ART. Um cadastro por obra.',u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/dc_20250825_000002824_ane_000000005.pdf',f:'Prefeitura de Goiânia',of:1},
+  {lei:'IN SMF 19/2025, art. 4º',res:'Nos itens 7.02 e 7.05, a NFS-e deve trazer endereço da obra, período de medição, contrato e número de inscrição da obra no SGISS, e é emitida separada por obra.',u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/dc_20250825_000002824_ane_000000005.pdf',f:'Prefeitura de Goiânia',of:1},
+  {lei:'IN SMF 19/2025, arts. 3º e 5º',res:'A dedução de materiais é declarada no SGISS com os dados da NF-e (número, chave, valor, CNPJ) e fica sujeita à homologação do fisco. O material da subempreiteira só pode ser deduzido por ela.',u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/dc_20250825_000002824_ane_000000005.pdf',f:'Prefeitura de Goiânia',of:1},
+  {lei:'Instrução normativa de out/2025 (número não localizado)',res:'Desde 01/07/2026 só se deduzem materiais feitos pelo próprio prestador fora do canteiro, vendidos com ICMS e NF-e, previstos em contrato e com memória de cálculo no SGISS. Material comprado de terceiros, feito no canteiro ou despesa indireta não se deduz.',u:'https://www.jornalopcao.com.br/ultimas-noticias/goiania-restringe-deducao-de-materiais-no-iss-na-construcao-civil-setor-alerta-para-aumento-nos-precos-de-imoveis-762464/',f:'Jornal Opção'},
+  {lei:'Ato Normativo SEFIN 3/2013',res:'O tomador de serviços dos itens 7.02 e 7.05 estabelecido em Goiânia retém e recolhe o ISS, com regra própria de base de cálculo.',u:LG+'264185',f:'LegisWeb'}],
+ 'aparecida':[
+  {lei:'Decreto 2.707/2025, art. 2º, IX',res:'O sistema do ISS tem um Módulo de Cadastro e Classificação de Obras da Construção Civil: as obras ficam registradas na Prefeitura.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO',of:1},
+  {lei:'LC 171/2019 (Código de Obras e Edificações)',res:'Regras de licenciamento das obras e edificações da cidade.',u:'https://webio.aparecida.go.gov.br/diariooficial/download/1287',f:'Diário Oficial de Aparecida',of:1},
+  {lei:'Decreto de autodeclaração (alvará e CCO)',res:'Alvará de Construção Simplificado e Certidão de Conclusão de Obras (o "habite-se") podem ser emitidos por autodeclaração.',u:'https://www.jornalopcao.com.br/politica/aparecida-de-goiania-adota-autodeclaracao-para-alvaras-e-conclusao-de-obras-medida-tenta-combater-vazios-urbanos-863614/',f:'Jornal Opção'}],
+ 'sao-paulo':[
+  {lei:'Decreto 53.151/2012, art. 31 · IN SF/SUREM 24/2016',res:'Quem quer deduzir materiais ou subempreitadas precisa cadastrar a obra no Cadastro de Obras de Construção Civil e usar o SISCON. Sem dedução, o cadastro não é obrigatório.',u:'https://prefeitura.sp.gov.br/web/fazenda/w/servicos/construcaocivil/20487',f:'Prefeitura de SP',of:1},
+  {lei:'Cadastro de Obras (perguntas e respostas da SF)',res:'Cada obra tem uma única inscrição: todos os prestadores e subempreiteiros da mesma obra usam o mesmo número.',u:'https://prefeitura.sp.gov.br/web/fazenda/w/servicos/construcaocivil/20487',f:'Prefeitura de SP',of:1},
+  {lei:'Solução de Consulta SF/DEJUG 6/2025',res:'Antes de emitir a NFS-e, lance no SISCON as notas das subempreitadas e o Registro de Materiais Dedutíveis (RMD). Depois emita a NFS-e com o número da obra, escolhendo as deduções.',u:'https://capital.sp.gov.br/documents/d/fazenda/sc-06-2025-pdf',f:'Prefeitura de SP',of:1},
+  {lei:'Parecer Normativo SF 3/2023 · SC 22/2025',res:'Só se deduzem materiais incorporados de forma permanente, produzidos pelo prestador fora da obra e vendidos por ele com ICMS. Fora disso há glosa e autuação.',u:'https://prefeitura.sp.gov.br/documents/d/fazenda/sc-22-2025-pdf',f:'Prefeitura de SP',of:1},
+  {lei:'DTCO e Certificado de Quitação',res:'No fim da obra entrega-se a Declaração Tributária de Conclusão de Obra (DTCO) e pede-se o certificado de quitação do ISS da construção civil.',u:'https://prefeitura.sp.gov.br/web/fazenda/w/quadro_iss02',f:'Prefeitura de SP',of:1}],
+ 'rio-verde':[
+  {lei:'LC 5.727/2009, art. 63 §2º, I · Ato Normativo 001/12-GSF',res:'Itens 7.02 e 7.05 têm dedução presumida de materiais produzidos pelo prestador fora da obra. O próprio contribuinte aplica na emissão da NFS-e, sujeito a conferência posterior do fisco.',u:'https://www.rioverde.go.gov.br/wp-uploads/2023/08/Sobre-incentivos-fiscais-3.pdf',f:'Prefeitura de Rio Verde',of:1},
+  {lei:'LC 5.727/2009, art. 76 §1º',res:'ISS de 2% (em vez de 5%) para obras de empreendimentos habitacionais em parceria com o Município e financiados por programas federais. Precisa de requerimento.',u:'https://www.rioverde.go.gov.br/wp-uploads/2023/08/Sobre-incentivos-fiscais-3.pdf',f:'Prefeitura de Rio Verde',of:1},
+  {lei:'LC 5.727/2009, arts. 28 e 29 (ITBI)',res:'ITBI de 0,5% sobre o valor financiado pelo SFH e 0,2% para imóveis do Minha Casa Minha Vida em empreendimentos com mais de 100 unidades. É isento para beneficiários de programa habitacional municipal.',u:'https://www.rioverde.go.gov.br/wp-uploads/2023/08/Sobre-incentivos-fiscais-3.pdf',f:'Prefeitura de Rio Verde',of:1},
+  {lei:'Lei 3.356/1996',res:'Novos empreendimentos podem ter isenção de IPTU, taxas e ISS de obra (7.02 e 7.05) por 3 a 15 anos, conforme investimento ou empregos. Precisa de requerimento.',u:'https://www.rioverde.go.gov.br/wp-uploads/2023/08/Sobre-incentivos-fiscais-3.pdf',f:'Prefeitura de Rio Verde',of:1},
+  {lei:'Manual de Retenções Tributárias (jul/2023)',res:'Manual da Secretaria da Fazenda que explica como reter ISS, IR e outros tributos nas notas.',u:'https://www.rioverde.go.gov.br/wp-uploads/2021/01/Manual-de-Retencoes-Tributarias-Julho-de-2023-Versao-1.pdf',f:'Prefeitura de Rio Verde',of:1}],
+ 'senador-canedo':[
+  {lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Senador Canedo não aparece com a retenção pelo tomador ativada. Confirme com a Prefeitura quem retém o ISS de obra.',u:'https://buscadorncm.com.br/iss/go/senador-canedo',f:'Buscador NCM'}]
+};
+const OBGAP={
+ 'trindade':'Não localizei norma municipal específica sobre ISS de obra, dedução de materiais ou habite-se. Valem as regras nacionais acima; confirme com a Prefeitura.',
+ 'silvania':'Não localizei norma municipal específica sobre ISS de obra, dedução de materiais ou habite-se. Valem as regras nacionais acima; confirme com a Prefeitura.',
+ 'mineiros':'Não localizei norma municipal específica sobre ISS de obra, dedução de materiais ou habite-se. Valem as regras nacionais acima; confirme com a Prefeitura.',
+ 'cacapava':'Não localizei norma municipal específica sobre ISS de obra, dedução de materiais ou habite-se. Valem as regras nacionais acima; confirme com a Prefeitura.',
+ 'senador-canedo':'Não localizei norma municipal sobre dedução de materiais ou habite-se.',
+ 'aparecida':'Não localizei a regra de dedução de materiais nem o cálculo do ISS para o habite-se.'
+};
+/* Prazos que a prefeitura impõe à empresa (lei + resumo + fonte). */
+const PZ={
+ 'goiania':[
+  {lei:'IN SMF 2/2026, arts. 3º e 4º',res:'Cancelar: até 45 dias da emissão. Substituir: até 90 dias da emissão da nota original.',u:LG+'490509',f:'LegisWeb'},
+  {lei:'IN SMF 16/2025, art. 3º',res:'No SGISS, a nota para tomador pessoa jurídica pode ser cancelada pelo prestador até o 5º dia do mês seguinte ao da emissão. A Carta de Correção também vai até o 5º dia do mês seguinte.',u:LG+'484026',f:'LegisWeb'},
+  {lei:'Decreto 2.824/2025',res:'RPS: converter em NFS-e até o 5º dia seguinte à emissão.',u:LG+'482679',f:'LegisWeb'},
+  {lei:'Decreto 182/2010, art. 12 §1º',res:'O vencimento do ISS é a data fixada no calendário fiscal publicado pela Secretaria da Fazenda.',u:'https://www11.goiania.go.gov.br/sistemas/snfse/html/DE1822010.pdf',f:'Prefeitura de Goiânia',of:1}],
+ 'aparecida':[],
+ 'sao-paulo':[
+  {lei:'Regulamento do ISS (Decreto 53.151/2012) · página da SF',res:'O ISS de serviços prestados, tomados ou intermediados vence até o dia 10 do mês seguinte.',u:'https://prefeitura.sp.gov.br/web/fazenda/w/servicos/iss/2486',f:'Prefeitura de SP',of:1},
+  {lei:'Decreto 53.151/2012, art. 119 · Agenda Tributária',res:'NFTS com retenção: emitir até o dia 10 do mês seguinte. NFTS sem retenção: até o dia 30 do mês seguinte.',u:'https://capital.sp.gov.br/documents/d/fazenda/agenda-tributaria-janeiro-2025-pdf',f:'Agenda Tributária SP',of:1},
+  {lei:'Orientação sobre RPS da SF',res:'RPS: converter em NFS-e até o 10º dia seguinte. Se o tomador for responsável pelo ISS, o limite é o dia 5 do mês seguinte à prestação. O prazo não passa para o próximo dia útil.',u:'https://www.prefeitura.sp.gov.br/cidade/upload/orientacao_rps_v3_1637351637.pdf',f:'Prefeitura de SP',of:1}],
+ 'rio-verde':[
+  {lei:'Decreto 1.601/2009',res:'Institui a Declaração Mensal de Serviços (DMS): toda empresa declara mensalmente os serviços prestados e tomados. O dia de entrega não foi localizado.',u:'https://www.cigam.com.br/wiki/index.php/EM_DMS_%E2%80%93_Rio_Verde',f:'CIGAM Wiki'}],
+ 'trindade':[
+  {lei:'LC 018/2014',res:'ISS retido pelo substituto: recolher até o dia 15 do mês seguinte ao da emissão da nota.',u:'https://leis.trindade.go.gov.br/leis/906/codigo-tributario-018-2014',f:'Prefeitura de Trindade',of:1}],
+ 'silvania':[],'mineiros':[],'cacapava':[],'senador-canedo':[]
+};
+/* Atualizações: d = data (AAAA-MM-DD), mais recente primeiro. A tarefa semanal acrescenta aqui. */
+const UP={
+ 'goiania':[
+  {d:'2026-11-14',lei:'Prorrogação do vencimento do ISS (competência out/2026)',res:'Por instabilidade no sistema de notas, o pagamento do ISS de outubro/2026 foi prorrogado até 23/11/2026.',u:'https://tribunadoplanalto.com.br/?p=118306',f:'Tribuna do Planalto'},
+  {d:'2026-03-01',lei:'FAQ da Secretaria da Fazenda (versão 3)',res:'A Prefeitura publicou nova versão das perguntas e respostas sobre o SGISS, incluindo como e quando cancelar ou substituir uma NFS-e.',u:'https://www.goiania.go.gov.br/wp-content/uploads/2026/03/FAQ_FINAL_V3.pdf',f:'Prefeitura de Goiânia',of:1},
+  {d:'2026-02-06',lei:'Instrução Normativa SMF 2/2026',res:'Entraram em vigor os prazos de 45 dias para cancelar e 90 dias para substituir no ambiente nacional.',u:LG+'490509',f:'LegisWeb'},
+  {d:'2025-10-01',lei:'Decreto 2.824/2025',res:'Goiânia deixou o emissor próprio e passou ao SGISS, integrado ao padrão nacional.',u:'https://www.goiania.go.gov.br/wp-content/uploads/2026/03/FAQ_FINAL_V3.pdf',f:'Prefeitura de Goiânia',of:1}],
+ 'aparecida':[
+  {d:'2026-11-01',lei:'Portaria municipal',res:'Começou a emissão exclusiva pelo Portal Nacional para todos os contribuintes. O emissor da Prefeitura saiu do ar para emissão.',u:'https://tribunadoplanalto.com.br/?p=116511',f:'Tribuna do Planalto'},
+  {d:'2025-12-02',lei:'Decreto 2.707/2025',res:'Publicado o decreto que cria o novo sistema de gestão do ISS e lista os documentos fiscais aceitos.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO',of:1}],
+ 'sao-paulo':[
+  {d:'2026-10-19',lei:'Resolução CGSN 191/2026',res:'A Prefeitura avisou a migração do Simples para o ambiente nacional a partir de 01/11/2026; o sistema de SP fica para consulta e notas retroativas.',u:'https://notadomilhao.sf.prefeitura.sp.gov.br/noticias/migracao-de-contribuintes-do-simples-nacional-para-o-ambiente-nacional/',f:'Nota do Milhão',of:1},
+  {d:'2026-10-01',lei:'Decreto 65.599/2026',res:'Publicada a Consolidação das Leis Tributárias do Município.',u:'https://prefeitura.sp.gov.br/documents/d/fazenda/boletim-sf-outubro-2026-v2-1-pdf',f:'Boletim SF out/2026',of:1},
+  {d:'2026-08-11',lei:'Resolução CGSN 191/2026',res:'A exigência do Emissor Nacional para o Simples foi adiada de 01/09 para 01/11/2026.',u:'https://notadomilhao.sf.prefeitura.sp.gov.br/noticias/exigencia-de-emissao-da-nfs-e-pelo-sistema-nacional-e-para-1o-de-novembro-de-2026/',f:'Nota do Milhão',of:1}],
+ 'rio-verde':[
+  {d:'2026-12-03',lei:'Comunicado da Secretaria Municipal da Fazenda',res:'Anunciada a emissão exclusiva pelo Portal Nacional a partir de 01/01/2027 para empresas, autônomos e escritórios.',u:'https://tribunadoplanalto.com.br/rio-verde-tera-novo-sistema-de-emissao-de-nota-fiscal-de-servicos-em-2027-entenda/',f:'Tribuna do Planalto'}],
+ 'trindade':[
+  {d:'2026-11-01',lei:'Resolução CGSN 191/2026',res:'Empresas do Simples passaram a emitir só pelo Emissor Nacional. Não encontrei outra novidade municipal recente.',u:'https://economia.df.gov.br/documents/d/seec/resol-cgsn-n-191-2026-pdf',f:'Resolução CGSN 191',of:1}],
+ 'silvania':[
+  {d:'2025-12-18',lei:'Projeto de Lei 133/2025',res:'Audiência pública na Câmara sobre a proposta que altera o Código Tributário (Lei 1.913/2017).',u:'https://silvania.go.leg.br/camara-de-silvania-realiza-audiencia-publica-sobre-o-codigo-tributario/',f:'Câmara de Silvânia',of:1}],
+ 'mineiros':[
+  {d:'2026-12-01',lei:'Aviso da Secretaria Municipal da Fazenda',res:'O portal GISS anuncia a emissão exclusiva pelo Portal Nacional a partir de janeiro/2027.',u:'https://mineiros.giss.com.br/',f:'GISS Mineiros',of:1}],
+ 'cacapava':[
+  {d:'2026-11-01',lei:'Resolução CGSN 191/2026',res:'Empresas do Simples passaram a emitir só pelo Emissor Nacional. Não encontrei outra novidade municipal recente.',u:'https://economia.df.gov.br/documents/d/seec/resol-cgsn-n-191-2026-pdf',f:'Resolução CGSN 191',of:1}],
+ 'senador-canedo':[
+  {d:'2026-11-01',lei:'Resolução CGSN 191/2026',res:'A Prefeitura comunicou que ME e EPP do Simples emitem só pelo Emissor Nacional (web ou API).',u:'https://notagateway.com.br/blog/senador-canedo-go-simples-nacional-passa-a-usar-emissor-nacional-para-nfs-e-a-partir-de-novembro/',f:'Nota Gateway'},
+  {d:'2025-12-31',lei:'Adequação ao padrão nacional',res:'Anunciado o novo emissor local no padrão nacional a partir de 01/01/2026, com um item de serviço por nota.',u:'https://notagateway.com.br/?p=9646',f:'Nota Gateway'}]
+};
+const ATUAL='10/12/2026';
+const dbr=d=>{const[a,m,x]=d.split('-');return x+'/'+m+'/'+a};
+const BL=[['base','','Leis-base'],['ok','ok','✓ Pode'],['no','no','✕ Não pode / atenção'],['ret','','Retenção e outros']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const item=i=>`<dl class="it${i.novo?' novo':''}"><dt>Legislação</dt><dd class="lei">${i.novo?'<span class="nv">*NOVO</span> ':''}${esc(i.lei)}</dd><dt>Resumo</dt><dd>${esc(i.res)}</dd><dt>Fonte</dt><dd><a class="src ${i.of?'of':'sec'}" href="${esc(i.u)}">${esc(i.f)} (${i.of?'oficial':'secundária'}) ↗</a></dd></dl>`;
+window.__NOVO_DIAS=7;
+const hoje=new Date();const lim=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-window.__NOVO_DIAS);
+const ehNovo=d=>{const[a,b,c]=d.split('-').map(Number);return new Date(a,b-1,c)>=lim};
+window.__UP=UP;window.__ehNovo=ehNovo;window.__dbr=dbr;window.__esc=esc;window.__item=item;
+window.__desenha=function(){for(const k in UP)UP[k].forEach(i=>i.novo=ehNovo(i.d));
+document.getElementById('fichas').innerHTML=CID.map(c=>`<section class="band ficha hide" data-city="${c.id}" data-s="${c.s}">
+ <a class="back" href="#">← Todas as prefeituras</a>
+ <div class="fh"><h1>${esc(c.nome)}</h1><span class="uf">${c.uf}</span></div>
+ <span class="sit">${esc(c.sit)}</span>
+ <p class="sum">${esc(c.sum)}</p>
+ <div class="blk up"><h2>Atualizações recentes <small>verificado em <span data-atual>${ATUAL}</span></small></h2>${(UP[c.id]||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)).map(i=>item(Object.assign({},i,{lei:dbr(i.d)+' · '+i.lei}))).join('')||'<p class="gaptxt">Nenhuma novidade encontrada.</p>'}</div>
+ <div class="blk pz"><h2>⏱ Prazos da prefeitura com a empresa</h2>${(PZ[c.id]||[]).map(item).join('')||'<p class="gaptxt">Prazo legal de vencimento do ISS e de entrega da declaração não localizado em norma on-line. Os dias abaixo são do seu controle interno.</p>'}</div>
+ <div class="meus">${c.meus.map(m=>`<div><small>${esc(m[0])}</small><b>${esc(m[1])}</b></div>`).join('')}</div>
+ ${BL.map(([t,cls,tit])=>{const its=c.it.filter(i=>i.t===t);const b=its.length?`<div class="blk ${cls}"><h2>${tit}</h2>${its.map(item).join('')}</div>`:'';return t!=='base'?b:b+`<div class="blk obra"><h2>🏗 Leis-base: construção, incorporação e loteamento</h2><p class="obi">Regras desta prefeitura</p>${(OB[c.id]||[]).map(item).join('')}${OBGAP[c.id]?`<p class="gaptxt">${esc(OBGAP[c.id])}</p>`:''}<details class="nat"><summary>Regras nacionais que valem aqui (${NAT.length})</summary>${NAT.map(item).join('')}</details></div>`}).join('')}
+ <div class="blk gap"><h2>Não localizado</h2><p class="gaptxt">${esc(c.gap)}</p></div>
+</section>`).join('');
+};
+window.__desenha();
+}
+</script>
+
+<script>
+{
+ const KEY='nfse-cat-v1';
+ let cats={};try{cats=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ const capa=document.getElementById('capa');
+ const cards=[...document.querySelectorAll('.c')];
+ const fichas=[...document.querySelectorAll('.ficha')];
+ const STATUS={nac:'Já no Nacional',mig:'Migra em 2027',pro:'Sistema próprio'};
+ let filtro='todas';
+ const dl=document.createElement('datalist');dl.id='cats';document.body.appendChild(dl);
+
+ cards.forEach(c=>{const t=document.createElement('span');t.className='tag hide';c.insertBefore(t,c.querySelector('.go'))});
+
+ let podeSalvar=true;try{localStorage.setItem('nfse-teste','1');localStorage.removeItem('nfse-teste')}catch(e){podeSalvar=false}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cats))}catch(e){podeSalvar=false}};
+ const PRE=['Prioridade','Conferir com a prefeitura','Atenção','Em dia'];
+ function ligaFichas(){
+ fichas.forEach(f=>{
+  const id=f.dataset.city;
+  const box=document.createElement('div');box.className='catbox';
+  const lab=document.createElement('label');lab.htmlFor='cat-'+id;lab.textContent='Minha categoria:';
+  const inp=document.createElement('input');inp.id='cat-'+id;inp.setAttribute('list','cats');inp.placeholder='Digite e clique em Salvar';inp.value=cats[id]||'';
+  const ok=document.createElement('button');ok.type='button';ok.className='f sv';ok.textContent='Salvar';
+  const cl=document.createElement('button');cl.type='button';cl.className='f';cl.textContent='Limpar';
+  const msg=document.createElement('span');msg.className='msg';msg.setAttribute('aria-live','polite');
+  const pres=document.createElement('div');pres.className='pres';
+  const tag=document.createElement('span');tag.className='tag big hide';f.querySelector('.fh').append(tag);
+  function aplica(v){
+   v=(v||'').trim();if(v)cats[id]=v;else delete cats[id];
+   save();inp.value=v;render();
+   msg.textContent=v?(podeSalvar?'✓ Categoria "'+v+'" salva. Ela aparece no cartão da capa e vira filtro ★.':'✓ Aplicada, mas este navegador não deixa guardar: some ao recarregar.'):'Categoria removida.';
+  }
+  ok.addEventListener('click',()=>aplica(inp.value));
+  cl.addEventListener('click',()=>aplica(''));
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplica(inp.value)}});
+  PRE.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='f';b.textContent=p;b.addEventListener('click',()=>aplica(p));pres.append(b)});
+  const row=document.createElement('div');row.className='row';row.append(lab,inp,ok,cl);
+  box.append(row,pres,msg);f.querySelector('.sum').after(box);
+ });
+ }
+ ligaFichas();
+
+ const bar=document.getElementById('filtros');
+ function chip(val,txt){const b=document.createElement('button');b.className='f';b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',filtro===val);b.addEventListener('click',()=>{filtro=val;render()});return b}
+ function render(){
+  const mine=[...new Set(Object.values(cats))].sort((a,b)=>a.localeCompare(b,'pt'));
+  dl.innerHTML='';mine.forEach(m=>{const o=document.createElement('option');o.value=m;dl.append(o)});
+  if(filtro.startsWith('u:')&&!mine.includes(filtro.slice(2)))filtro='todas';
+  bar.querySelectorAll('.f').forEach(b=>b.remove());
+  bar.append(chip('todas','Todas'));
+  Object.entries(STATUS).forEach(([k,t])=>bar.append(chip('s:'+k,t)));
+  mine.forEach(m=>bar.append(chip('u:'+m,'★ '+m)));
+  let n=0;
+  cards.forEach(c=>{
+   const u=cats[c.dataset.id]||'';const tag=c.querySelector('.tag');tag.textContent=u;tag.classList.toggle('hide',!u);
+   const show=filtro==='todas'||(filtro.startsWith('s:')&&c.dataset.s===filtro.slice(2))||(filtro.startsWith('u:')&&u===filtro.slice(2));
+   c.classList.toggle('hide',!show);if(show)n++;
+  });
+  document.getElementById('vazio').classList.toggle('hide',n>0);
+  fichas.forEach(f=>{const u=cats[f.dataset.city]||'';const tg=f.querySelector('.tag.big');if(tg){tg.textContent='★ '+u;tg.classList.toggle('hide',!u)}});
+ }
+
+ function route(){
+  const h=location.hash.slice(1);
+  const f=fichas.find(x=>x.dataset.city===h);
+  fichas.forEach(x=>x.classList.toggle('hide',x!==f));
+  capa.classList.toggle('hide',!!f);
+  window.scrollTo(0,0);
+  document.title=f?f.querySelector('h1').textContent+' · NFS-e':'NFS-e nas 9 prefeituras';
+ }
+ document.querySelectorAll('.back').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash='';route()}));
+ window.addEventListener('hashchange',route);
+ function novidades(){
+  const box=document.getElementById('novs');if(!box)return;
+  const nomes={};cards.forEach(c=>nomes[c.dataset.id]=c.querySelector('h3').textContent);
+  const lista=[];for(const k in window.__UP)window.__UP[k].forEach(i=>{if(i.novo)lista.push([k,i])});
+  lista.sort((a,b)=>b[1].d.localeCompare(a[1].d));
+  cards.forEach(c=>{const n=(window.__UP[c.dataset.id]||[]).filter(i=>i.novo).length;let b=c.querySelector('.cnv');if(!b){b=document.createElement('span');b.className='cnv';c.querySelector('.top').append(b)}b.textContent=n?'*NOVO · '+n:'';b.classList.toggle('hide',!n)});
+  box.innerHTML=lista.length?lista.map(([k,i])=>`<a class="nvi" href="#${k}"><span class="nv">*NOVO</span><b>${window.__esc(nomes[k]||k)}</b> · ${window.__dbr(i.d)} · ${window.__esc(i.lei)}</a>`).join(''):'<p class="note">Nenhuma novidade nos últimos 7 dias.</p>';
+ }
+ function montaFichas(){fichas.length=0;document.querySelectorAll('.ficha').forEach(f=>fichas.push(f))}
+ async function carregaNovas(){
+  try{
+   const r=await fetch('novidades.json',{cache:'no-store'});if(!r.ok)return;
+   const j=await r.json();
+   if(j.atualizado)document.querySelectorAll('[data-atual]').forEach(e=>e.textContent=j.atualizado);
+   (j.itens||[]).forEach(i=>{const k=i.cidade;if(!window.__UP[k])window.__UP[k]=[];if(!window.__UP[k].some(x=>x.d===i.d&&x.lei===i.lei))window.__UP[k].push(i)});
+   window.__desenha();montaFichas();ligaFichas();render();route();novidades();
+  }catch(e){}
+ }
+ render();route();novidades();carregaNovas();
+}
+</script>
+</body>
+</html>
