@@ -64,9 +64,9 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
   <p class="foco">Foco: nossa empresa como <b>tomadora</b> de serviços, no <b>Lucro Presumido</b> (incorporação, construção e loteamento).</p>
   <p class="lede">Clique numa cidade para abrir a ficha completa: leis, o que pode, o que não pode, retenção e prazos, com a fonte de cada regra. <span style="color:var(--ok)">●</span> fonte oficial · ○ fonte secundária. Consulta de 10/12/2026.</p>
   <div class="legend">
-   <span><i class="dot" style="background:var(--ok)"></i>Já 100% no Emissor Nacional</span>
+   <span><i class="dot" style="background:var(--ok)"></i>Aceita o Emissor Nacional</span>
    <span><i class="dot" style="background:var(--warn)"></i>Migra em jan/2027</span>
-   <span><i class="dot" style="background:var(--nat)"></i>Sistema próprio da prefeitura</span>
+   <span><i class="dot" style="background:var(--nat)"></i>Sistema próprio (envia as notas ao nacional)</span>
   </div>
  </div>
 </header>
@@ -77,13 +77,13 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
  <div class="grid" id="grid">
   <a class="c" data-s="nac" data-id="goiania" href="#goiania"><div class="top"><h3>Goiânia</h3><span class="uf">GO</span></div><p>SGISS integrado ao nacional. Cancela em 45 dias, substitui em 90.</p><span class="go">Abrir ficha →</span></a>
   <a class="c" data-s="nac" data-id="aparecida" href="#aparecida"><div class="top"><h3>Aparecida de Goiânia</h3><span class="uf">GO</span></div><p>Portal Nacional para todos desde 01/11/2026.</p><span class="go">Abrir ficha →</span></a>
-  <a class="c" data-s="pro" data-id="sao-paulo" href="#sao-paulo"><div class="top"><h3>São Paulo</h3><span class="uf">SP</span></div><p>Sistema municipal (Nota do Milhão). Atenção à NFTS.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="sao-paulo" href="#sao-paulo"><div class="top"><h3>São Paulo</h3><span class="uf">SP</span></div><p>Lucro Presumido segue na Nota Paulistana; Emissor Nacional só para Simples e MEI. Atenção à NFTS.</p><span class="go">Abrir ficha →</span></a>
   <a class="c" data-s="mig" data-id="rio-verde" href="#rio-verde"><div class="top"><h3>Rio Verde</h3><span class="uf">GO</span></div><p>Portal Nacional exclusivo a partir de 01/01/2027.</p><span class="go">Abrir ficha →</span></a>
-  <a class="c" data-s="pro" data-id="trindade" href="#trindade"><div class="top"><h3>Trindade</h3><span class="uf">GO</span></div><p>Sistema municipal. ISS retido vence dia 15 do mês seguinte.</p><span class="go">Abrir ficha →</span></a>
-  <a class="c" data-s="pro" data-id="silvania" href="#silvania"><div class="top"><h3>Silvânia</h3><span class="uf">GO</span></div><p>Sistema municipal; código tributário em revisão.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="nac" data-id="trindade" href="#trindade"><div class="top"><h3>Trindade</h3><span class="uf">GO</span></div><p>Aceita o Emissor Nacional desde 05/12/2025. ISS retido vence dia 15 do mês seguinte.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="silvania" href="#silvania"><div class="top"><h3>Silvânia</h3><span class="uf">GO</span></div><p>Não aceita o Emissor Nacional; sistema próprio ligado ao nacional desde 01/01/2026.</p><span class="go">Abrir ficha →</span></a>
   <a class="c" data-s="mig" data-id="mineiros" href="#mineiros"><div class="top"><h3>Mineiros</h3><span class="uf">GO</span></div><p>GISS Online até 2026; Portal Nacional a partir de jan/2027.</p><span class="go">Abrir ficha →</span></a>
-  <a class="c" data-s="pro" data-id="cacapava" href="#cacapava"><div class="top"><h3>Caçapava</h3><span class="uf">SP</span></div><p>Sistema municipal; pouca norma oficial on-line.</p><span class="go">Abrir ficha →</span></a>
-  <a class="c" data-s="pro" data-id="senador-canedo" href="#senador-canedo"><div class="top"><h3>Senador Canedo</h3><span class="uf">GO</span></div><p>Emissor local no padrão nacional; um item por nota.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="nac" data-id="cacapava" href="#cacapava"><div class="top"><h3>Caçapava</h3><span class="uf">SP</span></div><p>Aceita o Emissor Nacional desde 18/12/2025; pouca norma oficial on-line.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="senador-canedo" href="#senador-canedo"><div class="top"><h3>Senador Canedo</h3><span class="uf">GO</span></div><p>Emissor local no padrão nacional; não aceita o Emissor Nacional. Um item por nota.</p><span class="go">Abrir ficha →</span></a>
  </div>
  <p id="vazio" class="hide" style="max-width:1240px;margin:16px auto;color:var(--mute)">Nenhuma prefeitura nessa categoria.</p>
 </main>
@@ -198,7 +198,7 @@ const CID=[
  {t:'no',lei:'Decreto 2.707/2025, art. 4º',res:'Declaração falsa ou omissão nas obrigações pode ser enquadrada como crime tributário (Leis 4.729/1965 e 8.137/1990), além das multas municipais.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO',of:1}],
  gap:'Número da portaria e prazos em dias para cancelar e substituir. Peça à Secretaria da Fazenda de Aparecida.'},
 
-{id:'sao-paulo',nome:'São Paulo',uf:'SP',s:'pro',sit:'Sistema municipal (Nota do Milhão)',
+{id:'sao-paulo',nome:'São Paulo',uf:'SP',s:'pro',sit:'Nota Paulistana para Lucro Presumido · Emissor Nacional só para Simples e MEI',
  sum:'No seu fluxo não há guia de ISS, só a REST. Mesmo assim, as regras de cancelamento e de NFTS importam.',
  meus:[['Seu vencimento REST','dia 10'],['Guia de ISS','não tem']],
  it:[
@@ -221,7 +221,7 @@ const CID=[
  {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Rio Verde está com a retenção pelo tomador ativada para os serviços da lista da lei federal.',u:'https://buscadorncm.com.br/iss/go/rio-verde',f:'Buscador NCM'}],
  gap:'O comunicado original da Secretaria da Fazenda e o decreto da migração.'},
 
-{id:'trindade',nome:'Trindade',uf:'GO',s:'pro',sit:'Sistema municipal',
+{id:'trindade',nome:'Trindade',uf:'GO',s:'nac',sit:'Aceita o Emissor Nacional desde 05/12/2025',
  sum:'O código prevê nota eletrônica e nota avulsa em sistema próprio, e prazo fixo para recolher o ISS retido.',
  meus:[['Seu vencimento REST','dia 15'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
  it:[
@@ -232,7 +232,7 @@ const CID=[
  {t:'ret',lei:'LC 018/2014 (partilha do ISS)',res:'O ISS dos subitens 4.22, 4.23, 5.09, 15.01 e 15.09 é dividido entre a cidade do prestador e a do tomador.',u:'https://leismunicipais.com.br/codigo-tributario-trindade-go',f:'Leis Municipais'}],
  gap:'Decreto próprio de NFS-e, prazos de cancelamento e data em que todos passam ao Emissor Nacional.'},
 
-{id:'silvania',nome:'Silvânia',uf:'GO',s:'pro',sit:'Sistema municipal',
+{id:'silvania',nome:'Silvânia',uf:'GO',s:'pro',sit:'Sistema municipal · não aceita o Emissor Nacional',
  sum:'O código tributário está em revisão na Câmara, então a lei-base pode mudar.',
  meus:[['Seu vencimento REST','dia 15'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
  it:[
@@ -251,7 +251,7 @@ const CID=[
  {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Mineiros não aparece com a retenção pelo tomador ativada. Confirme com a Prefeitura quem deve reter.',u:'https://buscadorncm.com.br/iss/go/mineiros',f:'Buscador NCM'}],
  gap:'Decreto de NFS-e e prazos de cancelamento.'},
 
-{id:'cacapava',nome:'Caçapava',uf:'SP',s:'pro',sit:'Sistema municipal',
+{id:'cacapava',nome:'Caçapava',uf:'SP',s:'nac',sit:'Aceita o Emissor Nacional desde 18/12/2025',
  sum:'Foi a cidade com menos norma oficial on-line. Use como ponto de partida e confirme com a Prefeitura.',
  meus:[['Seu vencimento REST','dia 10'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
  it:[
@@ -260,7 +260,7 @@ const CID=[
  {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Caçapava não aparece com a retenção pelo tomador ativada.',u:'https://buscadorncm.com.br/iss/sp/cacapava',f:'Buscador NCM'}],
  gap:'Decreto de NFS-e, prazos de cancelamento e data de migração total. Contato: Secretaria de Finanças, Divisão de Fiscalização Tributária.'},
 
-{id:'senador-canedo',nome:'Senador Canedo',uf:'GO',s:'pro',sit:'Emissor local no padrão nacional desde 01/01/2026',
+{id:'senador-canedo',nome:'Senador Canedo',uf:'GO',s:'pro',sit:'Emissor local no padrão nacional desde 01/01/2026 · não aceita o Emissor Nacional',
  sum:'Código tributário novo (2025) e emissor local adaptado ao padrão nacional.',
  meus:[['Seu vencimento REST','dia 10'],['Seu vencimento guia ISS','dia 10'],['Entrega da guia ao financeiro','dia 5']],
  it:[
@@ -336,6 +336,7 @@ const PZ={
  'silvania':[],'mineiros':[],'cacapava':[],'senador-canedo':[]
 };
 /* Atualizações: d = data (AAAA-MM-DD), mais recente primeiro. A tarefa semanal acrescenta aqui. */
+const ADN={'goiania':{e:'Aceita',c:'31/12/2025',k:'Só o código nacional',u:'https://buscadorncm.com.br/iss/go/goiania',o:'A Prefeitura também mantém o SGISS integrado ao nacional.'},'aparecida':{e:'Aceita',c:'31/08/2025',k:'Só o código nacional',u:'https://buscadorncm.com.br/iss/go/aparecida-de-goiania',o:'Desde 01/11/2026 é o único jeito de emitir.'},'sao-paulo':{e:'Aceita, mas só para Simples e MEI',c:'22/12/2025',k:'642 códigos próprios da cidade',u:'https://buscadorncm.com.br/iss/sp/sao-paulo',o:'Lucro Presumido continua na Nota Paulistana, que envia as notas ao nacional.'},'rio-verde':{e:'Não aceita (até 31/12/2026)',c:'10/12/2025',k:'Usa código próprio',u:'https://buscadorncm.com.br/iss/go/rio-verde',o:'Vira Portal Nacional exclusivo em 01/01/2027, pelo comunicado da Prefeitura.'},'trindade':{e:'Aceita',c:'05/12/2025',k:'Só o código nacional',u:'https://buscadorncm.com.br/iss/go/trindade',o:'Confirme com a Prefeitura se o sistema municipal antigo ainda funciona.'},'silvania':{e:'Não aceita',c:'01/01/2026',k:'Só o código nacional',u:'https://buscadorncm.com.br/iss/go/silvania',o:'Retenção da LC 116 habilitada no Sistema Nacional.'},'mineiros':{e:'Não aceita (até 31/12/2026)',c:'19/01/2023',k:'946 códigos próprios da cidade',u:'https://buscadorncm.com.br/iss/go/mineiros',o:'Vira Portal Nacional a partir de jan/2027, pelo aviso da Prefeitura.'},'cacapava':{e:'Aceita',c:'18/12/2025',k:'Só o código nacional',u:'https://buscadorncm.com.br/iss/sp/cacapava',o:'Confirme com a Prefeitura se o sistema municipal antigo ainda funciona.'},'senador-canedo':{e:'Não aceita',c:'17/12/2025',k:'Só o código nacional',u:'https://buscadorncm.com.br/iss/go/senador-canedo',o:'O emissor da Prefeitura já gera a nota no padrão nacional.'}};
 const UP={
  'goiania':[
   {d:'2026-11-14',lei:'Prorrogação do vencimento do ISS (competência out/2026)',res:'Por instabilidade no sistema de notas, o pagamento do ISS de outubro/2026 foi prorrogado até 23/11/2026.',u:'https://tribunadoplanalto.com.br/?p=118306',f:'Tribuna do Planalto'},
@@ -373,6 +374,7 @@ document.getElementById('fichas').innerHTML=CID.map(c=>`<section class="band fic
  <div class="fh"><h1>${esc(c.nome)}</h1><span class="uf">${c.uf}</span></div>
  <span class="sit">${esc(c.sit)}</span>
  <p class="sum">${esc(c.sum)}</p>
+${ADN[c.id]?`<div class="blk adn"><h2>🛰 No Sistema Nacional da NFS-e</h2><dl class="it"><dt>Emissor Nacional</dt><dd><b>${esc(ADN[c.id].e)}</b></dd><dt>Convênio desde</dt><dd>${ADN[c.id].c}</dd><dt>Código de serviço</dt><dd>${esc(ADN[c.id].k)}</dd><dt>Observação</dt><dd>${esc(ADN[c.id].o)} Prestador do Simples Nacional emite pelo Emissor Nacional desde 01/11/2026 em todas as cidades.</dd><dt>Fonte</dt><dd><a class="src sec" href="${ADN[c.id].u}">Parâmetros municipais do Sistema Nacional (dados de 05 e 06/11/2026), via Buscador NCM (secundária) ↗</a></dd></dl></div>`:''}
  <div class="blk up"><h2>Atualizações recentes <small>verificado em <span data-atual>${ATUAL}</span></small></h2>${(UP[c.id]||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)).map(i=>item(Object.assign({},i,{lei:dbr(i.d)+' · '+i.lei}))).join('')||'<p class="gaptxt">Nenhuma novidade encontrada.</p>'}</div>
  <div class="blk pz"><h2>⏱ Prazos da prefeitura com a empresa</h2>${(PZ[c.id]||[]).map(item).join('')||'<p class="gaptxt">Prazo legal de vencimento do ISS e de entrega da declaração não localizado em norma on-line. Os dias abaixo são do seu controle interno.</p>'}</div>
  <div class="meus">${c.meus.map(m=>`<div><small>${esc(m[0])}</small><b>${esc(m[1])}</b></div>`).join('')}</div>
@@ -511,13 +513,13 @@ const SRC={
 const CIDS={
  'goiania':{n:'Goiânia',sis:'SGISS: a REST e a DMS (serviços tomados, prestados e retenções) são entregues no SGISS.',ret:'O Anexo III do Decreto 3.794/2022 (regulamento da LC 344/2021) lista quem é substituto tributário e retém o ISS dos serviços tomados em Goiânia. Confira se a empresa está nessa lista.',obra:'Nos itens 07.02 e 07.05 o tomador retém (LC 116 e LC 344/2021). PLC 40/2026, em votação, retira do Código os descontos de material. A nota de obra traz endereço, medição, contrato e inscrição da obra no SGISS, uma por obra (IN 19/2025). Desde 01/07/2026 só se deduz material feito pelo prestador fora do canteiro.',pz:'REST vence dia 15 · guia de ISS dia 15 (entrega ao financeiro dia 10)',fs:['gfaq','gdec','gato','gin']},
  'aparecida':{n:'Aparecida de Goiânia',sis:'Emissão só pelo Portal Nacional desde 01/11/2026. Serviços contratados e ISS retido são declarados na DMRISS do sistema municipal.',ret:'Não localizei a lista municipal de substitutos tributários. Valem as retenções obrigatórias da LC 116.',obra:'As obras ficam no Módulo de Cadastro e Classificação de Obras do sistema do ISS.',pz:'REST vence dia 10 · guia de ISS dia 15 (entrega dia 10)',fs:['aded','apn']},
- 'sao-paulo':{n:'São Paulo',sis:'Sistema municipal (Nota do Milhão). Quando o prestador não emite o documento exigido, nós emitimos a NFTS.',ret:'O ISS retido vence dia 10 do mês seguinte. NFTS com retenção: até dia 10; sem retenção: até dia 30.',obra:'Para o prestador deduzir materiais ou subempreitadas, a obra precisa estar no Cadastro de Obras e as deduções no SISCON antes da nota.',pz:'REST vence dia 10 · sem guia de ISS no nosso fluxo',fs:['spiss','spag','spob']},
+ 'sao-paulo':{n:'São Paulo',sis:'Lucro Presumido emite na Nota Paulistana (sistema municipal, envia ao nacional); Simples e MEI no Emissor Nacional. Quando o prestador não emite o documento exigido, nós emitimos a NFTS.',ret:'O ISS retido vence dia 10 do mês seguinte. NFTS com retenção: até dia 10; sem retenção: até dia 30.',obra:'Para o prestador deduzir materiais ou subempreitadas, a obra precisa estar no Cadastro de Obras e as deduções no SISCON antes da nota.',pz:'REST vence dia 10 · sem guia de ISS no nosso fluxo',fs:['spiss','spag','spob']},
  'rio-verde':{n:'Rio Verde',sis:'Sistema municipal até 31/12/2026. A partir de 01/01/2027, só Portal Nacional.',ret:'No sistema nacional, Rio Verde está com a retenção da LC 116 ativada. A Fazenda tem um Manual de Retenções Tributárias.',obra:'07.02 e 07.05 têm dedução presumida de materiais aplicada na própria nota. Há ISS de 2% para empreendimento habitacional em parceria com o Município e isenção para empreendimentos novos (Lei 3.356/96), ambos por requerimento.',pz:'REST vence dia 10 · guia de ISS dia 10 (entrega dia 5)',fs:['rvman','rvinc','rvmig','rvbn']},
- 'trindade':{n:'Trindade',sis:'Sistema municipal (nota eletrônica e nota avulsa).',ret:'Quem retém recolhe o ISS até o dia 15 do mês seguinte ao da emissão da nota (LC 018/2014).',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 15 · guia de ISS dia 15 (entrega dia 10)',fs:['tri']},
- 'silvania':{n:'Silvânia',sis:'Sistema municipal. A nota usa o código nacional de 6 dígitos.',ret:'Não localizei norma local de substituição tributária. Valem as retenções obrigatórias da LC 116.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 15 · guia de ISS dia 15 (entrega dia 10)',fs:['sil']},
+ 'trindade':{n:'Trindade',sis:'Aceita o Emissor Nacional desde 05/12/2025 (cadastro oficial). Confirme se o sistema municipal (nota eletrônica e avulsa) ainda funciona.',ret:'Quem retém recolhe o ISS até o dia 15 do mês seguinte ao da emissão da nota (LC 018/2014).',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 15 · guia de ISS dia 15 (entrega dia 10)',fs:['tri']},
+ 'silvania':{n:'Silvânia',sis:'Sistema municipal; não aceita o Emissor Nacional. A nota usa o código nacional de 6 dígitos.',ret:'Não localizei norma local de substituição tributária. Valem as retenções obrigatórias da LC 116.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 15 · guia de ISS dia 15 (entrega dia 10)',fs:['sil']},
  'mineiros':{n:'Mineiros',sis:'GISS Online até 31/12/2026 (emissão, serviços tomados e guia). Portal Nacional a partir de jan/2027.',ret:'No sistema nacional, Mineiros não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 15 · guia de ISS 18/12 em dezembro (entrega 11/12)',fs:['mgiss','mbn']},
- 'cacapava':{n:'Caçapava',sis:'Sistema municipal.',ret:'No sistema nacional, Caçapava não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 10 · guia de ISS dia 15 (entrega dia 10)',fs:['cbn']},
- 'senador-canedo':{n:'Senador Canedo',sis:'Emissor local no padrão nacional desde 01/01/2026: um item de serviço por nota.',ret:'No sistema nacional, Senador Canedo não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 10 · guia de ISS dia 10 (entrega dia 5)',fs:['sng','sbn']}
+ 'cacapava':{n:'Caçapava',sis:'Aceita o Emissor Nacional desde 18/12/2025 (cadastro oficial). Confirme se o sistema municipal ainda funciona.',ret:'No sistema nacional, Caçapava não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 10 · guia de ISS dia 15 (entrega dia 10)',fs:['cbn']},
+ 'senador-canedo':{n:'Senador Canedo',sis:'Emissor local no padrão nacional desde 01/01/2026 (não aceita o Emissor Nacional): um item de serviço por nota.',ret:'No sistema nacional, Senador Canedo não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 10 · guia de ISS dia 10 (entrega dia 5)',fs:['sng','sbn']}
 };
 /* Quadro de retenções de novembro/2026 (enviado pelo Nykollas): notas por cidade e código. */
 const NOV={"goiania":{"15.18.03":3,"10.05.01":7,"17.06.01":2,"07.20.01":1,"17.02.01":3,"07.01.01":1,"11.05.01":1,"17.09.01":1,"17.14.01":3,"17.01.01":1,"17.02.02":1,"17.12.01":1},"trindade":{"07.02.02":4},"senador-canedo":{"07.02.01":10,"07.02.02":5},"rio-verde":{"07.09.01":2},"aparecida":{"07.02.01":1,"07.09.01":1},"silvania":{"07.02.01":4,"07.02.02":3},"mineiros":{"09.01.01 a 09.01.04":3,"07.20.01":1,"17.14.01":1,"21.01.01":3},"cacapava":{"17.01.01":1,"14.14.01":1,"07.11.02":2,"07.02.02":2,"07.20.03":1,"11.02.01":1}};
@@ -585,7 +587,7 @@ painel();desenha();
  const capa=document.getElementById('capa');
  const cards=[...document.querySelectorAll('.c')];
  const fichas=[...document.querySelectorAll('.ficha')];
- const STATUS={nac:'Já no Nacional',mig:'Migra em 2027',pro:'Sistema próprio'};
+ const STATUS={nac:'Aceita o Emissor Nacional',mig:'Migra em 2027',pro:'Sistema próprio'};
  let filtro='todas';
  const dl=document.createElement('datalist');dl.id='cats';document.body.appendChild(dl);
 
