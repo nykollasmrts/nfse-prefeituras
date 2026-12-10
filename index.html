@@ -378,6 +378,10 @@ window.__desenha();
 .gn dt{font-size:13px;color:var(--mute);font-weight:600;padding-top:2px}.gn dd{margin:0;font-size:15px}
 .gn .fts{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px 0}.gn .fts .src{white-space:normal}
 .grp{color:var(--warn);font-size:13px}
+.pf{margin:0 0 6px;background:var(--card);border:2px solid var(--ok);border-radius:14px;padding:12px 14px}.ent{margin:12px 0 16px}.ent summary{cursor:pointer;font-weight:700;padding:12px 14px;background:var(--card2);border-radius:10px;min-height:44px}.ent[open] summary{margin-bottom:12px}.pfh{font-size:17px;margin:0 0 8px}
+.cidtop{border-left:5px solid var(--ok)}.cidtop h4{margin:14px 0 8px;font:700 15px "Space Grotesk",sans-serif}
+.scroll{overflow-x:auto;max-width:100%}.nov{font-size:14px;min-width:640px}.nov th,.nov td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.nov th{background:var(--ink);color:var(--bg);font-family:"Space Grotesk",sans-serif}.nov td.num{text-align:right}
+.cidbox{background:var(--card2);border-left:4px solid var(--ok);border-radius:10px;padding:10px 12px;margin:0 0 12px}.cidbox h4{margin:0 0 6px;font:700 15px "Space Grotesk",sans-serif;color:var(--ok)}.cidbox ul{margin:0;padding-left:18px}.cidbox li{margin:3px 0;font-size:15px}
 .gn-box.lp{border-left:5px solid var(--nat)}
 .gn-box{background:var(--card2);border-radius:14px;padding:16px 18px;margin-bottom:16px;max-width:900px}.gn-box h3{margin-bottom:8px}.gn-box p{margin:0 0 8px}
 .uso{font:600 12px Inter,sans-serif;background:var(--warn);color:#111418;padding:2px 8px;border-radius:6px;vertical-align:3px;margin-left:6px;white-space:nowrap}
@@ -391,6 +395,9 @@ window.__desenha();
  <a class="back" href="#">← Todas as prefeituras</a>
  <div class="fh"><h1>Guia: como emitir cada nota</h1></div>
  <p class="sum gn-intro">Todos os códigos de serviço da empresa (os marcados ★ são os que vocês usam) e os demais ligados a incorporação, construção, loteamento, comercialização e publicidade. Para cada um: o código da LC 116 (ex.: 07.02) e o código de tributação da NFS-e Nacional (ex.: 07.02.02), em qual cidade o ISS é devido, se quem contrata retém ISS, IRRF, PIS/COFINS/CSLL e INSS, se há dedução de materiais e o que precisa constar na nota. A lei de cada cidade pode acrescentar regras: veja também a ficha da prefeitura.</p>
+ <div class="pf"><h3 class="pfh">Escolha a prefeitura</h3><div id="gpf" class="gn-filt"></div></div>
+ <div id="gpi"></div>
+ <details class="ent"><summary>Entenda: Lucro Presumido, retenções e substituto tributário</summary>
  <div class="gn-box lp">
   <h3>Nossa empresa: Lucro Presumido, tomadora</h3>
   <p><b>Nós somos tomadores na maioria das notas.</b> Por isso cada código abaixo diz o que <b>nós</b> fazemos ao receber a nota: reter ou não o ISS, o IRRF, o PIS/COFINS/CSLL e o INSS, e como lançar na REST e na EFD-Reinf.</p>
@@ -405,6 +412,7 @@ window.__desenha();
   <p><b>2. Pela lei da cidade:</b> a prefeitura pode nomear empresas como substitutas, que então retêm o ISS de <b>todos</b> os serviços que contratam. Em Goiânia, por exemplo, o Decreto 1.639/2011 lista quem é substituto. Confira na Prefeitura se a sua empresa está nessa situação em cada cidade. <a class="src of" href="https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2011/decreto16392011.pdf">Decreto 1.639/2011 ↗</a></p>
   
  </div>
+ </details>
  <div class="gn-filt" id="gnf"></div>
  <div id="gnl"></div>
 </section>
@@ -454,7 +462,62 @@ const GN=[
  {g:'outros',c:'17.25',ir:'Confira: pode ser tratado como propaganda (1,5%).',cs:'Não.',it:'17.25',q:0,n:'Inserção de propaganda (outdoor, internet)',ex:'Outdoor, painéis e anúncios na internet (não vale para jornal, revista, rádio e TV aberta).',loc:'p',r6:0,inss:'Não.',ded:'Não há.',nota:'É nota de serviço (ISS), não de ICMS.',fts:['lei','stf']},
  {g:'outros',c:'—',ir:'Não se aplica.',cs:'Não se aplica.',it:'—',q:0,n:'Venda do lote ou da unidade',ex:'O contrato de compra e venda com o cliente.',loc:'x',r6:0,inss:'Não se aplica.',ded:'Não se aplica.',nota:'Não emite NFS-e. Com a reforma, entra no regime específico de imóveis do IBS/CBS.',fts:['lei','l214']}
 ];
-const G={todos:'Todos',usados:'★ Usados pela empresa',obra:'Obra e loteamento',com:'Comercialização',pub:'Publicidade',apoio:'Segurança',adm:'Administrativo e jurídico',outros:'Outros'};
+const SRC={
+ gfaq:{u:'https://www.goiania.go.gov.br/wp-content/uploads/2026/03/FAQ_FINAL_V3.pdf',f:'FAQ SGISS Goiânia',of:1},
+ gdec:{u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2011/decreto16392011.pdf',f:'Decreto 1.639/2011',of:1},
+ gato:{u:'https://www.legisweb.com.br/legislacao/?id=264185',f:'Ato Normativo SEFIN 3/2013',of:0},
+ gin:{u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/dc_20250825_000002824_ane_000000005.pdf',f:'IN 19/2025',of:1},
+ aded:{u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Decreto 2.707/2025',of:1},
+ apn:{u:'https://tribunadoplanalto.com.br/?p=116511',f:'Tribuna do Planalto',of:0},
+ spiss:{u:'https://prefeitura.sp.gov.br/web/fazenda/w/servicos/iss/2486',f:'SF São Paulo: recolhimento do ISS',of:1},
+ spag:{u:'https://capital.sp.gov.br/documents/d/fazenda/agenda-tributaria-janeiro-2025-pdf',f:'Agenda Tributária SP (NFTS)',of:1},
+ spob:{u:'https://capital.sp.gov.br/documents/d/fazenda/sc-06-2025-pdf',f:'SP: SC 6/2025 (SISCON)',of:1},
+ rvinc:{u:'https://www.rioverde.go.gov.br/wp-uploads/2023/08/Sobre-incentivos-fiscais-3.pdf',f:'Rio Verde: incentivos fiscais',of:1},
+ rvman:{u:'https://www.rioverde.go.gov.br/wp-uploads/2021/01/Manual-de-Retencoes-Tributarias-Julho-de-2023-Versao-1.pdf',f:'Rio Verde: Manual de Retenções',of:1},
+ rvmig:{u:'https://tribunadoplanalto.com.br/rio-verde-tera-novo-sistema-de-emissao-de-nota-fiscal-de-servicos-em-2027-entenda/',f:'Tribuna do Planalto',of:0},
+ rvbn:{u:'https://buscadorncm.com.br/iss/go/rio-verde',f:'Buscador NCM',of:0},
+ tri:{u:'https://leis.trindade.go.gov.br/leis/906/codigo-tributario-018-2014',f:'LC 018/2014 Trindade',of:1},
+ sil:{u:'https://focusnfe.com.br/guides/nfse/municipios-integrados/silvania-go/',f:'Focus NFe',of:0},
+ mgiss:{u:'https://mineiros.giss.com.br/',f:'GISS Mineiros',of:1},
+ mbn:{u:'https://buscadorncm.com.br/iss/go/mineiros',f:'Buscador NCM',of:0},
+ cbn:{u:'https://buscadorncm.com.br/iss/sp/cacapava',f:'Buscador NCM',of:0},
+ sbn:{u:'https://buscadorncm.com.br/iss/go/senador-canedo',f:'Buscador NCM',of:0},
+ sng:{u:'https://notagateway.com.br/?p=9646',f:'Nota Gateway',of:0}
+};
+const CIDS={
+ 'goiania':{n:'Goiânia',sis:'SGISS: a REST e a DMS (serviços tomados, prestados e retenções) são entregues no SGISS.',ret:'O Decreto 1.639/2011 lista quem é substituto tributário e retém o ISS de todos os serviços tomados em Goiânia. Confira se a empresa está nessa lista.',obra:'Nos itens 07.02 e 07.05 o tomador retém (Ato Normativo SEFIN 3/2013). A nota de obra traz endereço, medição, contrato e inscrição da obra no SGISS, uma por obra (IN 19/2025). Desde 01/07/2026 só se deduz material feito pelo prestador fora do canteiro.',pz:'REST vence dia 15 · guia de ISS dia 15 (entrega ao financeiro dia 10)',fs:['gfaq','gdec','gato','gin']},
+ 'aparecida':{n:'Aparecida de Goiânia',sis:'Emissão só pelo Portal Nacional desde 01/11/2026. Serviços contratados e ISS retido são declarados na DMRISS do sistema municipal.',ret:'Não localizei a lista municipal de substitutos tributários. Valem as retenções obrigatórias da LC 116.',obra:'As obras ficam no Módulo de Cadastro e Classificação de Obras do sistema do ISS.',pz:'REST vence dia 10 · guia de ISS dia 15 (entrega dia 10)',fs:['aded','apn']},
+ 'sao-paulo':{n:'São Paulo',sis:'Sistema municipal (Nota do Milhão). Quando o prestador não emite o documento exigido, nós emitimos a NFTS.',ret:'O ISS retido vence dia 10 do mês seguinte. NFTS com retenção: até dia 10; sem retenção: até dia 30.',obra:'Para o prestador deduzir materiais ou subempreitadas, a obra precisa estar no Cadastro de Obras e as deduções no SISCON antes da nota.',pz:'REST vence dia 10 · sem guia de ISS no nosso fluxo',fs:['spiss','spag','spob']},
+ 'rio-verde':{n:'Rio Verde',sis:'Sistema municipal até 31/12/2026. A partir de 01/01/2027, só Portal Nacional.',ret:'No sistema nacional, Rio Verde está com a retenção da LC 116 ativada. A Fazenda tem um Manual de Retenções Tributárias.',obra:'07.02 e 07.05 têm dedução presumida de materiais aplicada na própria nota. Há ISS de 2% para empreendimento habitacional em parceria com o Município e isenção para empreendimentos novos (Lei 3.356/96), ambos por requerimento.',pz:'REST vence dia 10 · guia de ISS dia 10 (entrega dia 5)',fs:['rvman','rvinc','rvmig','rvbn']},
+ 'trindade':{n:'Trindade',sis:'Sistema municipal (nota eletrônica e nota avulsa).',ret:'Quem retém recolhe o ISS até o dia 15 do mês seguinte ao da emissão da nota (LC 018/2014).',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 15 · guia de ISS dia 15 (entrega dia 10)',fs:['tri']},
+ 'silvania':{n:'Silvânia',sis:'Sistema municipal. A nota usa o código nacional de 6 dígitos.',ret:'Não localizei norma local de substituição tributária. Valem as retenções obrigatórias da LC 116.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 15 · guia de ISS dia 15 (entrega dia 10)',fs:['sil']},
+ 'mineiros':{n:'Mineiros',sis:'GISS Online até 31/12/2026 (emissão, serviços tomados e guia). Portal Nacional a partir de jan/2027.',ret:'No sistema nacional, Mineiros não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 15 · guia de ISS 18/12 em dezembro (entrega 11/12)',fs:['mgiss','mbn']},
+ 'cacapava':{n:'Caçapava',sis:'Sistema municipal.',ret:'No sistema nacional, Caçapava não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 10 · guia de ISS dia 15 (entrega dia 10)',fs:['cbn']},
+ 'senador-canedo':{n:'Senador Canedo',sis:'Emissor local no padrão nacional desde 01/01/2026: um item de serviço por nota.',ret:'No sistema nacional, Senador Canedo não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 10 · guia de ISS dia 10 (entrega dia 5)',fs:['sng','sbn']}
+};
+/* Quadro de retenções de novembro/2026 (enviado pelo Nykollas): notas por cidade e código. */
+const NOV={"goiania":{"15.18.03":3,"10.05.01":7,"17.06.01":2,"07.20.01":1,"17.02.01":3,"07.01.01":1,"11.05.01":1,"17.09.01":1,"17.14.01":3,"17.01.01":1,"17.02.02":1,"17.12.01":1},"trindade":{"07.02.02":4},"senador-canedo":{"07.02.01":10,"07.02.02":5},"rio-verde":{"07.09.01":2},"aparecida":{"07.02.01":1,"07.09.01":1},"silvania":{"07.02.01":4,"07.02.02":3},"mineiros":{"09.01.01 a 09.01.04":3,"07.20.01":1,"17.14.01":1,"21.01.01":3},"cacapava":{"17.01.01":1,"14.14.01":1,"07.11.02":2,"07.02.02":2,"07.20.03":1,"11.02.01":1}};
+let gc='';try{gc=localStorage.getItem('nfse-guia-cidade')||''}catch(e){}
+const lk=k=>{const f=SRC[k];return `<a class="src ${f.of?'of':'sec'}" href="${f.u}">${f.f} ↗</a>`};
+const nov=x=>(gc&&NOV[gc]&&NOV[gc][x.c])||0;
+function blocoCidade(x){
+ const c=CIDS[gc];if(!c||x.loc==='x')return'';
+ const onde=x.loc==='l'?`Se o serviço ou a obra for em <b>${c.n}</b>, o ISS é de ${c.n}.`:`O ISS só é de <b>${c.n}</b> se o prestador for estabelecido em ${c.n}. Se ele for de outra cidade, o ISS é da cidade dele.`;
+ const obra=(x.grp||x.g==='obra')?`<li><b>Obra:</b> ${c.obra}</li>`:'';
+ const n=nov(x);
+ return `<div class="cidbox"><h4>📍 Em ${c.n}${n?` · ${n} nota${n>1?'s':''} em nov/26`:''}</h4><ul><li>${onde}</li><li><b>Retenção:</b> ${x.r6?'obrigatória pela LC 116, em qualquer cidade. ':''}${c.ret}</li>${obra}<li><b>Onde lançar:</b> ${c.sis}</li><li><b>Prazos (nosso controle):</b> ${c.pz}</li></ul><div class="fts">${c.fs.map(lk).join('')}<a class="src" href="#${gc}">Abrir ficha de ${c.n} →</a></div></div>`;
+}
+function painel(){
+ document.getElementById('gpf').innerHTML=[['','Todas']].concat(Object.entries(CIDS).map(([k,v])=>[k,v.n])).map(([k,t])=>`<button type="button" class="f" data-c="${k}" aria-pressed="${gc===k}">${t}${NOV[k]?' ★':''}</button>`).join('');
+ const c=CIDS[gc];
+ if(!c){document.getElementById('gpi').innerHTML='';return}
+ const usados=Object.entries(NOV[gc]||{}).sort((a,b)=>b[1]-a[1]);
+ const linhas=usados.map(([cod,q])=>{const x=GN.find(g=>g.c===cod);if(!x)return'';return `<tr><td><b>${esc(cod)}</b></td><td>${esc(x.n)}</td><td class="num">${q}</td><td>${x.r6?'<span class="sim">Reter sempre</span>':'<span class="nao">Só se for substituta</span>'}</td><td>${esc(x.ir)}</td><td>${esc(x.cs)}</td><td>${esc(x.inss)}</td></tr>`}).join('');
+ const tabela=usados.length?`<h4>Nosso quadro de retenções em ${c.n} (nov/2026)</h4><div class="scroll"><table class="tbl stack nov"><thead><tr><th>Código</th><th>Serviço</th><th>Notas</th><th>ISS</th><th>IRRF</th><th>PIS/COFINS/CSLL</th><th>INSS</th></tr></thead><tbody>${linhas}</tbody></table></div>`:'<p class="note">Nenhuma nota desta cidade no quadro de novembro.</p>';
+ document.getElementById('gpi').innerHTML=`<div class="gn-box cidtop"><h3>📍 ${c.n}: o que vale para nós como tomadores</h3><p><b>Sistema e declaração:</b> ${c.sis}</p><p><b>Retenção na cidade:</b> ${c.ret}</p><p><b>Obra:</b> ${c.obra}</p><p><b>Prazos (nosso controle):</b> ${c.pz}</p>${tabela}<div class="fts">${c.fs.map(lk).join('')}<a class="src" href="#${gc}">Abrir ficha completa →</a></div></div>`;
+}
+document.getElementById('gpf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gc=b.dataset.c;try{localStorage.setItem('nfse-guia-cidade',gc)}catch(err){}painel();desenha()});
+const G={todos:'Todos',usados:'★ Usados (nov/26)',obra:'Obra e loteamento',com:'Comercialização',pub:'Publicidade',apoio:'Segurança',adm:'Administrativo e jurídico',outros:'Outros'};
 const LOC={l:'Na cidade onde o serviço é feito (local da obra ou do serviço).',p:'Na cidade do estabelecimento do prestador.',x:'Não é serviço: não tem ISS.'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function cenarios(x){
@@ -466,15 +529,15 @@ function cenarios(x){
 }
 let gf='todos';
 function desenha(){
- const lista=GN.filter(x=>gf==='todos'||(gf==='usados'?x.q>0:x.g===gf)).sort((a,b)=>b.q-a.q);
+ const uso=x=>gc?nov(x):x.q;const lista=GN.filter(x=>gf==='todos'||(gf==='usados'?uso(x)>0:x.g===gf)).sort((a,b)=>uso(b)-uso(a));
  document.getElementById('gnf').innerHTML=Object.entries(G).map(([k,t])=>`<button type="button" class="f" data-g="${k}" aria-pressed="${gf===k}">${t}</button>`).join('');
- document.getElementById('gnl').innerHTML=lista.map(x=>{const[cs,cn]=cenarios(x);return `<article class="gn" data-g="${x.g}"><h3><span class="cod">${esc(x.c)}</span>${esc(x.n)}${x.q?` <span class="uso">★ usado ${x.q}x</span>`:''}</h3><p class="ex">${esc(x.ex)}${x.it!=='—'?` · item ${esc(x.it)} da LC 116`:''}</p>
- <div class="cen"><div class="cs"><h4>Se a sua empresa É substituta tributária</h4><p>${cs}</p></div><div class="cn"><h4>Se NÃO é substituta tributária</h4><p>${cn}</p></div></div>
+ document.getElementById('gnl').innerHTML=lista.map(x=>{const[cs,cn]=cenarios(x);return `<article class="gn" data-g="${x.g}"><h3><span class="cod">${esc(x.c)}</span>${esc(x.n)}${uso(x)?` <span class="uso">★ ${gc?CIDS[gc].n+': '+uso(x)+' em nov/26':'usado '+x.q+'x'}</span>`:''}</h3><p class="ex">${esc(x.ex)}${x.it!=='—'?` · item ${esc(x.it)} da LC 116`:''}</p>
+ ${blocoCidade(x)}<div class="cen"><div class="cs"><h4>Se a sua empresa É substituta tributária</h4><p>${cs}</p></div><div class="cn"><h4>Se NÃO é substituta tributária</h4><p>${cn}</p></div></div>
  <dl><dt>ISS é devido</dt><dd>${LOC[x.loc]}</dd><dt>Classificação</dt><dd>${x.loc==='x'?'Não é serviço':x.r6?'<span class="sim">Retenção obrigatória pela LC 116</span> (art. 6º §2º, II)':'<span class="nao">Retenção só se a cidade fizer sua empresa substituta</span>'}</dd><dt>IRRF (Lucro Presumido retém)</dt><dd>${esc(x.ir)}</dd><dt>PIS/COFINS/CSLL</dt><dd>${esc(x.cs)}</dd><dt>Retenção de INSS</dt><dd>${esc(x.inss)}</dd><dt>Dedução de materiais</dt><dd>${esc(x.ded)}</dd><dt>O que pôr na nota</dt><dd>${esc(x.nota)}${x.grp?'<br><small class="grp">Exige o grupo de obra na NFS-e Nacional: CNO, CIB ou endereço da obra. Sem ele a nota é rejeitada (erro E0370).</small>':''}</dd></dl>
  <div class="fts">${x.fts.map(k=>F[k]).concat(x.loc!=='x'?[F.ctn,F.ir,F.csrf]:[]).map(f=>`<a class="src ${f.of?'of':'sec'}" href="${esc(f.u)}">${esc(f.f)} ↗</a>`).join('')}</div></article>`}).join('');
 }
 document.getElementById('gnf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gf=b.dataset.g;desenha()}});
-desenha();
+painel();desenha();
 }
 </script>
 
