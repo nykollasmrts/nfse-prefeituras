@@ -458,7 +458,7 @@ window.__desenha();
    const r=await fetch('novidades.json',{cache:'no-store'});if(!r.ok)return;
    const j=await r.json();
    if(j.atualizado)document.querySelectorAll('[data-atual]').forEach(e=>e.textContent=j.atualizado);
-   (j.itens||[]).forEach(i=>{const k=i.cidade;if(!window.__UP[k])window.__UP[k]=[];if(!window.__UP[k].some(x=>x.d===i.d&&x.lei===i.lei))window.__UP[k].push(i)});
+   const TODAS=cards.map(c=>c.dataset.id);(j.itens||[]).forEach(i=>{(i.cidade==='todas'?TODAS:[i.cidade]).forEach(k=>{if(!window.__UP[k])window.__UP[k]=[];if(!window.__UP[k].some(x=>x.d===i.d&&x.lei===i.lei))window.__UP[k].push(Object.assign({},i))})});
    window.__desenha();montaFichas();ligaFichas();render();route();novidades();
   }catch(e){}
  }
