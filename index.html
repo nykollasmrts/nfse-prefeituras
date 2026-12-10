@@ -398,6 +398,7 @@ window.__desenha();
 .grp{color:var(--warn);font-size:13px}
 .leit{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:var(--mute)}.leit b{color:var(--ink)}.leit a{color:var(--nat)}
 .leis{margin-top:12px}.leis .leit{background:var(--card);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.gnbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}.gnbar .gn-filt{display:contents}#gns{flex:1 1 260px;font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#gns:focus{outline:3px solid var(--hot)}
 .pf{margin:0 0 6px;background:var(--card);border:2px solid var(--ok);border-radius:14px;padding:12px 14px}.ent{margin:12px 0 16px}.ent summary{cursor:pointer;font-weight:700;padding:12px 14px;background:var(--card2);border-radius:10px;min-height:44px}.ent[open] summary{margin-bottom:12px}.pfh{font-size:17px;margin:0 0 8px}
 .cidtop{border-left:5px solid var(--ok)}.cidtop h4{margin:14px 0 8px;font:700 15px "Space Grotesk",sans-serif}
 .scroll{overflow-x:auto;max-width:100%}.nov{font-size:14px;min-width:760px}.nov td:nth-child(4){min-width:230px}.nov th,.nov td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.nov th{background:var(--ink);color:var(--bg);font-family:"Space Grotesk",sans-serif}.nov td.num{text-align:right}
@@ -433,7 +434,8 @@ window.__desenha();
   
  </div>
  </details>
- <div class="gn-filt" id="gnf"></div>
+ <div class="gnbar"><div class="gn-filt" id="gnf"></div><input id="gns" type="search" placeholder="🔎 Pesquisar código ou serviço (ex.: 07.02, 100501, corretagem)" aria-label="Pesquisar código de tributação"></div>
+ <p id="gnv" class="note hide">Nenhum código encontrado. Tente só os números (ex.: 0702) ou o nome do serviço.</p>
  <div id="gnl"></div>
 </section>
 <script>
@@ -556,9 +558,12 @@ function cenarios(x){
  const nao=x.r6?'<b>Retém mesmo assim.</b> Este código está no art. 6º §2º, II da LC 116: toda empresa (pessoa jurídica) que contrata este serviço é responsável pelo ISS, sendo ou não substituta pela lei da cidade. Faça igual ao lado.':'<b>Não retém.</b> O prestador recolhe o próprio ISS '+onde+'. A nota vem sem retenção e você só a lança na REST como serviço tomado <i>sem retenção</i>, conferindo se o ISS foi para a cidade certa.';
  return[sub,nao];
 }
-let gf='todos';
+let gf='todos',gq='';
+const semAc=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const bate=x=>{if(!gq)return true;const d=gq.replace(/\D/g,'');const txt=semAc(x.c+' '+x.it+' '+x.n+' '+x.ex+' '+(x.ctn||''));if(d.length>=2&&(x.c+x.it).replace(/\D/g,'').includes(d))return true;return txt.includes(semAc(gq))};
 function desenha(){
- const uso=x=>gc?nov(x):x.q;const lista=GN.filter(x=>gf==='todos'||(gf==='usados'?uso(x)>0:x.g===gf)).sort((a,b)=>uso(b)-uso(a));
+ const uso=x=>gc?nov(x):x.q;const lista=GN.filter(x=>gq||gf==='todos'||(gf==='usados'?uso(x)>0:x.g===gf)).filter(bate).sort((a,b)=>uso(b)-uso(a));
+ document.getElementById('gnv').classList.toggle('hide',lista.length>0);
  document.getElementById('gnf').innerHTML=Object.entries(G).map(([k,t])=>`<button type="button" class="f" data-g="${k}" aria-pressed="${gf===k}">${t}</button>`).join('');
  document.getElementById('gnl').innerHTML=lista.map(x=>{const[cs,cn]=cenarios(x);return `<article class="gn" data-g="${x.g}"><h3><span class="cod">${esc(x.c)}</span>${esc(x.n)}${uso(x)?` <span class="uso">★ ${gc?CIDS[gc].n+': '+uso(x)+' em nov/26':'usado '+x.q+'x'}</span>`:''}</h3><p class="ex">${esc(x.ex)}${x.it!=='—'?` · item ${esc(x.it)} da LC 116`:''}</p>
  ${blocoCidade(x)}<div class="cen"><div class="cs"><h4>Se a sua empresa É substituta tributária</h4><p>${cs}</p></div><div class="cn"><h4>Se NÃO é substituta tributária</h4><p>${cn}</p></div></div>
@@ -566,6 +571,7 @@ function desenha(){
  <div class="fts">${x.fts.map(k=>F[k]).concat(x.loc!=='x'?[F.ctn,F.ir,F.csrf]:[]).map(f=>`<a class="src ${f.of?'of':'sec'}" href="${esc(f.u)}">${esc(f.f)} ↗</a>`).join('')}</div></article>`}).join('');
 }
 document.getElementById('gnf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gf=b.dataset.g;desenha()}});
+document.getElementById('gns').addEventListener('input',e=>{gq=e.target.value.trim();desenha()});
 painel();desenha();
 }
 </script>
