@@ -31,6 +31,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 <!-- ===================== CAPA ===================== -->
 <div id="capa">
 <style>
+.foco{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:8px;background:var(--card2);border-left:4px solid var(--nat);font-size:15px}
 .lede{color:var(--mute);max-width:70ch;margin:12px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
@@ -60,11 +61,12 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 <header class="band" style="padding-bottom:12px">
  <div class="wrap">
   <h1>NFS-e nas 9 prefeituras</h1>
+  <p class="foco">Foco: nossa empresa como <b>tomadora</b> de serviços, no <b>Lucro Presumido</b> (incorporação, construção e loteamento).</p>
   <p class="lede">Clique numa cidade para abrir a ficha completa: leis, o que pode, o que não pode, retenção e prazos, com a fonte de cada regra. <span style="color:var(--ok)">●</span> fonte oficial · ○ fonte secundária. Consulta de 10/12/2026.</p>
   <div class="legend">
    <span><i class="dot" style="background:var(--ok)"></i>Já 100% no Emissor Nacional</span>
    <span><i class="dot" style="background:var(--warn)"></i>Migra em jan/2027</span>
-   <span><i class="dot" style="background:var(--nat)"></i>Sistema próprio (Simples e MEI no Nacional)</span>
+   <span><i class="dot" style="background:var(--nat)"></i>Sistema próprio da prefeitura</span>
   </div>
  </div>
 </header>
@@ -75,7 +77,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
  <div class="grid" id="grid">
   <a class="c" data-s="nac" data-id="goiania" href="#goiania"><div class="top"><h3>Goiânia</h3><span class="uf">GO</span></div><p>SGISS integrado ao nacional. Cancela em 45 dias, substitui em 90.</p><span class="go">Abrir ficha →</span></a>
   <a class="c" data-s="nac" data-id="aparecida" href="#aparecida"><div class="top"><h3>Aparecida de Goiânia</h3><span class="uf">GO</span></div><p>Portal Nacional para todos desde 01/11/2026.</p><span class="go">Abrir ficha →</span></a>
-  <a class="c" data-s="pro" data-id="sao-paulo" href="#sao-paulo"><div class="top"><h3>São Paulo</h3><span class="uf">SP</span></div><p>Sistema municipal; Simples e MEI no Nacional. Atenção à NFTS.</p><span class="go">Abrir ficha →</span></a>
+  <a class="c" data-s="pro" data-id="sao-paulo" href="#sao-paulo"><div class="top"><h3>São Paulo</h3><span class="uf">SP</span></div><p>Sistema municipal (Nota do Milhão). Atenção à NFTS.</p><span class="go">Abrir ficha →</span></a>
   <a class="c" data-s="mig" data-id="rio-verde" href="#rio-verde"><div class="top"><h3>Rio Verde</h3><span class="uf">GO</span></div><p>Portal Nacional exclusivo a partir de 01/01/2027.</p><span class="go">Abrir ficha →</span></a>
   <a class="c" data-s="pro" data-id="trindade" href="#trindade"><div class="top"><h3>Trindade</h3><span class="uf">GO</span></div><p>Sistema municipal. ISS retido vence dia 15 do mês seguinte.</p><span class="go">Abrir ficha →</span></a>
   <a class="c" data-s="pro" data-id="silvania" href="#silvania"><div class="top"><h3>Silvânia</h3><span class="uf">GO</span></div><p>Sistema municipal; código tributário em revisão.</p><span class="go">Abrir ficha →</span></a>
@@ -91,10 +93,10 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
   <ul>
    <li>Desde 01/01/2026 toda prefeitura usa o padrão nacional ou compartilha as notas com ele. <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">LC 214/2025, art. 62 ↗</a></li>
    <li>Nota emitida não se altera: só cancela ou substitui, e não dá para desfazer. Fora do prazo, existe o pedido de análise fiscal. <a class="src of" href="https://www.gov.br/nfse/pt-br/biblioteca/portarias-e-resolucoes-cgnfs-e/resolucaocgnfsen330082023.pdf">Res. CGNFS-e 3/2023 ↗</a></li>
-   <li>Simples (ME/EPP) só no Emissor Nacional desde 01/11/2026. <a class="src of" href="https://economia.df.gov.br/documents/d/seec/resol-cgsn-n-191-2026-pdf">Res. CGSN 191/2026 ↗</a></li>
-   <li>Competência até 31/10/2026 (retroativa) ainda sai no sistema da prefeitura. <a class="src of" href="https://www.gov.br/nfse/pt-br/noticias/nfs-e-informa-diretrizes-sobre-a-obrigatoriedade-da-emissao-da-nfs-e-nacional-para-optantes-do-simples-nacional">Portal NFS-e ↗</a></li>
-   <li>MEI no Emissor Nacional desde 01/09/2023. <a class="src of" href="https://prefeitura.sp.gov.br/fazenda/w/noticias/34060">Prefeitura SP ↗</a></li>
-   <li>IBS/CBS para o Simples só a partir de 01/01/2027. <a class="src sec" href="https://www.legisweb.com.br/noticia/?id=34185">LegisWeb ↗</a></li>
+   
+   
+   
+   
    <li>ISS: alíquota de 2% a 5%; o tomador retém nos itens do art. 6º (ex.: 3.05, 7.02, 7.05, 11.02, 17.05). <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm">LC 116/2003 ↗</a></li>
   </ul>
   <p class="foot">Guia de estudo, não parecer jurídico. Antes de cancelar ou deixar de reter, abra a fonte e confirme com a prefeitura. Suas categorias ficam salvas só neste navegador.</p>
@@ -178,16 +180,13 @@ const CID=[
  {t:'no',lei:'Decreto 2.707/2025, art. 4º',res:'Declaração falsa ou omissão nas obrigações pode ser enquadrada como crime tributário (Leis 4.729/1965 e 8.137/1990), além das multas municipais.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO',of:1}],
  gap:'Número da portaria e prazos em dias para cancelar e substituir. Peça à Secretaria da Fazenda de Aparecida.'},
 
-{id:'sao-paulo',nome:'São Paulo',uf:'SP',s:'pro',sit:'Sistema municipal (Nota do Milhão) · Simples e MEI no Emissor Nacional',
+{id:'sao-paulo',nome:'São Paulo',uf:'SP',s:'pro',sit:'Sistema municipal (Nota do Milhão)',
  sum:'No seu fluxo não há guia de ISS, só a REST. Mesmo assim, as regras de cancelamento e de NFTS importam.',
  meus:[['Seu vencimento REST','dia 10'],['Guia de ISS','não tem']],
  it:[
  {t:'base',lei:'Decreto 53.151/2012 (Regulamento do ISS)',res:'Regulamento completo do ISS em SP. Os arts. 94 e 95 tratam de cancelamento e substituição da NFS-e; os arts. 96 a 100, da Nota Fiscal Paulistana.',u:'https://www.prefeitura.sp.gov.br/cidade/upload/decreto_53151_17_1343766621.pdf',f:'Prefeitura de SP',of:1},
  {t:'base',lei:'Decreto 65.599/2026',res:'Junta num só texto todas as leis tributárias municipais em vigor (Consolidação das Leis Tributárias).',u:'https://prefeitura.sp.gov.br/documents/d/fazenda/boletim-sf-outubro-2026-v2-1-pdf',f:'Boletim SF out/2026',of:1},
- {t:'base',lei:'Decreto 63.021/2023',res:'Altera o regulamento para tratar da NFS-e do MEI no padrão nacional e da NFTS (nota do tomador).',u:LG+'453091',f:'LegisWeb'},
- {t:'ok',lei:'Resolução CGSN 191/2026 + Boletim SF out/2026',res:'O sistema municipal segue aberto para consulta e para emitir nota retroativa de fato gerador até 31/10/2026.',u:'https://prefeitura.sp.gov.br/documents/d/fazenda/boletim-sf-outubro-2026-v2-1-pdf',f:'Boletim SF',of:1},
- {t:'ok',lei:'Serviços da Secretaria da Fazenda',res:'O portal da Nota do Milhão tem serviço para pedir cancelamento de nota e para corrigir o regime de tributação.',u:'https://prefeitura.sp.gov.br/web/fazenda/w/quadro_nfe',f:'Prefeitura de SP',of:1},
- {t:'no',lei:'Resolução CGSN 191/2026',res:'Empresa do Simples não emite mais pelo sistema de SP para fatos a partir de 01/11/2026: só pelo Emissor Nacional.',u:'https://notadomilhao.sf.prefeitura.sp.gov.br/noticias/migracao-de-contribuintes-do-simples-nacional-para-o-ambiente-nacional/',f:'Nota do Milhão',of:1},
+ {t:'base',lei:'Decreto 63.021/2023',res:'Altera o regulamento quanto à NFTS, a nota que o tomador emite quando o prestador não emite o documento exigido.',u:LG+'453091',f:'LegisWeb'},
  {t:'no',lei:'Orientação da Secretaria da Fazenda',res:'Se a nota teve ISS retido, o tomador precisa cancelar a guia antes de você cancelar a nota. Se a guia já foi paga, o cancelamento segue um procedimento próprio.',u:'https://www.prefeitura.sp.gov.br/cidade/upload/nfs-numeracao_1596830440.pdf',f:'Prefeitura de SP',of:1},
  {t:'no',lei:'Decreto 53.151/2012, arts. 116-A e seguintes · Manual NFTS',res:'Quem contrata em SP um prestador que não emitiu o documento fiscal exigido tem de emitir a NFTS.',u:'https://notadomilhao.sf.prefeitura.sp.gov.br/wp-content/uploads/2026/02/Manual_NFTS-v3.1.pdf',f:'Manual NFTS v3.1',of:1},
  {t:'ret',lei:'Manual do Web Service v3.2',res:'O leiaute da NFS-e mudou com a reforma tributária e ganhou campos de IBS e CBS.',u:'https://prefeitura.sp.gov.br/web/fazenda/w/layoutnotafiscal',f:'Prefeitura de SP',of:1}],
@@ -199,12 +198,12 @@ const CID=[
  it:[
  {t:'base',lei:'Lei Complementar 5.727/2009 (Código Tributário Municipal)',res:'Lei do ISS de Rio Verde, consolidada com as alterações posteriores.',u:'https://rioverde.go.gov.br/wp-uploads/2021/01/CODIGO-TRIBUTARIO-MUNICIPAL-DE-RIO-VERDE-GO.pdf',f:'Prefeitura de Rio Verde',of:1},
  {t:'base',lei:'Lista de serviços e alíquotas',res:'Tabela da Prefeitura com a alíquota de ISS de cada serviço.',u:'https://www.rioverde.go.gov.br/wp-uploads/2021/01/LISTA-DE-SERVICOS-ALIQUOTAS.pdf',f:'Prefeitura de Rio Verde',of:1},
- {t:'ok',lei:'Comunicado da Secretaria Municipal da Fazenda',res:'Até 31/12/2026 ainda se emite pelo sistema municipal (menos Simples e MEI, que já usam o Nacional).',u:'https://tribunadoplanalto.com.br/rio-verde-tera-novo-sistema-de-emissao-de-nota-fiscal-de-servicos-em-2027-entenda/',f:'Tribuna do Planalto'},
+ {t:'ok',lei:'Comunicado da Secretaria Municipal da Fazenda',res:'Até 31/12/2026 ainda se emite pelo sistema municipal.',u:'https://tribunadoplanalto.com.br/rio-verde-tera-novo-sistema-de-emissao-de-nota-fiscal-de-servicos-em-2027-entenda/',f:'Tribuna do Planalto'},
  {t:'no',lei:'Comunicado da Secretaria Municipal da Fazenda',res:'A partir de 01/01/2027, empresas, autônomos e escritórios só emitem pelo Portal Nacional.',u:'https://notagateway.com.br/blog/rio-verde-go-migrara-emissao-de-nfs-e-para-o-portal-nacional-a-partir-de-2027/',f:'Nota Gateway'},
  {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Rio Verde está com a retenção pelo tomador ativada para os serviços da lista da lei federal.',u:'https://buscadorncm.com.br/iss/go/rio-verde',f:'Buscador NCM'}],
  gap:'O comunicado original da Secretaria da Fazenda e o decreto da migração.'},
 
-{id:'trindade',nome:'Trindade',uf:'GO',s:'pro',sit:'Sistema municipal · Simples e MEI no Emissor Nacional',
+{id:'trindade',nome:'Trindade',uf:'GO',s:'pro',sit:'Sistema municipal',
  sum:'O código prevê nota eletrônica e nota avulsa em sistema próprio, e prazo fixo para recolher o ISS retido.',
  meus:[['Seu vencimento REST','dia 15'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
  it:[
@@ -215,7 +214,7 @@ const CID=[
  {t:'ret',lei:'LC 018/2014 (partilha do ISS)',res:'O ISS dos subitens 4.22, 4.23, 5.09, 15.01 e 15.09 é dividido entre a cidade do prestador e a do tomador.',u:'https://leismunicipais.com.br/codigo-tributario-trindade-go',f:'Leis Municipais'}],
  gap:'Decreto próprio de NFS-e, prazos de cancelamento e data em que todos passam ao Emissor Nacional.'},
 
-{id:'silvania',nome:'Silvânia',uf:'GO',s:'pro',sit:'Sistema municipal · Simples e MEI no Emissor Nacional',
+{id:'silvania',nome:'Silvânia',uf:'GO',s:'pro',sit:'Sistema municipal',
  sum:'O código tributário está em revisão na Câmara, então a lei-base pode mudar.',
  meus:[['Seu vencimento REST','dia 15'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
  it:[
@@ -234,7 +233,7 @@ const CID=[
  {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Mineiros não aparece com a retenção pelo tomador ativada. Confirme com a Prefeitura quem deve reter.',u:'https://buscadorncm.com.br/iss/go/mineiros',f:'Buscador NCM'}],
  gap:'Decreto de NFS-e e prazos de cancelamento.'},
 
-{id:'cacapava',nome:'Caçapava',uf:'SP',s:'pro',sit:'Sistema municipal · Simples e MEI no Emissor Nacional',
+{id:'cacapava',nome:'Caçapava',uf:'SP',s:'pro',sit:'Sistema municipal',
  sum:'Foi a cidade com menos norma oficial on-line. Use como ponto de partida e confirme com a Prefeitura.',
  meus:[['Seu vencimento REST','dia 10'],['Seu vencimento guia ISS','dia 15'],['Entrega da guia ao financeiro','dia 10']],
  it:[
@@ -243,14 +242,12 @@ const CID=[
  {t:'ret',lei:'LC 116/2003, art. 6º (parametrização no sistema nacional)',res:'No sistema nacional, Caçapava não aparece com a retenção pelo tomador ativada.',u:'https://buscadorncm.com.br/iss/sp/cacapava',f:'Buscador NCM'}],
  gap:'Decreto de NFS-e, prazos de cancelamento e data de migração total. Contato: Secretaria de Finanças, Divisão de Fiscalização Tributária.'},
 
-{id:'senador-canedo',nome:'Senador Canedo',uf:'GO',s:'pro',sit:'Emissor local no padrão nacional desde 01/01/2026 · Simples e MEI no Emissor Nacional',
+{id:'senador-canedo',nome:'Senador Canedo',uf:'GO',s:'pro',sit:'Emissor local no padrão nacional desde 01/01/2026',
  sum:'Código tributário novo (2025) e emissor local adaptado ao padrão nacional.',
  meus:[['Seu vencimento REST','dia 10'],['Seu vencimento guia ISS','dia 10'],['Entrega da guia ao financeiro','dia 5']],
  it:[
  {t:'base',lei:'Lei Complementar 2.970/2025 (Código Tributário Municipal)',res:'Novo código tributário de Senador Canedo, que substituiu a Lei 779/2001.',u:'https://www.grancursosonline.com.br/cursos/por-concurso/iss-senador-canedo-go-fiscal-de-tributos-municipais-pos-edital',f:'Edital do concurso ISS'},
- {t:'ok',lei:'LC 214/2025, art. 62 (adequação local)',res:'Para quem não é do Simples, a emissão continua no emissor local, que segue a tabela nacional de serviços desde 01/01/2026.',u:'https://notagateway.com.br/?p=9646',f:'Nota Gateway'},
- {t:'no',lei:'Padrão nacional da NFS-e',res:'Cada nota pode ter um único item de serviço.',u:'https://notagateway.com.br/?p=9646',f:'Nota Gateway'},
- {t:'no',lei:'Resolução CGSN 191/2026',res:'Desde 01/11/2026, ME e EPP do Simples só emitem pelo Emissor Nacional.',u:'https://notagateway.com.br/blog/senador-canedo-go-simples-nacional-passa-a-usar-emissor-nacional-para-nfs-e-a-partir-de-novembro/',f:'Nota Gateway'}],
+ {t:'ok',lei:'LC 214/2025, art. 62 (adequação local)',res:'A emissão continua no emissor local, que segue a tabela nacional de serviços desde 01/01/2026.',u:'https://notagateway.com.br/?p=9646',f:'Nota Gateway'},],
  gap:'Texto oficial do código tributário e prazos de cancelamento.'}
 ];
 /* Construção, incorporação e loteamento: NAT vale para todas; OB por cidade. */
@@ -331,21 +328,16 @@ const UP={
   {d:'2026-11-01',lei:'Portaria municipal',res:'Começou a emissão exclusiva pelo Portal Nacional para todos os contribuintes. O emissor da Prefeitura saiu do ar para emissão.',u:'https://tribunadoplanalto.com.br/?p=116511',f:'Tribuna do Planalto'},
   {d:'2025-12-02',lei:'Decreto 2.707/2025',res:'Publicado o decreto que cria o novo sistema de gestão do ISS e lista os documentos fiscais aceitos.',u:'https://legisla.casacivil.go.gov.br/api/v2/aparecida-de-goiania/pesquisa/legislacoes/112674/pdf',f:'Casa Civil GO',of:1}],
  'sao-paulo':[
-  {d:'2026-10-19',lei:'Resolução CGSN 191/2026',res:'A Prefeitura avisou a migração do Simples para o ambiente nacional a partir de 01/11/2026; o sistema de SP fica para consulta e notas retroativas.',u:'https://notadomilhao.sf.prefeitura.sp.gov.br/noticias/migracao-de-contribuintes-do-simples-nacional-para-o-ambiente-nacional/',f:'Nota do Milhão',of:1},
-  {d:'2026-10-01',lei:'Decreto 65.599/2026',res:'Publicada a Consolidação das Leis Tributárias do Município.',u:'https://prefeitura.sp.gov.br/documents/d/fazenda/boletim-sf-outubro-2026-v2-1-pdf',f:'Boletim SF out/2026',of:1},
-  {d:'2026-08-11',lei:'Resolução CGSN 191/2026',res:'A exigência do Emissor Nacional para o Simples foi adiada de 01/09 para 01/11/2026.',u:'https://notadomilhao.sf.prefeitura.sp.gov.br/noticias/exigencia-de-emissao-da-nfs-e-pelo-sistema-nacional-e-para-1o-de-novembro-de-2026/',f:'Nota do Milhão',of:1}],
+  {d:'2026-10-01',lei:'Decreto 65.599/2026',res:'Publicada a Consolidação das Leis Tributárias do Município.',u:'https://prefeitura.sp.gov.br/documents/d/fazenda/boletim-sf-outubro-2026-v2-1-pdf',f:'Boletim SF out/2026',of:1},],
  'rio-verde':[
   {d:'2026-12-03',lei:'Comunicado da Secretaria Municipal da Fazenda',res:'Anunciada a emissão exclusiva pelo Portal Nacional a partir de 01/01/2027 para empresas, autônomos e escritórios.',u:'https://tribunadoplanalto.com.br/rio-verde-tera-novo-sistema-de-emissao-de-nota-fiscal-de-servicos-em-2027-entenda/',f:'Tribuna do Planalto'}],
- 'trindade':[
-  {d:'2026-11-01',lei:'Resolução CGSN 191/2026',res:'Empresas do Simples passaram a emitir só pelo Emissor Nacional. Não encontrei outra novidade municipal recente.',u:'https://economia.df.gov.br/documents/d/seec/resol-cgsn-n-191-2026-pdf',f:'Resolução CGSN 191',of:1}],
+ 'trindade':[],
  'silvania':[
   {d:'2025-12-18',lei:'Projeto de Lei 133/2025',res:'Audiência pública na Câmara sobre a proposta que altera o Código Tributário (Lei 1.913/2017).',u:'https://silvania.go.leg.br/camara-de-silvania-realiza-audiencia-publica-sobre-o-codigo-tributario/',f:'Câmara de Silvânia',of:1}],
  'mineiros':[
   {d:'2026-12-01',lei:'Aviso da Secretaria Municipal da Fazenda',res:'O portal GISS anuncia a emissão exclusiva pelo Portal Nacional a partir de janeiro/2027.',u:'https://mineiros.giss.com.br/',f:'GISS Mineiros',of:1}],
- 'cacapava':[
-  {d:'2026-11-01',lei:'Resolução CGSN 191/2026',res:'Empresas do Simples passaram a emitir só pelo Emissor Nacional. Não encontrei outra novidade municipal recente.',u:'https://economia.df.gov.br/documents/d/seec/resol-cgsn-n-191-2026-pdf',f:'Resolução CGSN 191',of:1}],
+ 'cacapava':[],
  'senador-canedo':[
-  {d:'2026-11-01',lei:'Resolução CGSN 191/2026',res:'A Prefeitura comunicou que ME e EPP do Simples emitem só pelo Emissor Nacional (web ou API).',u:'https://notagateway.com.br/blog/senador-canedo-go-simples-nacional-passa-a-usar-emissor-nacional-para-nfs-e-a-partir-de-novembro/',f:'Nota Gateway'},
   {d:'2025-12-31',lei:'Adequação ao padrão nacional',res:'Anunciado o novo emissor local no padrão nacional a partir de 01/01/2026, com um item de serviço por nota.',u:'https://notagateway.com.br/?p=9646',f:'Nota Gateway'}]
 };
 const ATUAL='10/12/2026';
@@ -400,17 +392,18 @@ window.__desenha();
  <div class="fh"><h1>Guia: como emitir cada nota</h1></div>
  <p class="sum gn-intro">Todos os códigos de serviço da empresa (os marcados ★ são os que vocês usam) e os demais ligados a incorporação, construção, loteamento, comercialização e publicidade. Para cada um: o código da LC 116 (ex.: 07.02) e o código de tributação da NFS-e Nacional (ex.: 07.02.02), em qual cidade o ISS é devido, se quem contrata retém ISS, IRRF, PIS/COFINS/CSLL e INSS, se há dedução de materiais e o que precisa constar na nota. A lei de cada cidade pode acrescentar regras: veja também a ficha da prefeitura.</p>
  <div class="gn-box lp">
-  <h3>Sua empresa: Lucro Presumido</h3>
-  <p><b>Emissão:</b> a obrigação de emitir só pelo Emissor Nacional desde 01/11/2026 é do Simples Nacional, não do Lucro Presumido. A empresa emite pelo sistema de cada prefeitura até a cidade migrar todos (Aparecida já migrou; Rio Verde e Mineiros migram em 01/01/2027). <a class="src of" href="https://economia.df.gov.br/documents/d/seec/resol-cgsn-n-191-2026-pdf">Res. CGSN 191/2026 ↗</a></p>
+  <h3>Nossa empresa: Lucro Presumido, tomadora</h3>
+  <p><b>Nós somos tomadores na maioria das notas.</b> Por isso cada código abaixo diz o que <b>nós</b> fazemos ao receber a nota: reter ou não o ISS, o IRRF, o PIS/COFINS/CSLL e o INSS, e como lançar na REST e na EFD-Reinf.</p>
+  <p><b>Emissão das nossas próprias notas:</b> pelo sistema de cada prefeitura até a cidade passar todos para o Portal Nacional (Aparecida já passou; Rio Verde e Mineiros passam em 01/01/2027).</p>
   <p><b>Nas notas que vocês contratam</b>, além do ISS, confira quatro retenções federais: <b>IRRF</b> (1,5% em serviços profissionais e corretagem/publicidade; 1% em limpeza, conservação, segurança, vigilância e locação de mão de obra), <b>PIS/COFINS/CSLL</b> (4,65% em serviços profissionais, limpeza, conservação, manutenção, segurança, vigilância e locação de mão de obra) e <b>INSS</b> (11% em empreitada e cessão de mão de obra). <a class="src of" href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/irrf/mafon-2025.pdf">MAFON 2025 ↗</a> <a class="src sec" href="https://www.legisweb.com.br/legislacao/?id=75965">IN SRF 459/2004 ↗</a></p>
-  <p><b>Prestador do Simples Nacional:</b> não se retém IRRF nem PIS/COFINS/CSLL se ele declarar na nota que é optante. ISS e INSS continuam podendo ser retidos. <a class="src sec" href="https://agilize.com.br/artigos/retencao-ir-servicos-entre-empresas">Agilize (IN RFB 765/2007) ↗</a></p>
+  <p><b>Única exceção que muda o nosso trabalho:</b> se a nota do prestador disser "optante pelo Simples Nacional", não retemos IRRF nem PIS/COFINS/CSLL; ISS e INSS seguem as regras normais. <a class="src sec" href="https://agilize.com.br/artigos/retencao-ir-servicos-entre-empresas">Agilize (IN RFB 765/2007) ↗</a></p>
  </div>
  <div class="gn-box">
   <h3>O que é substituto tributário?</h3>
   <p>É a empresa que a lei manda <b>reter o ISS</b> do prestador e pagar no lugar dele. Isso acontece de dois jeitos:</p>
   <p><b>1. Pela lei nacional</b> (LC 116, art. 6º §2º, II): toda empresa que contrata serviços como obra (07.02), demolição (07.04), reforma (07.05), entulho (07.09), limpeza (07.10), fiscalização de obra (07.19), vigilância (11.02), mão de obra (17.05) e eventos (17.10) <b>sempre</b> retém. <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm">LC 116 ↗</a></p>
   <p><b>2. Pela lei da cidade:</b> a prefeitura pode nomear empresas como substitutas, que então retêm o ISS de <b>todos</b> os serviços que contratam. Em Goiânia, por exemplo, o Decreto 1.639/2011 lista quem é substituto. Confira na Prefeitura se a sua empresa está nessa situação em cada cidade. <a class="src of" href="https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2011/decreto16392011.pdf">Decreto 1.639/2011 ↗</a></p>
-  <p><b>Prestador do Simples Nacional:</b> quando houver retenção, use a alíquota que ele informar na nota. <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm">LC 123/2006, art. 21 §4º ↗</a></p>
+  
  </div>
  <div class="gn-filt" id="gnf"></div>
  <div id="gnl"></div>
@@ -426,7 +419,6 @@ const F={
  inss:{u:'https://tce.sp.gov.br/sites/default/files/publicacoes/IN%20RFB%20%C2%A0N%C2%BA%C2%A02110%20%C2%A0-%C2%A0%202022.pdf',f:'IN RFB 2.110/2022 (retenção de 11%)',of:1},
  ir:{u:'https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/irrf/mafon-2025.pdf',f:'Receita: MAFON 2025 (IRRF, códigos 1708/8045/5952)',of:1},
  csrf:{u:'https://www.legisweb.com.br/legislacao/?id=75965',f:'IN SRF 459/2004 (PIS/COFINS/CSLL retidos)',of:0},
- sn:{u:'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm',f:'LC 123/2006, art. 21 §4º (prestador do Simples)',of:1},
  gyn:{u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2011/decreto16392011.pdf',f:'Goiânia: Decreto 1.639/2011 (substitutos)',of:1},
  in19:{u:'https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2025/dc_20250825_000002824_ane_000000005.pdf',f:'Goiânia: IN 19/2025 (nota de obra)',of:1},
  corr:{u:'https://capital.sp.gov.br/documents/d/fazenda/sc-15-2025-pdf',f:'SP: Solução de Consulta 15/2025',of:1},
@@ -468,7 +460,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function cenarios(x){
  if(x.loc==='x')return['Não se aplica.','Não se aplica.'];
  const onde=x.loc==='l'?'na cidade onde o serviço foi feito':'na cidade do prestador';
- const sub='<b>Retém.</b> Desconte o ISS do pagamento, recolha a guia '+onde+' até o vencimento de lá e lance a nota na REST/declaração de tomados como <i>ISS retido</i>. A nota do prestador deve vir marcada "ISS retido pelo tomador".';
+ const sub='<b>Retém.</b> Desconte o ISS do pagamento, recolha a guia '+onde+' até o vencimento de lá e lance a nota na REST/declaração de tomados como <i>ISS retido</i>. Retenções federais (IRRF, PIS/COFINS/CSLL, INSS) vão na EFD-Reinf. A nota do prestador deve vir marcada "ISS retido pelo tomador".';
  const nao=x.r6?'<b>Retém mesmo assim.</b> Este código está no art. 6º §2º, II da LC 116: toda empresa (pessoa jurídica) que contrata este serviço é responsável pelo ISS, sendo ou não substituta pela lei da cidade. Faça igual ao lado.':'<b>Não retém.</b> O prestador recolhe o próprio ISS '+onde+'. A nota vem sem retenção e você só a lança na REST como serviço tomado <i>sem retenção</i>, conferindo se o ISS foi para a cidade certa.';
  return[sub,nao];
 }
