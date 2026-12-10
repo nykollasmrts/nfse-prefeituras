@@ -1,4 +1,23 @@
 {
-  "atualizado": "10/12/2026",
-  "itens": []
+ "atualizado": "10/12/2026",
+ "itens": [
+  {
+   "cidade": "todas",
+   "d": "2026-12-10",
+   "lei": "LC 214/2025, art. 509 (altera Lei 10.833, art. 30)",
+   "res": "Pagamentos feitos a partir de 01/01/2027: acaba a retenção de PIS e COFINS na nota de serviço; fica só a CSLL de 1%. Vale a data do pagamento.",
+   "u": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+   "f": "Planalto",
+   "of": 1
+  },
+  {
+   "cidade": "goiania",
+   "d": "2026-12-07",
+   "lei": "PLC 40/2026 (altera a LC 344/2021)",
+   "res": "Projeto em votação na Câmara retira do Código Tributário os descontos de material na base do ISS de obra. Ainda não é lei.",
+   "u": "https://www.goiania.go.leg.br/sala-de-imprensa/TV-Camara/Direto-da-Camara/Direto-da-Camara_noticias/revisao-do-codigo-tributario-de-goiania-chega-a-camara-1",
+   "f": "Câmara de Goiânia",
+   "of": 1
+  }
+ ]
 }
