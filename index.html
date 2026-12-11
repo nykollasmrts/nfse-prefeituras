@@ -70,7 +70,6 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
   </div>
  </div>
 </header>
-<section class="band" style="padding-top:8px;padding-bottom:8px"><div class="wrap novbox"><h2>Novidades <small>últimos 7 dias · verificado em <span data-atual>10/12/2026</span></small></h2><div id="novs"></div></div></section>
 <section class="band" style="padding-top:0;padding-bottom:8px"><div class="wrap"><a class="guia-btn" href="#notas">🧾 Guia: como emitir cada nota (obra, loteamento, corretagem, publicidade) →</a></div></section>
 <div class="bar"><div class="in" id="filtros"><span class="lbl">Filtrar:</span></div></div>
 <main class="band" style="padding-top:20px">
@@ -87,6 +86,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
  </div>
  <p id="vazio" class="hide" style="max-width:1240px;margin:16px auto;color:var(--mute)">Nenhuma prefeitura nessa categoria.</p>
 </main>
+<section class="band" style="padding-top:8px;padding-bottom:20px"><div class="wrap novbox"><h2>Novidades <small>últimos 7 dias · verificado em <span data-atual>10/12/2026</span></small></h2><div id="novs"></div></div></section>
 <section class="band gen">
  <div class="wrap">
   <h2>Regras nacionais (valem nas 9)</h2>
@@ -134,7 +134,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 .meus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:18px}
 .meus div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .meus small{display:block;color:var(--mute);font-size:13px}.meus b{font-family:"Space Grotesk",sans-serif;font-size:20px;white-space:nowrap}
-.blk{margin-bottom:22px}
+.blk{margin-bottom:22px}.lfil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 18px}.lfil .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}.lfil .f{font-size:13px;min-height:36px;padding:6px 12px}.lfh{display:none!important}
 .blk>h2{font-size:18px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
 .blk.ok>h2{color:var(--ok);border-color:var(--ok)}.blk.no>h2{color:var(--no);border-color:var(--no)}.blk.gap>h2{color:var(--warn);border-color:var(--warn)}
 .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 14px}
@@ -368,18 +368,20 @@ window.__NOVO_DIAS=7;
 const hoje=new Date();const lim=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-window.__NOVO_DIAS);
 const ehNovo=d=>{const[a,b,c]=d.split('-').map(Number);return new Date(a,b-1,c)>=lim};
 window.__UP=UP;window.__ehNovo=ehNovo;window.__dbr=dbr;window.__esc=esc;window.__item=item;
+const LF=[['','Todas as leis'],['novas','Leis novas'],['base','Leis-base'],['regras','Pode / Não pode'],['ret','Retenção'],['prazos','Prazos']];
 window.__desenha=function(){for(const k in UP)UP[k].forEach(i=>i.novo=ehNovo(i.d));
 document.getElementById('fichas').innerHTML=CID.map(c=>`<section class="band ficha hide" data-city="${c.id}" data-s="${c.s}">
  <a class="back" href="#">← Todas as prefeituras</a>
  <div class="fh"><h1>${esc(c.nome)}</h1><span class="uf">${c.uf}</span></div>
  <span class="sit">${esc(c.sit)}</span>
  <p class="sum">${esc(c.sum)}</p>
-${ADN[c.id]?`<div class="blk adn"><h2>🛰 No Sistema Nacional da NFS-e</h2><dl class="it"><dt>Emissor Nacional</dt><dd><b>${esc(ADN[c.id].e)}</b></dd><dt>Convênio desde</dt><dd>${ADN[c.id].c}</dd><dt>Código de serviço</dt><dd>${esc(ADN[c.id].k)}</dd><dt>Observação</dt><dd>${esc(ADN[c.id].o)} Prestador do Simples Nacional emite pelo Emissor Nacional desde 01/11/2026 em todas as cidades.</dd><dt>Fonte</dt><dd><a class="src sec" href="${ADN[c.id].u}">Parâmetros municipais do Sistema Nacional (dados de 05 e 06/11/2026), via Buscador NCM (secundária) ↗</a></dd></dl></div>`:''}
- <div class="blk up"><h2>Atualizações recentes <small>verificado em <span data-atual>${ATUAL}</span></small></h2>${(UP[c.id]||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)).map(i=>item(Object.assign({},i,{lei:dbr(i.d)+' · '+i.lei}))).join('')||'<p class="gaptxt">Nenhuma novidade encontrada.</p>'}</div>
- <div class="blk pz"><h2>⏱ Prazos da prefeitura com a empresa</h2>${(PZ[c.id]||[]).map(item).join('')||'<p class="gaptxt">Prazo legal de vencimento do ISS e de entrega da declaração não localizado em norma on-line. Os dias abaixo são do seu controle interno.</p>'}</div>
- <div class="meus">${c.meus.map(m=>`<div><small>${esc(m[0])}</small><b>${esc(m[1])}</b></div>`).join('')}</div>
- ${BL.map(([t,cls,tit])=>{const its=c.it.filter(i=>i.t===t);const b=its.length?`<div class="blk ${cls}"><h2>${tit}</h2>${its.map(item).join('')}</div>`:'';return t!=='base'?b:b+`<div class="blk obra"><h2>🏗 Leis-base: construção, incorporação e loteamento</h2><p class="obi">Regras desta prefeitura · <a href="#notas">ver o guia de como emitir cada nota →</a></p>${(OB[c.id]||[]).map(item).join('')}${OBGAP[c.id]?`<p class="gaptxt">${esc(OBGAP[c.id])}</p>`:''}<details class="nat"><summary>Regras nacionais que valem aqui (${NAT.length})</summary>${NAT.map(item).join('')}</details></div>`}).join('')}
- <div class="blk gap"><h2>Não localizado</h2><p class="gaptxt">${esc(c.gap)}</p></div>
+ <div class="lfil" role="group" aria-label="Filtrar leis"><span class="lbl">Mostrar:</span>${LF.map(([k,t],n)=>`<button type="button" class="f" data-lf="${k}" aria-pressed="${n===0}">${t}</button>`).join('')}</div>
+${ADN[c.id]?`<div class="blk adn" data-g="base"><h2>🛰 No Sistema Nacional da NFS-e</h2><dl class="it"><dt>Emissor Nacional</dt><dd><b>${esc(ADN[c.id].e)}</b></dd><dt>Convênio desde</dt><dd>${ADN[c.id].c}</dd><dt>Código de serviço</dt><dd>${esc(ADN[c.id].k)}</dd><dt>Observação</dt><dd>${esc(ADN[c.id].o)} Prestador do Simples Nacional emite pelo Emissor Nacional desde 01/11/2026 em todas as cidades.</dd><dt>Fonte</dt><dd><a class="src sec" href="${ADN[c.id].u}">Parâmetros municipais do Sistema Nacional (dados de 05 e 06/11/2026), via Buscador NCM (secundária) ↗</a></dd></dl></div>`:''}
+ <div class="blk up" data-g="novas"><h2>Atualizações recentes <small>verificado em <span data-atual>${ATUAL}</span></small></h2>${(UP[c.id]||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)).map(i=>item(Object.assign({},i,{lei:dbr(i.d)+' · '+i.lei}))).join('')||'<p class="gaptxt">Nenhuma novidade encontrada.</p>'}</div>
+ <div class="blk pz" data-g="prazos"><h2>⏱ Prazos da prefeitura com a empresa</h2>${(PZ[c.id]||[]).map(item).join('')||'<p class="gaptxt">Prazo legal de vencimento do ISS e de entrega da declaração não localizado em norma on-line. Os dias abaixo são do seu controle interno.</p>'}</div>
+ <div class="meus" data-g="prazos">${c.meus.map(m=>`<div><small>${esc(m[0])}</small><b>${esc(m[1])}</b></div>`).join('')}</div>
+ ${BL.map(([t,cls,tit])=>{const its=c.it.filter(i=>i.t===t);const b=its.length?`<div class="blk ${cls}" data-g="${t==='base'?'base':t==='ret'?'ret':'regras'}"><h2>${tit}</h2>${its.map(item).join('')}</div>`:'';return t!=='base'?b:b+`<div class="blk obra" data-g="base"><h2>🏗 Leis-base: construção, incorporação e loteamento</h2><p class="obi">Regras desta prefeitura · <a href="#notas">ver o guia de como emitir cada nota →</a></p>${(OB[c.id]||[]).map(item).join('')}${OBGAP[c.id]?`<p class="gaptxt">${esc(OBGAP[c.id])}</p>`:''}<details class="nat"><summary>Regras nacionais que valem aqui (${NAT.length})</summary>${NAT.map(item).join('')}</details></div>`}).join('')}
+ <div class="blk gap" data-g="gap"><h2>Não localizado</h2><p class="gaptxt">${esc(c.gap)}</p></div>
 </section>`).join('');
 };
 window.__desenha();
@@ -655,18 +657,19 @@ painel();desenha();
  function novidades(){
   const box=document.getElementById('novs');if(!box)return;
   const nomes={};cards.forEach(c=>nomes[c.dataset.id]=c.querySelector('h3').textContent);
-  const lista=[];for(const k in window.__UP)window.__UP[k].forEach(i=>{if(i.novo)lista.push([k,i])});
+  const T=window.__TODAS||new Set(),vist=new Set(),lista=[];for(const k in window.__UP)window.__UP[k].forEach(i=>{if(!i.novo)return;const key=i.d+'|'+i.lei;if(T.has(key)){if(vist.has(key))return;vist.add(key);lista.push(['',i])}else lista.push([k,i])});
   lista.sort((a,b)=>b[1].d.localeCompare(a[1].d));
-  cards.forEach(c=>{const n=(window.__UP[c.dataset.id]||[]).filter(i=>i.novo).length;let b=c.querySelector('.cnv');if(!b){b=document.createElement('span');b.className='cnv';c.querySelector('.top').append(b)}b.textContent=n?'*NOVO · '+n:'';b.classList.toggle('hide',!n)});
-  box.innerHTML=lista.length?lista.map(([k,i])=>`<a class="nvi" href="#${k}"><span class="nv">*NOVO</span><b>${window.__esc(nomes[k]||k)}</b> · ${window.__dbr(i.d)} · ${window.__esc(i.lei)}</a>`).join(''):'<p class="note">Nenhuma novidade nos últimos 7 dias.</p>';
+  cards.forEach(c=>{const b=c.querySelector('.cnv');if(b)b.remove()});
+  box.innerHTML=lista.length?lista.map(([k,i])=>`<a class="nvi" href="#${k}"><span class="nv">*NOVO</span><b>${k?window.__esc(nomes[k]||k):'Todas as prefeituras'}</b> · ${window.__dbr(i.d)} · ${window.__esc(i.lei)}</a>`).join(''):'<p class="note">Nenhuma novidade nos últimos 7 dias.</p>';
  }
+ document.addEventListener('click',e=>{const b=e.target.closest('.lfil .f');if(!b)return;const f=b.closest('.ficha'),g=b.dataset.lf;f.querySelectorAll('.lfil .f').forEach(x=>x.setAttribute('aria-pressed',x===b));f.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('lfh',!!g&&x.dataset.g!==g))});
  function montaFichas(){fichas.length=0;document.querySelectorAll('.ficha').forEach(f=>fichas.push(f))}
  async function carregaNovas(){
   try{
    const r=await fetch('novidades.json',{cache:'no-store'});if(!r.ok)return;
    const j=await r.json();
    if(j.atualizado)document.querySelectorAll('[data-atual]').forEach(e=>e.textContent=j.atualizado);
-   const TODAS=cards.map(c=>c.dataset.id);(j.itens||[]).forEach(i=>{(i.cidade==='todas'?TODAS:[i.cidade]).forEach(k=>{if(!window.__UP[k])window.__UP[k]=[];if(!window.__UP[k].some(x=>x.d===i.d&&x.lei===i.lei))window.__UP[k].push(Object.assign({},i))})});
+   const TODAS=cards.map(c=>c.dataset.id);window.__TODAS=new Set((j.itens||[]).filter(i=>i.cidade==='todas').map(i=>i.d+'|'+i.lei));(j.itens||[]).forEach(i=>{(i.cidade==='todas'?TODAS:[i.cidade]).forEach(k=>{if(!window.__UP[k])window.__UP[k]=[];if(!window.__UP[k].some(x=>x.d===i.d&&x.lei===i.lei))window.__UP[k].push(Object.assign({},i))})});
    window.__desenha();montaFichas();ligaFichas();render();route();novidades();
   }catch(e){}
  }
