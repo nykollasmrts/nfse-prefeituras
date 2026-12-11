@@ -50,7 +50,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 .c .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--ink)}
 .tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--hot);color:#fff;white-space:nowrap;align-self:flex-start}
 .novbox{background:var(--card);border:2px solid var(--hot);border-radius:14px;padding:16px 18px}.novbox h2 small{font:400 13px Inter,sans-serif;color:var(--mute);margin-left:8px}#novs{display:grid;gap:8px;margin-top:10px}
-.nvi{display:block;text-decoration:none;padding:8px 10px;background:var(--card2);border-radius:8px;font-size:15px}.nvi:hover{outline:1px solid var(--hot)}
+.nvi{display:block;padding:8px 10px;background:var(--card2);border-radius:8px;font-size:15px;margin-bottom:6px}.nvi:hover{outline:1px solid var(--hot)}.nvi summary{cursor:pointer;list-style-position:outside}.nvi[open]{outline:1px solid var(--hot)}.nvc{padding:8px 4px 2px}.nvc p{margin:0 0 6px;max-width:85ch}.nvl{font-size:14px}
 .nv{display:inline-block;background:var(--hot);color:#fff;font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:2px}.cnv{font-size:12px;font-weight:700;background:var(--hot);color:#fff;padding:2px 8px;border-radius:6px;white-space:nowrap}
 .guia-btn{display:flex;align-items:center;min-height:52px;padding:12px 18px;border-radius:12px;background:var(--warn);color:#111418;font-weight:700;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-size:17px}
 .gen{background:var(--card);border-top:1px solid var(--line);margin-top:28px}
@@ -662,7 +662,7 @@ painel();desenha();
   const T=window.__TODAS||new Set(),vist=new Set(),lista=[];for(const k in window.__UP)window.__UP[k].forEach(i=>{if(!i.novo)return;const key=i.d+'|'+i.lei;if(T.has(key)){if(vist.has(key))return;vist.add(key);lista.push(['',i])}else lista.push([k,i])});
   lista.sort((a,b)=>b[1].d.localeCompare(a[1].d));
   cards.forEach(c=>{const b=c.querySelector('.cnv');if(b)b.remove()});
-  box.innerHTML=lista.length?lista.map(([k,i])=>`<a class="nvi" href="#${k}"><span class="nv">*NOVO</span><b>${k?window.__esc(nomes[k]||k):'Todas as prefeituras'}</b> · ${window.__dbr(i.d)} · ${window.__esc(i.lei)}</a>`).join(''):'<p class="note">Nenhuma novidade nos últimos 7 dias.</p>';
+  box.innerHTML=lista.length?lista.map(([k,i])=>{const E=window.__esc;return `<details class="nvi"><summary><span class="nv">*NOVO</span><b>${k?E(nomes[k]||k):'Todas as prefeituras'}</b> · ${window.__dbr(i.d)} · ${E(i.lei)}</summary><div class="nvc"><p>${E(i.res)}</p><p class="nvl"><a class="src ${i.of?'of':'sec'}" href="${E(i.u)}" target="_blank" rel="noopener">${E(i.f)} (${i.of?'oficial':'secundária'}) ↗</a>${k?` · <a href="#${k}">Abrir ficha de ${E(nomes[k]||k)} →</a>`:''}</p></div></details>`}).join(''):'<p class="note">Nenhuma novidade nos últimos 7 dias.</p>';
  }
  document.addEventListener('click',e=>{const b=e.target.closest('.lfil .f');if(!b)return;const f=b.closest('.ficha'),g=b.dataset.lf;f.querySelectorAll('.lfil .f').forEach(x=>x.setAttribute('aria-pressed',x===b));f.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('lfh',!!g&&x.dataset.g!==g))});
  function montaFichas(){fichas.length=0;document.querySelectorAll('.ficha').forEach(f=>fichas.push(f))}
