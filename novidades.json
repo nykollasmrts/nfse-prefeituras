@@ -1,23 +1,41 @@
 {
- "atualizado": "10/12/2026",
- "itens": [
-  {
-   "cidade": "todas",
-   "d": "2026-12-10",
-   "lei": "LC 214/2025, art. 509 (altera Lei 10.833, art. 30)",
-   "res": "Pagamentos feitos a partir de 01/01/2027: acaba a retenção de PIS e COFINS na nota de serviço; fica só a CSLL de 1%. Vale a data do pagamento.",
-   "u": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
-   "f": "Planalto",
-   "of": 1
-  },
-  {
-   "cidade": "goiania",
-   "d": "2026-12-07",
-   "lei": "PLC 40/2026 (altera a LC 344/2021)",
-   "res": "Projeto em votação na Câmara retira do Código Tributário os descontos de material na base do ISS de obra. Ainda não é lei.",
-   "u": "https://www.goiania.go.leg.br/sala-de-imprensa/TV-Camara/Direto-da-Camara/Direto-da-Camara_noticias/revisao-do-codigo-tributario-de-goiania-chega-a-camara-1",
-   "f": "Câmara de Goiânia",
-   "of": 1
-  }
- ]
+  "atualizado": "11/12/2026",
+  "itens": [
+    {
+      "cidade": "todas",
+      "d": "2026-12-10",
+      "lei": "LC 214/2025, art. 509 (altera Lei 10.833, art. 30)",
+      "res": "Pagamentos feitos a partir de 01/01/2027: acaba a retenção de PIS e COFINS na nota de serviço; fica só a CSLL de 1%. Vale a data do pagamento.",
+      "u": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "f": "Planalto",
+      "of": 1
+    },
+    {
+      "cidade": "goiania",
+      "d": "2026-12-07",
+      "lei": "PLC 40/2026 (altera a LC 344/2021)",
+      "res": "Projeto em votação na Câmara retira do Código Tributário os descontos de material na base do ISS de obra. Ainda não é lei.",
+      "u": "https://www.goiania.go.leg.br/sala-de-imprensa/TV-Camara/Direto-da-Camara/Direto-da-Camara_noticias/revisao-do-codigo-tributario-de-goiania-chega-a-camara-1",
+      "f": "Câmara de Goiânia",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "d": "2026-12-02",
+      "lei": "Decreto 13.194/2026 e Resolução CGIBS 23/2026 (alteram o Regulamento da CBS e do IBS)",
+      "res": "O governo ajustou as regras da CBS e do IBS para imóveis. Loteamento com obra em andamento em 31/12/2026 também pode usar o \"redutor de ajuste\" (desconto do custo do terreno na base do imposto da venda). Incorporadora e loteadora podem dividir esse redutor pela área de cada lote ou unidade, e podem usar valores estimados para gastos de urbanização ainda não pagos, com acerto depois do fim da obra (habite-se ou termo de verificação). Também esclarece a permuta com torna e amplia o conceito de serviço de construção civil. Vale a partir das vendas de 2027.",
+      "u": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/mf-e-cgibs-aperfeicoam-regulamento-da-cbs-e-do-ibs-para-ampliar-seguranca-juridica-e-facilitar-implementacao-da-reforma-tributaria",
+      "f": "Receita Federal",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "d": "2026-12-08",
+      "lei": "Nota Técnica 009 da NFS-e (CGNFS-e), Releases 1, 2 e 3",
+      "res": "Entrou em produção o novo leiaute da nota de serviço nacional (Emissor Nacional, consulta pública e DANFSe), com novos campos de IBS e CBS. O leiaute antigo continua funcionando por enquanto; a recomendação é que os sistemas estejam adaptados até 01/01/2027. Para nós como tomadores: as notas que recebermos podem vir no formato novo, e o sistema que importa as notas tomadas precisa aceitar esse formato.",
+      "u": "https://fenacon.org.br/reforma-tributaria/nfs-e-releases-1-2-e-3-da-nota-tecnica-009-entram-em-producao-em-08-de-dezembro/",
+      "f": "Fenacon",
+      "of": 0
+    }
+  ]
 }
