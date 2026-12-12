@@ -1,6 +1,33 @@
 {
-  "atualizado": "11/12/2026",
+  "atualizado": "12/12/2026",
   "itens": [
+    {
+      "cidade": "senador-canedo",
+      "d": "2026-12-11",
+      "lei": "Comunicado da Secretaria Municipal de Fazenda e Finanças",
+      "res": "A partir de terça-feira, 15/12/2026, toda nota de serviço de Senador Canedo passa a ser emitida só pelo Emissor Nacional (Portal Nacional da NFS-e), no lugar do sistema da prefeitura. Para nós como tomadores: as notas dos nossos prestadores de Senador Canedo passam a sair no padrão nacional; confira com eles a retenção do ISS na nota e consulte/baixe as notas tomadas pelo Portal Nacional. O comunicado não cita decreto nem fala de retenção, declaração ou cancelamento.",
+      "u": "https://senadorcanedo.go.gov.br/senador-canedo-adota-emissor-nacional-de-nota-fiscal-a-partir-do-dia-15/",
+      "f": "Prefeitura de Senador Canedo",
+      "of": 1
+    },
+    {
+      "cidade": "goiania",
+      "d": "2026-12-11",
+      "lei": "Projeto de lei complementar de revisão do Código Tributário (altera a LC 344/2021) — aprovado na CCJ",
+      "res": "A Comissão de Constituição e Justiça da Câmara aprovou a revisão do Código Tributário enviada pelo prefeito; agora vai para a 1ª votação em Plenário. A notícia da Câmara cita IPTU Social, novas taxas (projetos urbanísticos e publicação no Diário Oficial), correção pelo IPCA no lugar da Selic e cadastro de devedores contumazes; não menciona a dedução de materiais do ISS de obra. Ainda não é lei: por enquanto nada muda para nós.",
+      "u": "https://www.goiania.go.leg.br/sala-de-imprensa/agencia-camara-goiania/Agencia-Camara-Goiania_noticias/ccj-aprova-atualizacao-do-codigo-tributario-de-goiania",
+      "f": "Câmara de Goiânia",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "d": "2026-12-11",
+      "lei": "Ato Conjunto RFB/CGIBS nº 11/2026 (redutor de ajuste do IBS/CBS sobre imóveis)",
+      "res": "Publicado no DOU de 11/12/2026. Diz como estimar o valor de mercado em 31/12/2026 dos imóveis que não tiverem valor de referência no Sinter, para usar o \"redutor de ajuste\" (desconto na base do IBS/CBS da venda a partir de 2027). Pode ser por laudo técnico (NBR 14653) ou por alternativas como valor venal do IPTU, valor do ITBI corrigido pelo IPCA ou valor de referência do ITBI da prefeitura. A opção é informada na 1ª venda a partir de 01/01/2027, na NF-e de alienação de imóveis (modelo 77), e não pode ser mudada depois. Em loteamento e incorporação, a 1ª venda fixa o redutor dos lotes/unidades ainda não vendidos, dividido pela área ou valor de cada um. Guarde laudo e documentos até o fim do prazo de prescrição.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-cgibs-definem-como-estimar-e-comprovar-o-valor-de-109931",
+      "f": "Atlas Público",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "d": "2026-12-10",
