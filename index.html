@@ -70,7 +70,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
   </div>
  </div>
 </header>
-<section class="band" style="padding-top:0;padding-bottom:8px"><div class="wrap"><a class="guia-btn" href="#notas">🧾 Guia: como emitir cada nota (obra, loteamento, corretagem, publicidade) →</a></div></section>
+<section class="band" style="padding-top:0;padding-bottom:8px"><div class="wrap"><a class="guia-btn" href="#notas">🧾 Guia: como emitir cada nota (obra, loteamento, corretagem, publicidade) →</a><a class="guia-btn" href="#reforma" style="margin-top:8px;background:var(--nat)">🏛 Reforma Tributária: o que muda para o Grupo NB (lotes, incorporação, obras) →</a></div></section>
 <div class="bar"><div class="in" id="filtros"><span class="lbl">Filtrar:</span></div></div>
 <main class="band" style="padding-top:20px">
  <div class="grid" id="grid">
@@ -584,6 +584,150 @@ painel();desenha();
 }
 </script>
 
+<!-- ===================== REFORMA TRIBUTÁRIA (Grupo NB) ===================== -->
+<style>
+.rt-wrap{max-width:980px}
+.rt-sec{margin:26px 0 8px}.rt-sec>h2{font-size:20px;padding-bottom:6px;border-bottom:2px solid var(--nat);color:var(--nat);margin-bottom:12px}
+.rt-sec.lote>h2{color:var(--ok);border-color:var(--ok)}.rt-sec.toma>h2{color:var(--warn);border-color:var(--warn)}.rt-sec.itbi>h2{color:var(--no);border-color:var(--no)}.rt-sec.olho>h2{color:var(--hot);border-color:var(--hot)}
+.rt-tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.rt-tl>div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--nat);border-radius:12px;padding:12px 14px}
+.rt-tl h3{font-size:22px;color:var(--nat);margin-bottom:6px}.rt-tl p{margin:0 0 6px;font-size:15px}
+.rt-i{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.rt-i h3{font-size:17px;margin-bottom:6px}.rt-i p{margin:0 0 6px;max-width:80ch}.rt-i .nos{background:var(--card2);border-left:4px solid var(--ok);border-radius:8px;padding:8px 10px;margin:8px 0 6px}
+.rt-i .lei{font-size:13px;color:var(--mute);margin:6px 0 0}
+.rt-cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}.rt-cmp th,.rt-cmp td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.rt-cmp th{color:var(--mute);font-weight:600}
+.rt-chk{list-style:none;padding:0;margin:0}.rt-chk li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}.rt-chk li::before{content:"☐";position:absolute;left:4px;top:9px;color:var(--warn);font-size:18px}
+#rtnov .nvi{background:var(--card)}
+</style>
+<section class="band ficha hide" data-city="reforma" data-s="pro">
+ <div class="wrap rt-wrap">
+ <a class="back" href="#">← Todas as prefeituras</a>
+ <div class="fh"><h1>Reforma Tributária: o que muda para o Grupo NB</h1></div>
+ <p class="sum">O que a reforma do consumo (IBS e CBS no lugar de PIS, COFINS e ISS) muda para uma empresa de <b>incorporação, construção e venda de lotes</b>, no <b>Lucro Presumido</b> e <b>tomadora</b> na maioria das notas. Cada regra traz a lei e o link. <span style="color:var(--ok)">●</span> fonte oficial · ○ fonte secundária. Conferido em 17/12/2026.</p>
+
+ <div class="gn-box" style="max-width:none;border-left:5px solid var(--warn)">
+  <h3>Em uma frase</h3>
+  <p>A partir de <b>2027</b> o PIS e a COFINS acabam e entra a <b>CBS</b> (federal); de <b>2029 a 2032</b> o ISS vai diminuindo e o <b>IBS</b> (estados e municípios) vai subindo; em <b>2033</b> o ISS acaba. Na venda de lotes e imóveis, a alíquota é a metade da normal e há descontos na base (redutor de ajuste e redutor social). Para loteamentos com registro pedido até 31/12/2028 dá para escolher um regime simplificado de 3,65% sobre o que recebermos.</p>
+ </div>
+
+ <div class="rt-sec" id="rt-novs-box"><h2>Novidades da reforma <small style="font:400 13px Inter,sans-serif;color:var(--mute)">atualizadas todo dia junto com o site</small></h2><div id="rtnov"><p class="gaptxt">Carregando…</p></div></div>
+
+ <div class="rt-sec"><h2>1. Linha do tempo</h2>
+ <div class="rt-tl">
+  <div><h3>2026</h3><p><b>Ano de teste.</b> As notas destacam CBS de 0,9% e IBS de 0,1%.</p><p>O valor é compensado com PIS/COFINS, e quem cumpre as obrigações acessórias (emitir a nota com os campos novos) fica dispensado de recolher.</p><p class="lei">LC 214/2025, arts. 343, 346 e 348</p></div>
+  <div><h3>2027</h3><p><b>PIS e COFINS acabam; a CBS é cobrada de verdade.</b></p><p>Alíquota de referência da CBS: <b>10,5%</b> (Resolução do Senado 61/2026). Em 2027 e 2028 a CBS tem 0,1 ponto a menos e o IBS fica em 0,1% (0,05% estado + 0,05% município).</p><p class="lei">LC 214, arts. 344 e 347 · Res. SF 61/2026</p></div>
+  <div><h3>2029 a 2032</h3><p><b>ISS diminui aos poucos</b>: alíquotas 10%, 20%, 30% e 40% menores em 2029, 2030, 2031 e 2032. O IBS sobe no lugar.</p><p>Até 2032 continuamos retendo e declarando ISS nas prefeituras.</p><p class="lei">LC 214, art. 508</p></div>
+  <div><h3>2033</h3><p><b>ISS e ICMS acabam.</b> Ficam só IBS e CBS.</p><p class="lei">EC 132/2023 (cronograma do Senado)</p></div>
+ </div>
+ <p style="margin-top:10px"><a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 (Planalto) ↗</a><a class="src of" href="https://www12.senado.leg.br/noticias/materias/2024/12/16/novos-tributos-comecam-a-ser-testados-em-2026-e-transicao-vai-ate-2033" target="_blank" rel="noopener">Agência Senado: cronograma 2026–2033 ↗</a><a class="src of" href="https://www12.senado.leg.br/tv/programas/senado-noticias/2026/12/edicao-da-manha-aliquota-de-10-5-para-cbs-e-aprovada-no-senado" target="_blank" rel="noopener">TV Senado: CBS de 10,5% aprovada ↗</a><a class="src sec" href="https://qualitycontabil.com/cbs-10-5-aliquota-referencia-2027" target="_blank" rel="noopener">Res. SF 61/2026, DOU 11/12/2026 (Quality Contábil) ↗</a></p>
+ </div>
+
+ <div class="rt-sec lote"><h2>2. Nossas vendas: lotes, imóveis e obras</h2>
+  <div class="rt-i"><h3>O que passa a ter IBS e CBS</h3>
+   <p>A venda de imóvel (inclusive por incorporação e por loteamento), a cessão de direitos, a locação, a administração e a corretagem de imóveis e a construção civil.</p>
+   <p><b>Permuta</b> (terreno por unidades ou lotes) não tem IBS/CBS, só a <b>torna</b> (a diferença paga em dinheiro).</p>
+   <p class="lei">LC 214/2025, art. 252 e § 2º · <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">Planalto ↗</a></p></div>
+  <div class="rt-i"><h3>Quando paga: a cada parcela recebida</h3>
+   <p>Na incorporação e no loteamento, o IBS e a CBS da venda são devidos <b>em cada pagamento</b> do comprador, não de uma vez na assinatura. Os créditos das compras abatem o imposto; o que sobrar pode ser ressarcido na conta do patrimônio de afetação até o fim da obra, ou compensado depois.</p>
+   <p class="lei">LC 214, art. 262 (o § 5º traz regra para vendas com parcelas que começaram antes de 2027)</p></div>
+  <div class="rt-i"><h3>Alíquota pela metade</h3>
+   <p>As operações com imóveis (venda, construção, corretagem, administração) têm as alíquotas de IBS e CBS <b>reduzidas em 50%</b>. Locação e arrendamento: redução de 70%.</p>
+   <p class="lei">LC 214, art. 261</p></div>
+  <div class="rt-i"><h3>Redutor de ajuste: desconto do custo do terreno e da obra</h3>
+   <p>A partir de 01/01/2027 cada imóvel da empresa tem um "redutor de ajuste", descontado da base do imposto na venda. O valor inicial é:</p>
+   <p>• <b>imóveis e terrenos que tivermos em 31/12/2026</b>: o valor de aquisição corrigido pelo IPCA ou, se preferirmos, o valor de referência do imóvel;<br>• <b>imóvel em construção em 31/12/2026</b>: terreno + bens e serviços de custo comprados antes de 2027, <b>comprovados por nota fiscal</b>;<br>• somam-se depois o ITBI, o laudêmio e as contrapartidas urbanísticas e ambientais pagas.</p>
+   <p>Se o imóvel não tiver valor de referência no Sinter, o Ato Conjunto RFB/CGIBS 11/2026 diz como estimar o valor de mercado em 31/12/2026 (laudo, por exemplo). O Decreto 13.194/2026 permitiu que loteamento com obra em andamento também use o redutor e que o valor seja dividido pela área de cada lote.</p>
+   <div class="nos"><b>Para nós:</b> guardar escritura, ITBI e todas as notas de custo de cada terreno e de cada obra até 31/12/2026. Sem nota, o custo não entra no redutor.</div>
+   <p class="lei">LC 214, arts. 257 e 258 · <a class="src of" href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/mf-e-cgibs-aperfeicoam-regulamento-da-cbs-e-do-ibs-para-ampliar-seguranca-juridica-e-facilitar-implementacao-da-reforma-tributaria" target="_blank" rel="noopener">Receita Federal: Decreto 13.194 e Res. CGIBS 23 ↗</a><a class="src sec" href="https://atlaspublico.com.br/noticias/receita-e-cgibs-definem-como-estimar-e-comprovar-o-valor-de-109931" target="_blank" rel="noopener">Ato Conjunto 11/2026 (Atlas Público) ↗</a></p></div>
+  <div class="rt-i"><h3>Redutor social: R$ 30 mil por lote residencial</h3>
+   <p>Na venda, além do redutor de ajuste, desconta-se da base <b>R$ 100.000 por imóvel residencial novo</b> e <b>R$ 30.000 por lote residencial</b>, corrigidos pelo IPCA. Cada imóvel usa uma vez só.</p>
+   <p class="lei">LC 214, art. 259</p></div>
+  <div class="rt-i"><h3>Cada empreendimento separado</h3>
+   <p>Cada obra, incorporação ou loteamento é apurado como um <b>centro de custo próprio</b>, com cadastro próprio, e o documento fiscal deve indicar o cadastro da obra. Os imóveis serão inscritos no CIB (Cadastro Imobiliário Brasileiro, do Sinter).</p>
+   <div class="nos"><b>Para nós:</b> conferir se as notas dos prestadores de obra trazem o cadastro da obra (CNO), para o crédito cair no empreendimento certo.</div>
+   <p class="lei">LC 214, arts. 265, 269 e 270</p></div>
+ </div>
+
+ <div class="rt-sec"><h2>3. Escolha até 31/12/2028: regime normal ou regime de transição</h2>
+  <div class="rt-i"><h3>Loteamento: opção de 3,65% sobre o que recebermos</h3>
+   <p>Para lotes de parcelamento do solo com <b>registro pedido até 31/12/2028</b>, dá para optar por pagar IBS e CBS de <b>3,65% sobre a receita bruta recebida</b> (inclusive juros e correção das parcelas). O pagamento é definitivo, <b>sem créditos</b> das compras, com escrituração separada por loteamento.</p>
+   <p class="lei">LC 214, art. 486</p></div>
+  <div class="rt-i"><h3>Incorporação no RET (patrimônio de afetação)</h3>
+   <p>Para incorporações com opção pelo RET pedida <b>até 31/12/2028</b>: IBS e CBS de <b>2,08%</b> sobre a receita mensal recebida (0,53% nos casos de habitação social previstos na Lei 10.931). Sem créditos e sem os redutores de ajuste e social.</p>
+   <p class="lei">LC 214, art. 485</p></div>
+  <div class="scroll"><table class="rt-cmp"><thead><tr><th></th><th>Regime normal</th><th>Loteamento 3,65% / RET 2,08%</th></tr></thead><tbody>
+   <tr><td>Alíquota</td><td>IBS+CBS com redução de 50%</td><td>Percentual fixo sobre o recebido</td></tr>
+   <tr><td>Redutor de ajuste e social</td><td>Sim</td><td>Não</td></tr>
+   <tr><td>Crédito das notas de obra e serviços</td><td>Sim</td><td>Não</td></tr>
+   <tr><td>Desconto extra no IBS a partir de 2029 (compras de 2027 a 2032)</td><td>Sim (art. 488)</td><td>Não</td></tr>
+  </tbody></table></div>
+  <div class="gn-box" style="max-width:none;margin-top:10px"><p><b>Para nós:</b> a conta muda por empreendimento (valor do terreno, custo da obra, quanto já foi vendido). Simular cada loteamento e incorporação com o contador antes de pedir registro ou opção.</p></div>
+ </div>
+
+ <div class="rt-sec toma"><h2>4. Nas notas que recebemos (tomadora)</h2>
+  <div class="rt-i"><h3>Crédito de IBS e CBS nas compras</h3>
+   <p>Empresa do Lucro Presumido fica no <b>regime regular</b> do IBS/CBS: pode tomar crédito do IBS e da CBS das notas de serviços e materiais, desde que o fornecedor tenha pago o imposto (pelo split payment ou de outra forma) e a nota seja eletrônica e correta.</p>
+   <div class="nos"><b>Para nós:</b> nota de prestador com IBS/CBS errado ou faltando pode fazer perder crédito. O Decreto 13.194/2026 criou regras para substituir a nota errada sem perder o crédito do comprador.</div>
+   <p class="lei">LC 214, art. 47 · <a class="src of" href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/mf-e-cgibs-aperfeicoam-regulamento-da-cbs-e-do-ibs-para-ampliar-seguranca-juridica-e-facilitar-implementacao-da-reforma-tributaria" target="_blank" rel="noopener">Receita Federal ↗</a></p></div>
+  <div class="rt-i"><h3>Split payment e pagamento pelo comprador</h3>
+   <p>No <b>split payment</b>, o banco ou a maquininha separa o IBS/CBS na hora do pagamento e manda direto ao governo. Se pagarmos por um meio que não separa, podemos nós mesmos recolher o IBS/CBS da compra para garantir o crédito. A implantação é gradual.</p>
+   <p class="lei">LC 214, arts. 31 a 36</p></div>
+  <div class="rt-i"><h3>Onde é devido: na cidade do imóvel</h3>
+   <p>Serviço feito fisicamente sobre imóvel, administração e corretagem de imóvel: o IBS é do local onde o imóvel está. Imóvel em mais de uma cidade: vale a cidade com a maior parte da área. É a mesma lógica do ISS de obra.</p>
+   <p class="lei">LC 214, art. 11, II e § 2º</p></div>
+  <div class="rt-i"><h3>Retenção de PIS/COFINS acaba em 2027</h3>
+   <p>Nos pagamentos a partir de 01/01/2027, deixamos de reter PIS e COFINS nas notas de serviço; continua só a <b>CSLL de 1%</b>. Vale a data do pagamento.</p>
+   <p class="lei">LC 214, art. 509 (altera a Lei 10.833, art. 30)</p></div>
+  <div class="rt-i"><h3>Nota de serviço com campos de IBS e CBS</h3>
+   <p>O leiaute novo da NFS-e nacional (Nota Técnica 009) entrou em produção em 08/12/2026, com campos de IBS e CBS. O leiaute antigo ainda funciona por um tempo.</p>
+   <p class="lei"><a class="src sec" href="https://fenacon.org.br/reforma-tributaria/nfs-e-releases-1-2-e-3-da-nota-tecnica-009-entram-em-producao-em-08-de-dezembro/" target="_blank" rel="noopener">Fenacon: NT 009 ↗</a></p></div>
+ </div>
+
+ <div class="rt-sec itbi"><h2>5. ITBI</h2>
+  <div class="rt-i"><h3>Valor do ITBI = valor de mercado</h3>
+   <p>A LC 227/2026 definiu no CTN que o valor venal (base do ITBI) é o valor pelo qual o imóvel seria vendido à vista, em condições normais de mercado. A prefeitura pode estimar esse valor por critérios técnicos (preços de mercado, dados de cartórios e bancos), desde que divulgue os critérios e garanta a <b>avaliação contraditória</b> (contestação).</p>
+   <p class="lei">CTN, art. 38, §§ 1º a 4º (LC 227/2026) · <a class="src sec" href="https://www.migalhas.com.br/depeso/465862/itbi-a-lc-227-26-superou-o-tema-1-113-do-stj" target="_blank" rel="noopener">Migalhas ↗</a></p></div>
+  <div class="rt-i"><h3>Pagar ITBI no contrato: vetado (por enquanto)</h3>
+   <p>O texto aprovado deixava as prefeituras cobrarem o ITBI já na assinatura do contrato, com alíquota menor. Isso foi <b>vetado</b>. O veto ainda não foi votado pelo Congresso, então o ITBI continua sendo pago no registro, conforme a lei de cada cidade.</p>
+   <div class="nos"><b>Para nós:</b> o ITBI pago na compra de terrenos entra no redutor de ajuste (art. 258, § 6º).</div>
+   <p class="lei"><a class="src of" href="https://www.congressonacional.leg.br/materias/vetos/-/veto/detalhe/18010" target="_blank" rel="noopener">Congresso: Veto 8/2026 (art. 35-A do CTN não apreciado) ↗</a><a class="src sec" href="https://capitalaberto.com.br/regulacao/legislacao-mercados/2026/01/momento-de-pagar-o-itbi-por-enquanto-nada-muda" target="_blank" rel="noopener">Capital Aberto ↗</a></p></div>
+ </div>
+
+ <div class="rt-sec olho"><h2>6. Em aberto: acompanhar</h2>
+  <div class="rt-i"><h3>STF: pedido para adiar a CBS e o IBS</h3><p>O ministro Dias Toffoli negou a liminar das confederações (ADIs 8053 e 8071). O plenário virtual decide até 18/12/2026 se confirma; o mérito fica para depois. Por ora, a CBS começa em 01/01/2027.</p><p class="lei"><a class="src sec" href="https://melhorinvestimento.net/noticias/reforma-tributaria-em-2027-stf" target="_blank" rel="noopener">Melhor Investimento (17/12/2026) ↗</a></p></div>
+  <div class="rt-i"><h3>Veto do ITBI antecipado</h3><p>Se o Congresso derrubar o veto, as prefeituras poderão (por lei própria) cobrar o ITBI na assinatura do contrato, com alíquota menor.</p></div>
+  <div class="rt-i"><h3>ISS até 2032 nas prefeituras</h3><p>O ISS continua até 2032 e as prefeituras ainda mudam suas leis (ex.: revisão do Código Tributário de Goiânia, PLC 40/2026, que mexe na base do ISS de obra). Veja na <a href="#goiania">ficha de Goiânia</a>.</p></div>
+ </div>
+
+ <div class="rt-sec"><h2>7. O que fazer (sugestão para discutir com o contador)</h2>
+  <ul class="rt-chk">
+   <li><b>Até 31/12/2026:</b> listar cada terreno, lote em estoque e obra em andamento, com escritura, ITBI e notas de custo (base do redutor de ajuste). Onde não houver valor de referência, ver laudo de valor de mercado (Ato Conjunto 11/2026).</li>
+   <li><b>Janeiro/2027:</b> parar de reter PIS/COFINS nas notas de serviço; manter a CSLL de 1%, IRRF, INSS e ISS.</li>
+   <li><b>2027 em diante:</b> conferir em toda nota recebida os campos de IBS/CBS e o cadastro da obra, para garantir o crédito.</li>
+   <li><b>Até 31/12/2028:</b> para cada loteamento e incorporação, simular regime normal × 3,65% (loteamento) ou 2,08% (RET) antes do pedido de registro ou da opção.</li>
+   <li><b>Até 2032:</b> seguir com ISS, REST e retenções municipais como hoje (veja as fichas das cidades).</li>
+  </ul>
+  <p class="foot">Guia de estudo, não parecer jurídico. Os resumos são do texto da LC 214/2025 com as mudanças da LC 227/2026; confira a fonte antes de decidir.</p>
+ </div>
+ </div>
+</section>
+<script>
+(function(){
+ const RX=/IBS|CBS|LC 214|LC 227|reforma|CGIBS|Senado|ITBI|Split/i;
+ async function rt(){
+  const box=document.getElementById('rtnov');if(!box)return;
+  const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const br=d=>d.split('-').reverse().join('/');
+  try{
+   const r=await fetch('novidades.json',{cache:'no-store'});const j=await r.json();
+   const its=(j.itens||[]).filter(i=>RX.test(i.lei+' '+i.res)).sort((a,b)=>b.d.localeCompare(a.d));
+   const lim=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+   box.innerHTML=its.length?its.map(i=>`<details class="nvi"><summary>${i.d>=lim?'<span class="nv">*NOVO</span>':''}${br(i.d)} · ${E(i.lei)}</summary><div class="nvc"><p>${E(i.res)}</p><p class="nvl"><a class="src ${i.of?'of':'sec'}" href="${E(i.u)}" target="_blank" rel="noopener">${E(i.f)} (${i.of?'oficial':'secundária'}) ↗</a></p></div></details>`).join(''):'<p class="gaptxt">Nenhuma novidade da reforma ainda.</p>';
+  }catch(e){box.innerHTML='<p class="gaptxt">Não foi possível carregar as novidades.</p>'}
+ }
+ rt();
+})();
+</script>
 <script>
 {
  const KEY='nfse-cat-v1';
@@ -602,7 +746,7 @@ painel();desenha();
  const PRE=['Prioridade','Conferir com a prefeitura','Atenção','Em dia'];
  function ligaFichas(){
  fichas.forEach(f=>{
-  const id=f.dataset.city;if(id==='notas'||f.querySelector('.catbox'))return;
+  const id=f.dataset.city;if(id==='notas'||id==='reforma'||f.querySelector('.catbox'))return;
   const box=document.createElement('div');box.className='catbox';
   const lab=document.createElement('label');lab.htmlFor='cat-'+id;lab.textContent='Minha categoria:';
   const inp=document.createElement('input');inp.id='cat-'+id;inp.setAttribute('list','cats');inp.placeholder='Digite e clique em Salvar';inp.value=cats[id]||'';

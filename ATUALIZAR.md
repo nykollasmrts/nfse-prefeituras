@@ -25,3 +25,6 @@ O arquivo `novidades.json` tem esta forma:
 - Itens com `d` nos últimos 7 dias aparecem como *NOVO.
 - Nunca apagar itens antigos; não repetir item que já exista (mesma cidade, data e norma).
 - Só incluir o que tiver fonte com link.
+
+## Aba Reforma Tributária (#reforma)
+- A página `#reforma` mostra sozinha, em "Novidades da reforma", os itens do `novidades.json` cujo `lei` ou `res` cite IBS, CBS, LC 214, LC 227, reforma, CGIBS, Senado, ITBI ou split payment. Basta escrever o item normalmente (em geral com `cidade: "todas"`).
