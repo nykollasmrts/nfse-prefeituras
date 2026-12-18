@@ -1,6 +1,51 @@
 {
-  "atualizado": "17/12/2026",
+  "atualizado": "18/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "d": "2026-12-17",
+      "lei": "STF, ADIs 8053 e 8071 (pedido de adiamento da CBS e do IBS) — maioria no Plenário Virtual",
+      "res": "O STF formou maioria para confirmar a decisão do ministro Dias Toffoli que negou adiar a reforma tributária (o julgamento virtual termina ao meio-dia de 18/12/2026; o mérito fica para depois). Para nós: a CBS começa mesmo em 01/01/2027; as vendas de lotes e imóveis e as notas de serviço recebidas a partir de janeiro já seguem as regras da LC 214.",
+      "u": "https://www.jota.info/tributos/reforma-tributaria-stf-forma-maioria-para-negar-adiamento-da-aplicacao-da-cbs-e-ibs",
+      "f": "JOTA",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "d": "2026-12-15",
+      "lei": "Ato Conjunto RFB/CGIBS nº 15/2026 (regime transitório de pagamento da CBS e do IBS, jan a out/2027)",
+      "res": "Para os meses de janeiro a outubro de 2027, a CBS e o IBS são pagos em duas partes: um valor estimado (débitos menos créditos) até o último dia útil do mês seguinte e o saldo definitivo depois (CBS de jan a mai e IBS de abr e mai: último dia útil do 2º mês seguinte; jun a out: dia 15 do 2º mês seguinte; IBS de jan a mar: até o último dia útil de abril/2027). Quem pagar o saldo inteiro até o último dia útil do mês seguinte não precisa calcular o estimado. Crédito de um mês pode abater débito ainda não vencido. Para nós: entra no calendário de pagamentos da CBS/IBS das vendas de lotes e imóveis a partir de fevereiro/2027.",
+      "u": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027",
+      "f": "Receita Federal",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "d": "2026-12-14",
+      "lei": "Ato Conjunto RFB/CGIBS nº 12/2026 (emissão, cancelamento e substituição de documentos fiscais do IBS/CBS)",
+      "res": "Regras das notas fiscais na reforma. Venda de imóvel: a NF-e de alienação de bens imóveis (NF-e ABI, modelo 77) deve sair até o 5º dia do mês seguinte à venda; na incorporação e no loteamento a nota sai sem destaque de CBS/IBS e o imposto é destacado a cada parcela recebida (evento \"Pagamento de Parcela\"); pode ser cancelada até o 5º dia do mês seguinte se a venda não ocorreu, ou substituída para corrigir dados e valores. Nota de serviço: a correção é feita por substituição (nova DPS com o evento de cancelamento por substituição) e o cancelamento passa a ser só até o 5º dia do mês seguinte ao da emissão, se o serviço não foi prestado — esse prazo só vale a partir de 01/01/2028. Para nós: pedir correção de nota errada dos prestadores logo, sem esperar o prazo da prefeitura.",
+      "u": "https://cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf",
+      "f": "CGIBS (texto do DOU)",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "d": "2026-12-15",
+      "lei": "Ato Conjunto RFB/CGIBS nº 13/2026 (correção pelo IPCA dos valores do IBS e da CBS)",
+      "res": "Define como o IPCA corrige o valor de referência do imóvel no CIB, o redutor de ajuste e o redutor social (R$ 100 mil por imóvel residencial novo e R$ 30 mil por lote residencial) usados na venda de imóveis: correção mensal ou anual; se o IBGE atrasar, usa-se um índice provisório com acerto no mês seguinte. Os valores atualizados dos redutores sociais serão divulgados até o último dia útil de cada mês nos sites da Receita e do CGIBS. Para nós: na hora de calcular a CBS/IBS de cada venda, usar o valor corrigido do mês publicado pela Receita/CGIBS.",
+      "u": "https://portaldori.com.br/2026/12/16/reforma-tributaria-ato-conjunto-no-13-disciplina-o-uso-do-ipca-na-correcao-de-valor-de-referencia-redutor-de-ajuste-e-redutor-social-dos-imoveis-no-ibs-e-na-cbs/",
+      "f": "Portal DOI",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "d": "2026-12-16",
+      "lei": "Instrução Normativa RFB nº 2.356/2026 (retenção de IR e CSLL na fonte; revoga a IN SRF 459/2004)",
+      "res": "Nova regra única da Receita para a retenção de IR e CSLL, válida a partir de 01/01/2027 (DOU extra de 16/12/2026). Entre empresas privadas: IR de 1% (limpeza, conservação, manutenção, segurança, vigilância, locação de mão de obra) ou 1,5% (serviços profissionais, corretagem, comissões, publicidade etc.) e CSLL de 1% sobre o valor bruto da nota; retenções de até R$ 10 ficam dispensadas; DARF até o último dia útil do 2º decêndio do mês seguinte; tudo informado na EFD-Reinf. Revoga a IN SRF 459/2004 (que tratava da retenção de CSLL/PIS/COFINS), em linha com o fim da retenção de PIS/COFINS em 2027 (LC 214, art. 509). Para nós como tomadores: atualizar o sistema de contas a pagar com a nova IN para os pagamentos de janeiro em diante.",
+      "u": "https://atlaspublico.com.br/noticias/receita-federal-publica-regras-de-retencao-de-ir-e-csll-a-112255",
+      "f": "Atlas Público",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "d": "2026-12-11",
