@@ -5,7 +5,7 @@
       "cidade": "todas",
       "d": "2026-12-17",
       "lei": "STF, ADIs 8053 e 8071 (pedido de adiamento da CBS e do IBS) — maioria no Plenário Virtual",
-      "res": "O STF formou maioria para confirmar a decisão do ministro Dias Toffoli que negou adiar a reforma tributária (o julgamento virtual termina ao meio-dia de 18/12/2026; o mérito fica para depois). Para nós: a CBS começa mesmo em 01/01/2027; as vendas de lotes e imóveis e as notas de serviço recebidas a partir de janeiro já seguem as regras da LC 214.",
+      "res": "O Supremo Tribunal Federal (STF) decidiu, por maioria, não adiar a reforma tributária. Associações de empresas tinham pedido mais tempo antes de começar a cobrar os impostos novos, e o pedido foi negado. Na prática para nós: a CBS (o imposto federal novo que substitui o PIS e a COFINS) começa mesmo em 1º/01/2027. As vendas de lotes e imóveis e as notas de serviço que recebermos a partir de janeiro já seguem as regras novas. O julgamento termina ao meio-dia de 18/12/2026; a discussão de fundo será julgada mais tarde.",
       "u": "https://www.jota.info/tributos/reforma-tributaria-stf-forma-maioria-para-negar-adiamento-da-aplicacao-da-cbs-e-ibs",
       "f": "JOTA",
       "of": 0
@@ -14,7 +14,7 @@
       "cidade": "todas",
       "d": "2026-12-15",
       "lei": "Ato Conjunto RFB/CGIBS nº 15/2026 (regime transitório de pagamento da CBS e do IBS, jan a out/2027)",
-      "res": "Para os meses de janeiro a outubro de 2027, a CBS e o IBS são pagos em duas partes: um valor estimado (débitos menos créditos) até o último dia útil do mês seguinte e o saldo definitivo depois (CBS de jan a mai e IBS de abr e mai: último dia útil do 2º mês seguinte; jun a out: dia 15 do 2º mês seguinte; IBS de jan a mar: até o último dia útil de abril/2027). Quem pagar o saldo inteiro até o último dia útil do mês seguinte não precisa calcular o estimado. Crédito de um mês pode abater débito ainda não vencido. Para nós: entra no calendário de pagamentos da CBS/IBS das vendas de lotes e imóveis a partir de fevereiro/2027.",
+      "res": "A Receita Federal e o Comitê Gestor do IBS deram mais prazo para pagar os impostos novos (CBS e IBS) de janeiro a outubro de 2027. Funciona assim: no mês seguinte às vendas, paga-se uma estimativa (o imposto das vendas menos o imposto que veio nas compras); o acerto final fica para o mês depois. Exemplo: CBS das vendas de janeiro/2027 → estimativa até o fim de fevereiro e acerto até o fim de março. De junho a outubro, o acerto vence no dia 15 do segundo mês. O IBS de janeiro a março pode ser acertado até o fim de abril/2027. Quem preferir pode pagar tudo de uma vez até o fim do mês seguinte e não precisa fazer a estimativa. Na prática para nós: colocar esses vencimentos no calendário da CBS e do IBS das nossas vendas de lotes e imóveis a partir de fevereiro/2027.",
       "u": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027",
       "f": "Receita Federal",
       "of": 1
@@ -23,7 +23,7 @@
       "cidade": "todas",
       "d": "2026-12-14",
       "lei": "Ato Conjunto RFB/CGIBS nº 12/2026 (emissão, cancelamento e substituição de documentos fiscais do IBS/CBS)",
-      "res": "Regras das notas fiscais na reforma. Venda de imóvel: a NF-e de alienação de bens imóveis (NF-e ABI, modelo 77) deve sair até o 5º dia do mês seguinte à venda; na incorporação e no loteamento a nota sai sem destaque de CBS/IBS e o imposto é destacado a cada parcela recebida (evento \"Pagamento de Parcela\"); pode ser cancelada até o 5º dia do mês seguinte se a venda não ocorreu, ou substituída para corrigir dados e valores. Nota de serviço: a correção é feita por substituição (nova DPS com o evento de cancelamento por substituição) e o cancelamento passa a ser só até o 5º dia do mês seguinte ao da emissão, se o serviço não foi prestado — esse prazo só vale a partir de 01/01/2028. Para nós: pedir correção de nota errada dos prestadores logo, sem esperar o prazo da prefeitura.",
+      "res": "Regras novas para emitir, cancelar e corrigir notas fiscais na reforma. Quando vendermos lote ou imóvel: vai existir uma nota fiscal própria para venda de imóvel (NF-e ABI, \"modelo 77\"), que deve ser emitida até o dia 5 do mês seguinte à venda. Em loteamento e incorporação essa nota sai sem o imposto, e o imposto (CBS e IBS) é lançado a cada parcela que o comprador pagar. Se a venda não acontecer, a nota pode ser cancelada até o dia 5 do mês seguinte; se tiver erro, pode ser trocada por outra corrigida. Notas de serviço que recebemos: a partir de 01/01/2028, o prestador só poderá cancelar a nota até o dia 5 do mês seguinte ao da emissão (e só se o serviço não foi feito); nota com erro deverá ser trocada por uma nota nova corrigida. Na prática para nós: conferir as notas dos prestadores assim que chegarem e pedir correção logo, porque o prazo vai ficar mais curto.",
       "u": "https://cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf",
       "f": "CGIBS (texto do DOU)",
       "of": 1
@@ -32,7 +32,7 @@
       "cidade": "todas",
       "d": "2026-12-15",
       "lei": "Ato Conjunto RFB/CGIBS nº 13/2026 (correção pelo IPCA dos valores do IBS e da CBS)",
-      "res": "Define como o IPCA corrige o valor de referência do imóvel no CIB, o redutor de ajuste e o redutor social (R$ 100 mil por imóvel residencial novo e R$ 30 mil por lote residencial) usados na venda de imóveis: correção mensal ou anual; se o IBGE atrasar, usa-se um índice provisório com acerto no mês seguinte. Os valores atualizados dos redutores sociais serão divulgados até o último dia útil de cada mês nos sites da Receita e do CGIBS. Para nós: na hora de calcular a CBS/IBS de cada venda, usar o valor corrigido do mês publicado pela Receita/CGIBS.",
+      "res": "Os descontos que diminuem o imposto na venda de imóveis passam a ser corrigidos pela inflação (IPCA). São eles: o desconto fixo de R$ 30 mil por lote residencial e de R$ 100 mil por imóvel residencial novo (\"redutor social\") e o desconto do custo do terreno e da obra (\"redutor de ajuste\"). A Receita e o Comitê Gestor do IBS vão publicar os valores atualizados até o último dia útil de cada mês. Se o índice oficial da inflação atrasar, usa-se uma estimativa e o acerto é feito no mês seguinte. Na prática para nós: ao calcular o imposto (CBS e IBS) de cada venda a partir de 2027, usar o valor do desconto já corrigido, publicado pela Receita naquele mês.",
       "u": "https://portaldori.com.br/2026/12/16/reforma-tributaria-ato-conjunto-no-13-disciplina-o-uso-do-ipca-na-correcao-de-valor-de-referencia-redutor-de-ajuste-e-redutor-social-dos-imoveis-no-ibs-e-na-cbs/",
       "f": "Portal DOI",
       "of": 0
@@ -41,7 +41,7 @@
       "cidade": "todas",
       "d": "2026-12-16",
       "lei": "Instrução Normativa RFB nº 2.356/2026 (retenção de IR e CSLL na fonte; revoga a IN SRF 459/2004)",
-      "res": "Nova regra única da Receita para a retenção de IR e CSLL, válida a partir de 01/01/2027 (DOU extra de 16/12/2026). Entre empresas privadas: IR de 1% (limpeza, conservação, manutenção, segurança, vigilância, locação de mão de obra) ou 1,5% (serviços profissionais, corretagem, comissões, publicidade etc.) e CSLL de 1% sobre o valor bruto da nota; retenções de até R$ 10 ficam dispensadas; DARF até o último dia útil do 2º decêndio do mês seguinte; tudo informado na EFD-Reinf. Revoga a IN SRF 459/2004 (que tratava da retenção de CSLL/PIS/COFINS), em linha com o fim da retenção de PIS/COFINS em 2027 (LC 214, art. 509). Para nós como tomadores: atualizar o sistema de contas a pagar com a nova IN para os pagamentos de janeiro em diante.",
+      "res": "Retenção é quando, ao pagar um serviço, descontamos parte do imposto do prestador e pagamos direto à Receita. A Receita juntou numa regra só como reter o Imposto de Renda (IR) e a CSLL, valendo para pagamentos a partir de 01/01/2027. Entre empresas: IR de 1% em limpeza, conservação, manutenção, segurança, vigilância e locação de mão de obra; IR de 1,5% em serviços profissionais, corretagem, comissões e publicidade; e CSLL de 1% sobre o valor da nota. Se o valor a reter der até R$ 10, não precisa reter. O valor retido é pago por guia (DARF) até o dia 20 do mês seguinte (antes, se não for dia útil) e informado na EFD-Reinf (a declaração mensal das retenções). A regra antiga (IN 459/2004) deixa de valer, junto com o fim da retenção de PIS e COFINS em 2027 (LC 214). Na prática para nós: ajustar o sistema de contas a pagar para os pagamentos de janeiro em diante.",
       "u": "https://atlaspublico.com.br/noticias/receita-federal-publica-regras-de-retencao-de-ir-e-csll-a-112255",
       "f": "Atlas Público",
       "of": 0
@@ -50,7 +50,7 @@
       "cidade": "todas",
       "d": "2026-12-11",
       "lei": "Resolução do Senado Federal 61/2026 (alíquota de referência da CBS)",
-      "res": "O Senado fixou em 10,5% a alíquota de referência da CBS, o imposto federal que substitui PIS e COFINS a partir de 01/01/2027 (publicada no DOU de 11/12/2026). Em 2027 e 2028 a CBS tem 0,1 ponto a menos por causa do IBS de teste. Na venda de lotes e imóveis e na construção, a alíquota é reduzida em 50% (LC 214, art. 261). Para nós: é a base para calcular a CBS das vendas e o crédito das notas de serviço a partir de 2027.",
+      "res": "O Senado definiu a taxa padrão da CBS, o imposto federal novo que substitui o PIS e a COFINS a partir de 01/01/2027: 10,5%. Em 2027 e 2028 ela fica 0,1 ponto menor, porque esse pedaço vai para o IBS, que ainda estará em teste. Na venda de lotes e imóveis e na construção, paga-se só metade da taxa (desconto de 50% previsto na LC 214). Na prática para nós: é o número usado para calcular a CBS das nossas vendas e o crédito (o valor que podemos abater) das notas de serviço que recebermos a partir de 2027.",
       "u": "https://www12.senado.leg.br/tv/programas/senado-noticias/2026/12/edicao-da-manha-aliquota-de-10-5-para-cbs-e-aprovada-no-senado",
       "f": "TV Senado",
       "of": 1
@@ -59,7 +59,7 @@
       "cidade": "goiania",
       "d": "2026-12-15",
       "lei": "PLC 40/2026 (revisão do Código Tributário, altera a LC 344/2021) — aprovado em 1ª votação no Plenário",
-      "res": "A Câmara aprovou em primeira votação (ainda falta a segunda votação e a sanção do prefeito) a revisão do Código Tributário. Pelo debate dos vereadores, o texto amplia a base de cálculo do ISS na construção civil, o que pode encarecer as obras que contratamos e mudar o ISS que retemos das construtoras e empreiteiras; acaba com o desconto de 50% do IPTU para imóvel em construção; e cria uma nova taxa de aprovação de projetos. Por enquanto nada muda: vale a regra atual até a lei ser publicada. Acompanhar a votação final e o texto publicado.",
+      "res": "A Câmara de Goiânia aprovou, na primeira de duas votações, a mudança nas regras de impostos da cidade (Código Tributário). Ainda falta a segunda votação e a assinatura do prefeito. Pelo que os vereadores discutiram, o texto: faz o ISS de obra ser calculado sobre um valor maior (os materiais passam a entrar na conta), o que pode deixar mais caras as obras que contratamos e aumentar o ISS que descontamos das construtoras e empreiteiras; diminui ou acaba com o desconto de 50% do IPTU para imóvel em obra; e cria uma taxa nova para aprovar projetos de loteamentos e empreendimentos (de R$ 5,4 mil a R$ 61 mil, conforme o tamanho). Na prática para nós: por enquanto nada muda; vale a regra atual até a lei ser publicada.",
       "u": "https://www.jornalopcao.com.br/politica/emprestimos-mudancas-tributarias-e-incentivos-camara-avanca-com-agenda-de-mabel-905272/",
       "f": "Jornal Opção",
       "of": 0
@@ -68,7 +68,7 @@
       "cidade": "senador-canedo",
       "d": "2026-12-11",
       "lei": "Comunicado da Secretaria Municipal de Fazenda e Finanças",
-      "res": "A partir de terça-feira, 15/12/2026, toda nota de serviço de Senador Canedo passa a ser emitida só pelo Emissor Nacional (Portal Nacional da NFS-e), no lugar do sistema da prefeitura. Para nós como tomadores: as notas dos nossos prestadores de Senador Canedo passam a sair no padrão nacional; confira com eles a retenção do ISS na nota e consulte/baixe as notas tomadas pelo Portal Nacional. O comunicado não cita decreto nem fala de retenção, declaração ou cancelamento.",
+      "res": "Desde 15/12/2026, as notas de serviço de Senador Canedo só podem ser emitidas pelo sistema nacional do governo federal (Emissor Nacional), e não mais pelo sistema da prefeitura. Na prática para nós: as notas dos nossos prestadores de Senador Canedo chegam no modelo nacional e podem ser consultadas e baixadas no Portal Nacional da NFS-e. Vale conferir com o prestador se o ISS que retemos aparece na nota. O comunicado não mudou as regras de retenção, declaração ou cancelamento.",
       "u": "https://senadorcanedo.go.gov.br/senador-canedo-adota-emissor-nacional-de-nota-fiscal-a-partir-do-dia-15/",
       "f": "Prefeitura de Senador Canedo",
       "of": 1
@@ -77,7 +77,7 @@
       "cidade": "goiania",
       "d": "2026-12-11",
       "lei": "Projeto de lei complementar de revisão do Código Tributário (altera a LC 344/2021) — aprovado na CCJ",
-      "res": "A Comissão de Constituição e Justiça da Câmara aprovou a revisão do Código Tributário enviada pelo prefeito; agora vai para a 1ª votação em Plenário. A notícia da Câmara cita IPTU Social, novas taxas (projetos urbanísticos e publicação no Diário Oficial), correção pelo IPCA no lugar da Selic e cadastro de devedores contumazes; não menciona a dedução de materiais do ISS de obra. Ainda não é lei: por enquanto nada muda para nós.",
+      "res": "A comissão da Câmara que confere se os projetos estão de acordo com a lei (CCJ) aprovou a revisão das regras de impostos de Goiânia enviada pelo prefeito. O próximo passo era a votação em Plenário. A notícia fala de IPTU Social, taxas novas (para aprovar projetos urbanísticos e para publicar no Diário Oficial), correção de dívidas pela inflação (IPCA) no lugar da Selic e uma lista de devedores que deixam de pagar com frequência. Não fala do desconto de materiais no ISS de obra. Na prática para nós: ainda não é lei; nada muda por enquanto.",
       "u": "https://www.goiania.go.leg.br/sala-de-imprensa/agencia-camara-goiania/Agencia-Camara-Goiania_noticias/ccj-aprova-atualizacao-do-codigo-tributario-de-goiania",
       "f": "Câmara de Goiânia",
       "of": 1
@@ -86,7 +86,7 @@
       "cidade": "todas",
       "d": "2026-12-11",
       "lei": "Ato Conjunto RFB/CGIBS nº 11/2026 (redutor de ajuste do IBS/CBS sobre imóveis)",
-      "res": "Publicado no DOU de 11/12/2026. Diz como estimar o valor de mercado em 31/12/2026 dos imóveis que não tiverem valor de referência no Sinter, para usar o \"redutor de ajuste\" (desconto na base do IBS/CBS da venda a partir de 2027). Pode ser por laudo técnico (NBR 14653) ou por alternativas como valor venal do IPTU, valor do ITBI corrigido pelo IPCA ou valor de referência do ITBI da prefeitura. A opção é informada na 1ª venda a partir de 01/01/2027, na NF-e de alienação de imóveis (modelo 77), e não pode ser mudada depois. Em loteamento e incorporação, a 1ª venda fixa o redutor dos lotes/unidades ainda não vendidos, dividido pela área ou valor de cada um. Guarde laudo e documentos até o fim do prazo de prescrição.",
+      "res": "Explica como descobrir o valor de mercado, em 31/12/2026, dos terrenos e imóveis que não tiverem um valor oficial no cadastro nacional de imóveis (Sinter). Esse valor serve para o \"redutor de ajuste\", um desconto no valor sobre o qual se paga o imposto novo (IBS/CBS) quando vendermos o imóvel a partir de 2027. Pode ser por laudo de avaliação de um profissional (norma NBR 14653) ou por outros valores, como o valor do IPTU, o valor do ITBI pago corrigido pela inflação ou o valor de referência do ITBI da prefeitura. A escolha é informada na primeira venda a partir de 01/01/2027, na nota fiscal de venda de imóvel (modelo 77), e não pode ser mudada depois. Em loteamento e incorporação, a primeira venda já fixa o desconto dos lotes e unidades que ainda não foram vendidos, dividido pela área ou pelo valor de cada um. Na prática para nós: providenciar a avaliação antes da primeira venda de 2027 e guardar laudo e documentos até acabar o prazo em que o Fisco pode cobrar (em regra, 5 anos).",
       "u": "https://atlaspublico.com.br/noticias/receita-e-cgibs-definem-como-estimar-e-comprovar-o-valor-de-109931",
       "f": "Atlas Público",
       "of": 0
@@ -95,7 +95,7 @@
       "cidade": "todas",
       "d": "2026-12-10",
       "lei": "LC 214/2025, art. 509 (altera Lei 10.833, art. 30)",
-      "res": "Pagamentos feitos a partir de 01/01/2027: acaba a retenção de PIS e COFINS na nota de serviço; fica só a CSLL de 1%. Vale a data do pagamento.",
+      "res": "A partir de 01/01/2027 (conta a data do pagamento), quando pagarmos uma nota de serviço não descontamos mais PIS e COFINS do prestador. Continua só o desconto de 1% de CSLL; as outras retenções (IR, INSS e ISS) seguem como hoje. Na prática para nós: nota paga em janeiro/2027, mesmo que emitida em dezembro, já não tem retenção de PIS e COFINS.",
       "u": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
       "f": "Planalto",
       "of": 1
@@ -104,7 +104,7 @@
       "cidade": "goiania",
       "d": "2026-12-07",
       "lei": "PLC 40/2026 (altera a LC 344/2021)",
-      "res": "Projeto em votação na Câmara retira do Código Tributário os descontos de material na base do ISS de obra. Ainda não é lei.",
+      "res": "O projeto que muda as regras de impostos de Goiânia, em votação na Câmara, tira o desconto dos materiais no cálculo do ISS de obra. Hoje parte dos materiais usados na obra é descontada antes de calcular o ISS; sem esse desconto, o ISS fica maior e a obra pode ficar mais cara. Ainda não é lei.",
       "u": "https://www.goiania.go.leg.br/sala-de-imprensa/TV-Camara/Direto-da-Camara/Direto-da-Camara_noticias/revisao-do-codigo-tributario-de-goiania-chega-a-camara-1",
       "f": "Câmara de Goiânia",
       "of": 1
@@ -113,7 +113,7 @@
       "cidade": "todas",
       "d": "2026-12-02",
       "lei": "Decreto 13.194/2026 e Resolução CGIBS 23/2026 (alteram o Regulamento da CBS e do IBS)",
-      "res": "O governo ajustou as regras da CBS e do IBS para imóveis. Loteamento com obra em andamento em 31/12/2026 também pode usar o \"redutor de ajuste\" (desconto do custo do terreno na base do imposto da venda). Incorporadora e loteadora podem dividir esse redutor pela área de cada lote ou unidade, e podem usar valores estimados para gastos de urbanização ainda não pagos, com acerto depois do fim da obra (habite-se ou termo de verificação). Também esclarece a permuta com torna e amplia o conceito de serviço de construção civil. Vale a partir das vendas de 2027.",
+      "res": "O governo ajustou as regras dos impostos novos (CBS e IBS) para imóveis, valendo para as vendas a partir de 2027. Loteamento com obra em andamento em 31/12/2026 também pode usar o \"redutor de ajuste\" (desconto do custo do terreno e da obra no valor sobre o qual se paga o imposto da venda). Incorporadora e loteadora podem dividir esse desconto entre os lotes ou unidades conforme a área de cada um, e podem usar valores estimados para gastos de infraestrutura do loteamento ainda não pagos, com acerto depois que a obra terminar (habite-se ou termo de verificação de obras). Também explica como fica a troca de terreno por lotes ou unidades quando há diferença paga em dinheiro (permuta com torna) e deixa mais claro o que conta como serviço de construção.",
       "u": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/mf-e-cgibs-aperfeicoam-regulamento-da-cbs-e-do-ibs-para-ampliar-seguranca-juridica-e-facilitar-implementacao-da-reforma-tributaria",
       "f": "Receita Federal",
       "of": 1
@@ -122,7 +122,7 @@
       "cidade": "todas",
       "d": "2026-12-08",
       "lei": "Nota Técnica 009 da NFS-e (CGNFS-e), Releases 1, 2 e 3",
-      "res": "Entrou em produção o novo leiaute da nota de serviço nacional (Emissor Nacional, consulta pública e DANFSe), com novos campos de IBS e CBS. O leiaute antigo continua funcionando por enquanto; a recomendação é que os sistemas estejam adaptados até 01/01/2027. Para nós como tomadores: as notas que recebermos podem vir no formato novo, e o sistema que importa as notas tomadas precisa aceitar esse formato.",
+      "res": "Entrou em funcionamento o novo modelo da nota fiscal de serviço nacional, que agora tem espaço para os impostos novos (IBS e CBS). O modelo antigo ainda funciona por um tempo, mas o recomendado é que todos os sistemas estejam prontos até 01/01/2027. Na prática para nós: as notas que recebermos podem chegar no modelo novo; o sistema que usamos para importar as notas de serviço recebidas precisa aceitar esse formato (falar com o fornecedor do sistema).",
       "u": "https://fenacon.org.br/reforma-tributaria/nfs-e-releases-1-2-e-3-da-nota-tecnica-009-entram-em-producao-em-08-de-dezembro/",
       "f": "Fenacon",
       "of": 0
