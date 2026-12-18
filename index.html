@@ -11,9 +11,10 @@
 /* VOICE: direto, de consulta rápida, para iniciante em fiscal.
    IDEA: fichário: capa com as 9 abas; cada aba abre a ficha completa da prefeitura.
    PICTURE: a grade de cartões coloridos pela situação de cada cidade.
-   COLOUR and TYPE: grafite #111418, cartões #1a1f25, texto claro, rosa #ff2e7e de acento; Space Grotesk + Inter.
+   COLOUR and TYPE: grafite #111418, cartões #1a1f25, texto claro, laranja #f47920 de acento (tema Grupo NB: grafite e laranja); Space Grotesk + Inter.
    LAYOUT: capa (título, filtros, cartões, regras nacionais) e página da cidade (voltar, resumo, blocos). */
-:root{color-scheme:dark;--bg:#111418;--card:#1a1f25;--card2:#222830;--ink:#eceae6;--mute:#9aa3ad;--line:#2c333c;--hot:#ff2e7e;--ok:#4fd1a1;--no:#ff7aa8;--warn:#f2c14e;--nat:#7fb6ff}
+:root{color-scheme:dark;--bg:#1c1f22;--card:#26292d;--card2:#2f3338;--ink:#f1efec;--mute:#a4a9ae;--line:#3a3f45;--hot:#f47920;--ok:#5cc98f;--no:#ff7b6b;--warn:#f5d04a;--nat:#ff9d4d}
+.nb-bar{background:#2a2d31;padding:0 max(5vw,16px);border-bottom:3px solid var(--hot)}.nb-bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}.nb-logo{display:inline-flex;align-items:center;gap:8px;font:700 20px "Space Grotesk",sans-serif;letter-spacing:.02em;color:#f1efec;text-decoration:none}.nb-logo b{background:var(--hot);color:#fff;border-radius:8px;padding:2px 9px}.nb-sub{font-size:13px;color:var(--mute)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
@@ -29,6 +30,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 <body>
 
 <!-- ===================== CAPA ===================== -->
+<div class="nb-bar"><div class="wrap"><a class="nb-logo" href="#"><span>GRUPO</span><b>NB</b></a><span class="nb-sub">Contabilidade · Fiscal</span></div></div>
 <div id="capa">
 <style>
 .foco{display:inline-block;margin:10px 0 0;padding:6px 12px;border-radius:8px;background:var(--card2);border-left:4px solid var(--nat);font-size:15px}
