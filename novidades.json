@@ -1,6 +1,24 @@
 {
-  "atualizado": "18/12/2026",
+  "atualizado": "19/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "d": "2026-12-18",
+      "lei": "STF, ADIs 8053 e 8071 (pedido de adiamento da CBS e do IBS) — julgamento concluído no Plenário Virtual, 7 votos a 3",
+      "res": "O Supremo Tribunal Federal (STF) terminou o julgamento em 18/12/2026 e, por 7 votos a 3, manteve o calendário da reforma tributária. As confederações de empresas pediam para adiar o começo dos impostos novos, e o pedido foi negado. Três ministros queriam esperar 90 dias só para a CBS (o imposto federal novo que substitui o PIS e a COFINS), mas perderam. Essa foi uma decisão provisória (liminar); a discussão completa ainda será julgada depois, sem data. Na prática para nós: está confirmado que a CBS e o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) começam em 01/01/2027. As notas, os sistemas e os preços das vendas de lotes e imóveis feitas a partir de janeiro precisam já estar ajustados.",
+      "u": "https://conjur.com.br/2026-dez-18/stf-conclui-julgamento-e-mantem-cronograma-da-reforma-tributaria",
+      "f": "ConJur",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "d": "2026-12-16",
+      "lei": "Parecer Cosit nº 23/2026 (Receita Federal) — compensação da CBS com outros tributos (LC 214/2025, art. 27)",
+      "res": "A Receita Federal divulgou um entendimento interno sobre como pagar a CBS (o imposto federal novo que substitui o PIS e a COFINS a partir de 2027). Compensar é usar um crédito que temos com a Receita para abater um imposto a pagar, em vez de pagar em dinheiro. A regra: a CBS só pode ser abatida com créditos da própria CBS. Créditos de outros impostos federais (como Imposto de Renda, CSLL, PIS e COFINS pagos a mais) não servem para pagar CBS, e crédito de CBS não serve para pagar esses outros. Exemplo: se sobrar Imposto de Renda retido a nosso favor, ele não pode abater a CBS; continua podendo abater outros impostos federais. Há exceções, como créditos antigos de PIS/COFINS de empresas que tinham direito a eles. O parecer não é lei e não obriga os contribuintes, mas mostra como a Receita vai agir. Na prática para nós: no Lucro Presumido quase não temos crédito de PIS/COFINS. Por isso, a CBS das vendas de lotes e imóveis terá de ser paga com os créditos de CBS das compras e serviços ou em dinheiro. Não contar com saldo de IR ou CSLL para pagar a CBS no planejamento de caixa de 2027.",
+      "u": "https://conjur.com.br/2026-dez-17/receita-veda-uso-de-creditos-judiciais-de-pis-e-cofins-para-quitar-cbs/",
+      "f": "ConJur",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "d": "2026-12-17",
