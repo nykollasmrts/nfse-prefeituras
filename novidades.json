@@ -1,6 +1,21 @@
 {
-  "atualizado": "19/12/2026",
+  "atualizado": "20/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-19",
+      "lei": "Nota conjunta Ministério da Fazenda, AGU e Comitê Gestor do IBS (CGIBS) — proposta de acordo ao STF nas ADIs 8053 e 8071 para adiar a cobrança da CBS, do IBS e do Imposto Seletivo para 01/03/2027",
+      "res": "O governo federal, a AGU (Advocacia-Geral da União, que defende o governo na Justiça) e o Comitê Gestor do IBS propuseram ao STF (Supremo Tribunal Federal) um acordo para adiar em dois meses a cobrança dos impostos novos da reforma tributária. São eles: a CBS (o imposto federal novo que substitui o PIS e a COFINS), o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) e o Imposto Seletivo (o \"imposto do pecado\", sobre cigarro, bebida, veículos e mineração). Pelo acordo, a cobrança de verdade começaria em 01/03/2027, e não em 01/01/2027. Janeiro e fevereiro de 2027 seriam só de teste. Até 28/02/2027 continuariam valendo o PIS, a COFINS, o IPI e o IOF sobre seguros. Atenção: o acordo ainda não vale. Ele depende de o STF aprovar (homologar), e não há data para isso. Até lá, o calendário oficial continua sendo 01/01/2027. A nota também diz que, em 2027, o foco da fiscalização será orientar e corrigir erros. Na prática: nada muda por enquanto. Empresas de todos os setores e regimes (Simples Nacional, MEI, Lucro Presumido e Lucro Real) devem continuar se preparando para 01/01/2027 (sistemas, notas com campos de CBS e IBS, preços e contratos) e acompanhar a decisão do STF. Se o acordo for aprovado, o PIS e a COFINS seriam cobrados normalmente em janeiro e fevereiro de 2027.",
+      "u": "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria",
+      "f": "Ministério da Fazenda (nota conjunta com AGU e CGIBS)",
+      "of": 1
+    },
     {
       "cidade": "todas",
       "setor": [
