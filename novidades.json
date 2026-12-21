@@ -1,6 +1,23 @@
 {
-  "atualizado": "20/12/2026",
+  "atualizado": "21/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "simples",
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-02",
+      "lei": "Ato Conjunto RFB/CGIBS nº 9/2026 — Programa Nacional de Conformidade Tributária (PNCT) do IBS e da CBS para 2027",
+      "res": "A Receita Federal e o CGIBS (Comitê Gestor do IBS, o órgão que administra o imposto novo de estados e municípios) criaram um programa de \"boa-fé\" para o primeiro ano da reforma tributária. Ele vale para quem paga a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo que vai substituir o ICMS e o ISS). A entrada é automática: só fica de fora quem pedir para sair. A regra principal: se a lei não estiver clara, ainda não houver orientação oficial e a empresa seguir uma interpretação razoável e bem fundamentada, ela não leva multa por erro nas obrigações (como o preenchimento das notas e declarações). Exemplo: a empresa preenche um campo novo da nota de um jeito, e depois o Fisco diz que o certo era de outro jeito; se agiu de boa-fé, corrige sem multa. Avisos do Fisco gerados por cruzamento de dados não contam como início de fiscalização, então dá para corrigir por conta própria. Para continuar no programa, é preciso responder aos avisos e corrigir os erros no prazo dado. O programa não perdoa imposto que deixou de ser pago. Vale até 31/12/2027. Na prática: empresas de todos os setores que pagam IBS e CBS (Lucro Presumido, Lucro Real e quem estiver no Simples híbrido) devem guardar o motivo de cada escolha feita nas notas e responder rápido a qualquer aviso da Receita ou do Comitê Gestor em 2027.",
+      "u": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria",
+      "f": "Receita Federal",
+      "of": 1
+    },
     {
       "cidade": "todas",
       "setor": [
