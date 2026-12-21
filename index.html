@@ -29,6 +29,74 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 </style>
 </head>
 <body>
+<!-- ===================== PERFIL (tela de entrada) ===================== -->
+<style>
+#perfil .wrap{max-width:980px}
+.pf-int{color:var(--mute);max-width:70ch;margin:12px 0 22px}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.pf-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--warn);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pf-card.ou{border-top-color:var(--hot)}
+.pf-card h2{font-size:24px}.pf-card p{margin:0;color:var(--mute);font-size:15px}
+.pf-pills{display:flex;flex-wrap:wrap;gap:6px}.pf-pills span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line)}
+.pf-go{margin-top:auto;font:700 16px "Space Grotesk",sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--warn);color:#111418}
+.pf-card.ou .pf-go{background:var(--hot);color:#fff}
+.pf-card .lfil{margin:0}
+.pf-all{display:inline-block;margin-top:18px;color:var(--mute);font-size:14px}
+.perfil-bar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card2);border-left:4px solid var(--warn);font-size:15px}
+.perfil-bar a{font-weight:600;color:var(--nat)}
+.perfil-tag:empty{display:none}.perfil-tag{margin:0 0 14px}
+.rt-i.meu{border:2px solid var(--warn)}.rt-i.meu h3::after{content:" · seu regime";font:600 13px Inter,sans-serif;color:var(--warn)}
+</style>
+<section class="band hide" id="perfil">
+ <div class="wrap">
+  <h1>NFS-e nas 9 prefeituras</h1>
+  <p class="pf-int">Antes de começar, escolha para quem é a consulta. O site já abre com as novidades, a Reforma Tributária e o painel filtrados para esse setor e esse regime. Dá para trocar a qualquer momento.</p>
+  <div class="pf-grid">
+   <div class="pf-card">
+    <h2>🏗 Grupo NB</h2>
+    <p>Incorporação, construção e venda de loteamentos. Tributação pelo Lucro Presumido. Nas 9 prefeituras, quase sempre como quem contrata o serviço (tomador).</p>
+    <div class="pf-pills"><span>Setor: Imóveis e construção</span><span>Regime: Lucro Presumido</span></div>
+    <button type="button" class="pf-go" data-pf="nb">Entrar como Grupo NB →</button>
+   </div>
+   <div class="pf-card ou">
+    <h2>🧭 Outros setores e regimes</h2>
+    <p>Para outra empresa: escolha o setor e o regime de tributação.</p>
+    <div class="lfil" id="pf-s" role="group" aria-label="Setor"><span class="lbl">Setor:</span></div>
+    <div class="lfil" id="pf-r" role="group" aria-label="Regime"><span class="lbl">Regime:</span></div>
+    <button type="button" class="pf-go" data-pf="outro">Entrar →</button>
+   </div>
+  </div>
+  <a class="pf-all" href="#" data-pf="tudo">Ver tudo, sem filtro →</a>
+ </div>
+</section>
+<script>
+(function(){
+ const KEY='nfse-perfil-v1';
+ const SET=[['','Todos os setores'],['imoveis','Imóveis e construção'],['comercio','Comércio'],['industria','Indústria'],['servicos','Serviços em geral'],['saude','Saúde'],['educacao','Educação'],['agro','Agro'],['transporte','Transporte'],['financeiro','Financeiro e seguros'],['tecnologia','Tecnologia'],['turismo','Hotelaria, bares e turismo'],['liberais','Profissionais liberais'],['cooperativas','Cooperativas']];
+ const REG=[['','Todos os regimes'],['simples','Simples Nacional'],['mei','MEI'],['presumido','Lucro Presumido'],['real','Lucro Real']];
+ const SN=Object.fromEntries(SET),RN=Object.fromEntries(REG);
+ let p=null;try{p=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ window.__PERFIL=p&&typeof p==='object'?p:null;
+ window.__perfilTxt=q=>!q?'':(q.t==='nb'?'Grupo NB · ':q.t==='tudo'?'':'Outros · ')+(q.t==='tudo'?'Todos os setores e regimes':(SN[q.s||'']+' · '+RN[q.r||'']));
+ let es=(p&&p.t==='outro'&&p.s)||'',er=(p&&p.t==='outro'&&p.r)||'';
+ const bs=document.getElementById('pf-s'),brg=document.getElementById('pf-r');
+ function chips(){
+  bs.querySelectorAll('.f').forEach(b=>b.remove());brg.querySelectorAll('.f').forEach(b=>b.remove());
+  SET.forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.className='f';b.textContent=t;b.setAttribute('aria-pressed',k===es);b.onclick=()=>{es=k;chips()};bs.append(b)});
+  REG.forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.className='f';b.textContent=t;b.setAttribute('aria-pressed',k===er);b.onclick=()=>{er=k;chips()};brg.append(b)});
+ }
+ chips();
+ document.getElementById('perfil').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pf]');if(!b)return;e.preventDefault();
+  const t=b.dataset.pf;
+  const q=t==='nb'?{t:'nb',s:'imoveis',r:'presumido'}:t==='outro'?{t:'outro',s:es,r:er}:{t:'tudo',s:'',r:''};
+  window.__PERFIL=q;try{localStorage.setItem(KEY,JSON.stringify(q))}catch(err){}
+  if(window.__aplicaPerfil)window.__aplicaPerfil(q);
+  if(location.hash&&location.hash!=='#'){history.pushState(null,'',location.pathname+location.search)}
+  if(window.__route)window.__route();
+ });
+})();
+</script>
 
 <!-- ===================== CAPA ===================== -->
 <div id="capa">
@@ -64,6 +132,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
  <div class="wrap">
   <h1>NFS-e nas 9 prefeituras</h1>
   <p class="foco">Para empresas de <b>todos os setores</b> e de todos os regimes: <b>Simples Nacional, MEI, Lucro Presumido e Lucro Real</b>. As fichas das cidades olham do lado de quem <b>contrata</b> serviços (tomador).</p>
+  <p class="perfil-bar" id="perfil-bar"></p>
   <p class="lede">Clique numa cidade para abrir a ficha completa: leis, o que pode, o que não pode, retenção e prazos, com a fonte de cada regra. <span style="color:var(--ok)">●</span> fonte oficial · ○ fonte secundária. Consulta de 10/12/2026.</p>
   <div class="legend">
    <span><i class="dot" style="background:var(--ok)"></i>Aceita o Emissor Nacional</span>
@@ -606,6 +675,7 @@ painel();desenha();
  <div class="wrap rt-wrap">
  <a class="back" href="#">← Todas as prefeituras</a>
  <div class="fh"><h1>Reforma Tributária: o que muda por setor e por regime</h1></div>
+ <p class="perfil-bar perfil-tag"></p>
  <p class="sum">O que a reforma do consumo (IBS e CBS no lugar de PIS, COFINS, IPI, ICMS e ISS) muda para empresas de <b>todos os setores</b> e de cada regime: <b>Simples Nacional, MEI, Lucro Presumido e Lucro Real</b>. Cada regra traz a lei e o link. <span style="color:var(--ok)">●</span> fonte oficial · ○ fonte secundária. Conferido em 21/12/2026.</p>
 
  <div class="gn-box" style="max-width:none;border-left:5px solid var(--warn)">
@@ -817,6 +887,7 @@ painel();desenha();
  <div class="wrap">
  <a class="back" href="#">← Início</a>
  <div class="fh"><h1>Painel de novidades por setor e regime</h1></div>
+ <p class="perfil-bar perfil-tag"></p>
  <p class="sum">Todas as novidades publicadas no site, de todas as prefeituras e nacionais. Filtre por <b>setor</b>, por <b>regime</b> (Simples Nacional, MEI, Lucro Presumido, Lucro Real), por cidade ou pela <b>sua categoria</b>. Em cada novidade dá para dar uma categoria própria; ela fica salva só neste navegador.</p>
  <div id="painelnov"><p class="gaptxt">Carregando…</p></div>
  </div>
@@ -878,6 +949,16 @@ painel();desenha();
  const vp=new View(document.getElementById('painelnov'),{cidade:true});
  const vr=new View(document.getElementById('rtnov'),{reforma:true});
  window.__rtSetor=s=>{vr.st.s=s;vr.draw()};
+ window.__aplicaPerfil=q=>{
+  q=q||{};const s=q.s||'',r=q.r||'';
+  vp.st.s=s;vp.st.r=r;vr.st.r=r;
+  const txt=window.__perfilTxt?window.__perfilTxt(q.t?q:null):'';
+  document.querySelectorAll('.perfil-tag').forEach(e=>e.innerHTML=txt?'<span>Mostrando para: <b>'+E(txt)+'</b></span><a href="#perfil">Trocar perfil</a>':'');
+  document.querySelectorAll('.rt-i[data-regime]').forEach(x=>x.classList.toggle('meu',!!r&&x.dataset.regime===r));
+  const rb=document.querySelector('#rtsf [data-rs="'+(document.querySelector('.rt-setor[data-setor="'+s+'"]')?s:'')+'"]');
+  if(rb)rb.click();else vr.st.s=s;
+  refreshAll();if(window.__perfilCapa)window.__perfilCapa();
+ };
  (async()=>{
   try{
    const r=await fetch('novidades.json',{cache:'no-store'});const j=await r.json();
@@ -897,6 +978,7 @@ painel();desenha();
    sf.querySelectorAll('[data-rs]').forEach(x=>x.setAttribute('aria-pressed',x===b));
    secs.forEach(x=>x.classList.toggle('hide',!!s&&x.dataset.setor!==s));window.__rtSetor(s)});
  }
+ if(window.__PERFIL)window.__aplicaPerfil(window.__PERFIL);
 })();
 </script>
 
@@ -965,17 +1047,23 @@ painel();desenha();
  function route(){
   const h=location.hash.slice(1);
   const f=fichas.find(x=>x.dataset.city===h);
-  fichas.forEach(x=>x.classList.toggle('hide',x!==f));
-  capa.classList.toggle('hide',!!f);
+  const pf=h==='perfil'||(!f&&!window.__PERFIL);
+  document.getElementById('perfil').classList.toggle('hide',!pf);
+  fichas.forEach(x=>x.classList.toggle('hide',pf||x!==f));
+  capa.classList.toggle('hide',pf||!!f);
   window.scrollTo(0,0);
-  document.title=f?f.querySelector('h1').textContent+' · NFS-e':'NFS-e nas 9 prefeituras';
+  document.title=f&&!pf?f.querySelector('h1').textContent+' · NFS-e':'NFS-e nas 9 prefeituras';
  }
+ window.__route=route;
  document.querySelectorAll('.back').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash='';route()}));
  window.addEventListener('hashchange',route);
  function novidades(){
   const box=document.getElementById('novs');if(!box)return;
   const nomes={};cards.forEach(c=>nomes[c.dataset.id]=c.querySelector('h3').textContent);
   const T=window.__TODAS||new Set(),vist=new Set(),lista=[];for(const k in window.__UP)window.__UP[k].forEach(i=>{if(!i.novo)return;const key=i.d+'|'+i.lei;if(T.has(key)){if(vist.has(key))return;vist.add(key);lista.push(['',i])}else lista.push([k,i])});
+  const P=window.__PERFIL||{};
+  const ok=i=>{const se=i.setor||['geral'],rg=i.regime||['todos'];return (!P.s||se.includes(P.s)||se.includes('geral'))&&(!P.r||rg.includes(P.r)||rg.includes('todos'))};
+  for(let x=lista.length-1;x>=0;x--)if(!ok(lista[x][1]))lista.splice(x,1);
   lista.sort((a,b)=>b[1].d.localeCompare(a[1].d));
   cards.forEach(c=>{const b=c.querySelector('.cnv');if(b)b.remove()});
   box.innerHTML=lista.length?lista.map(([k,i])=>{const E=window.__esc;return `<details class="nvi"><summary><span class="nv">*NOVO</span><b>${k?E(nomes[k]||k):'Todas as prefeituras'}</b> · ${window.__dbr(i.d)} · ${E(i.lei)}</summary><div class="nvc"><p>${E(i.res)}</p><p class="nvl"><a class="src ${i.of?'of':'sec'}" href="${E(i.u)}" target="_blank" rel="noopener">${E(i.f)} (${i.of?'oficial':'secundária'}) ↗</a>${k?` · <a href="#${k}">Abrir ficha de ${E(nomes[k]||k)} →</a>`:''}</p></div></details>`}).join(''):'<p class="note">Nenhuma novidade nos últimos 7 dias.</p>';
@@ -991,7 +1079,14 @@ painel();desenha();
    window.__desenha();montaFichas();ligaFichas();render();route();novidades();
   }catch(e){}
  }
- render();route();novidades();carregaNovas();
+ function perfilCapa(){
+  const pb=document.getElementById('perfil-bar');const q=window.__PERFIL;
+  const txt=q&&window.__perfilTxt?window.__perfilTxt(q):'';
+  pb.innerHTML=txt?'<span>Perfil: <b>'+window.__esc(txt)+'</b> (novidades e Reforma já filtradas)</span><a href="#perfil">Trocar perfil</a>':'<a href="#perfil">Escolher perfil (Grupo NB ou outro setor e regime)</a>';
+  novidades();
+ }
+ window.__perfilCapa=perfilCapa;
+ render();route();perfilCapa();carregaNovas();
 }
 </script>
 </body>
