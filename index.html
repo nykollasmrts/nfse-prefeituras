@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NFS-e nas 9 prefeituras</title>
+<title>Fisco em Dia</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="Guia de emissão de Nota Fiscal de Serviço Eletrônica (NFS-e) em nove prefeituras de Goiás e São Paulo. A tela inicial mostra um cartão por cidade; ao clicar, abre a página da prefeitura com leis-base, o que pode, o que não pode, retenção, prazos e o link da fonte de cada regra. Dá para dar uma categoria própria a cada cidade e filtrar. Visual escuro, como um painel de consulta fiscal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,8 +55,8 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 </style>
 <section class="band hide" id="perfil">
  <div class="wrap">
-  <p class="pf-eye">ISS · Nota fiscal de serviço · Reforma Tributária</p>
-  <h1>NFS-e nas 9 prefeituras</h1>
+  <p class="pf-eye">ISS · Notas de serviço · Reforma Tributária · 9 prefeituras</p>
+  <h1>Fisco em Dia</h1>
   <p class="pf-lead">Regras de emissão, retenção e prazos em Goiânia, Aparecida, São Paulo, Rio Verde, Trindade, Silvânia, Mineiros, Caçapava e Senador Canedo, com a lei e o link de cada uma.</p>
   <ul class="pf-feat">
    <li><b>📍 9 prefeituras</b><span>O que pode, o que não pode, retenção e vencimentos</span></li>
@@ -144,7 +144,8 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 </style>
 <header class="band" style="padding-bottom:12px">
  <div class="wrap">
-  <h1>NFS-e nas 9 prefeituras</h1>
+  <h1>Fisco em Dia</h1>
+  <p class="pf-eye" style="margin:8px 0 0">ISS, notas de serviço e Reforma Tributária em 9 prefeituras</p>
   <p class="foco">Para empresas de <b>todos os setores</b> e de todos os regimes: <b>Simples Nacional, MEI, Lucro Presumido e Lucro Real</b>. As fichas das cidades olham do lado de quem <b>contrata</b> serviços (tomador).</p>
   <p class="perfil-bar" id="perfil-bar"></p>
   <p class="lede">Clique numa cidade para abrir a ficha completa: leis, o que pode, o que não pode, retenção e prazos, com a fonte de cada regra. <span style="color:var(--ok)">●</span> fonte oficial · ○ fonte secundária. Consulta de 10/12/2026.</p>
@@ -1066,7 +1067,7 @@ painel();desenha();
   fichas.forEach(x=>x.classList.toggle('hide',pf||x!==f));
   capa.classList.toggle('hide',pf||!!f);
   window.scrollTo(0,0);
-  document.title=f&&!pf?f.querySelector('h1').textContent+' · NFS-e':'NFS-e nas 9 prefeituras';
+  document.title=f&&!pf?f.querySelector('h1').textContent+' · Fisco em Dia':'Fisco em Dia';
  }
  window.__route=route;
  document.querySelectorAll('.back').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash='';route()}));
