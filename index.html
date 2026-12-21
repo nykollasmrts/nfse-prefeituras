@@ -669,6 +669,160 @@ document.getElementById('gns').addEventListener('input',e=>{gq=e.target.value.tr
 painel();desenha();
 }
 </script>
+<!-- ===================== GUIA POR SETOR (perfil "outros") ===================== -->
+<style>
+#gsel{margin:0 0 16px}#gsel .lfil{margin:0 0 8px}
+#gsl .gn{border-left-color:var(--hot)}#gsl .gn .cod{color:var(--nat)}
+.gs-reg{border-left:5px solid var(--warn)!important}.gs-reg ul{margin:6px 0 0;padding-left:20px}.gs-reg li{margin:4px 0}
+.gs-cli{background:var(--card2);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.gs-cli b.y{color:var(--warn)}
+.gs-on #gpi details.cq,.gs-on #gpi .note{display:none}
+</style>
+<script>
+{
+const L116='https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm';
+const RIR='https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9580.htm';
+const L10833='https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm';
+const IN2110='https://tce.sp.gov.br/sites/default/files/publicacoes/IN%20RFB%20%C2%A0N%C2%BA%C2%A02110%20%C2%A0-%C2%A0%202022.pdf';
+const LC123='https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm';
+const CTN='https://www.gov.br/nfse/pt-br/mei-e-demais-empresas/codigos-de-tributacao-nacional-nbs';
+const CS='4,65% (PIS 0,65% + COFINS 3% + CSLL 1%). Em pagamentos a partir de 01/01/2027, só a CSLL de 1%.';
+const IR15='1,5% (serviço profissional da lista do Regulamento do IR, art. 714).';
+const NAO='Não.';
+const INSSN='Em regra não (só se o contrato for de cessão de mão de obra).';
+/* Serviços mais prestados por setor. it = subitem da LC 116. loc: p = ISS na cidade do prestador; l = na cidade onde o serviço é feito (LC 116, art. 3º). r6 = o cliente empresa sempre retém o ISS (LC 116, art. 6º, §2º, II). */
+const GS={
+ servicos:{t:'Serviços em geral',i:[
+  {it:'07.10',n:'Limpeza e conservação',ex:'Limpeza de imóveis, prédios, escritórios, condomínios.',loc:'l',r6:1,ir:'1% (limpeza e conservação, Regulamento do IR, art. 716).',cs:CS,inss:'11% (cessão de mão de obra ou empreitada).',nota:'Endereço onde o serviço foi feito e o período.'},
+  {it:'11.02',n:'Vigilância e segurança',ex:'Vigilantes, portaria armada, segurança de eventos.',loc:'l',r6:1,ir:'1% (segurança e vigilância, art. 716).',cs:CS,inss:'11% (cessão de mão de obra).',nota:'Local vigiado e período.'},
+  {it:'17.05',n:'Fornecimento de mão de obra',ex:'Trabalhadores temporários ou terceirizados colocados à disposição do cliente.',loc:'l',r6:1,ir:'1% (locação de mão de obra, art. 716).',cs:CS,inss:'11% (cessão de mão de obra).',nota:'Local onde os trabalhadores atuam, quantidade e período.'},
+  {it:'14.01',n:'Manutenção e conserto de máquinas e equipamentos',ex:'Assistência técnica, revisão e conserto de máquinas, veículos, ar-condicionado.',loc:'p',r6:0,ir:NAO,cs:CS,inss:INSSN,nota:'Equipamento atendido. Peças vendidas à parte saem em nota de mercadoria (ICMS).'},
+  {it:'17.02',n:'Serviços administrativos e de apoio',ex:'Digitação, secretaria, apoio administrativo, preparação de documentos.',loc:'p',r6:0,ir:NAO,cs:NAO,inss:INSSN,nota:'Descrição do serviço e período.'},
+  {it:'17.06',n:'Propaganda e publicidade',ex:'Campanhas, criação de peças, gestão de mídia.',loc:'p',r6:0,ir:'1,5% (propaganda e publicidade, código 8045).',cs:NAO,inss:NAO,nota:'Campanha ou peça e o período.'}]},
+ tecnologia:{t:'Tecnologia',i:[
+  {it:'01.01',n:'Análise e desenvolvimento de sistemas',ex:'Sistemas sob encomenda, aplicativos, integrações.',loc:'p',r6:0,ir:IR15+' Confirme com o contador o enquadramento como serviço profissional.',cs:CS,inss:INSSN,nota:'Sistema ou projeto e o período (ou a etapa entregue).'},
+  {it:'01.03',n:'Hospedagem e armazenamento de dados',ex:'Hospedagem de sites, servidores, nuvem, data center.',loc:'p',r6:0,ir:NAO,cs:NAO,inss:NAO,nota:'Plano contratado e período.'},
+  {it:'01.05',n:'Licença de uso de programa (software, SaaS)',ex:'Assinatura ou licença de sistema pronto.',loc:'p',r6:0,ir:'Não (licença de uso não é serviço profissional).',cs:NAO,inss:NAO,nota:'Sistema licenciado, número de usuários e período.'},
+  {it:'01.06',n:'Consultoria em informática',ex:'Consultoria em TI, segurança da informação, implantação.',loc:'p',r6:0,ir:IR15,cs:CS,inss:INSSN,nota:'Escopo da consultoria e período.'},
+  {it:'01.07',n:'Suporte técnico em informática',ex:'Suporte, instalação, configuração e manutenção de sistemas e redes.',loc:'p',r6:0,ir:'Confira: em regra não; se o contrato for de assessoria técnica, 1,5%.',cs:'Confira: se o contrato for de manutenção, '+CS,inss:INSSN,nota:'Equipamentos ou sistemas atendidos e período.'},
+  {it:'01.08',n:'Criação e manutenção de sites',ex:'Desenvolvimento e atualização de páginas e lojas virtuais.',loc:'p',r6:0,ir:'Confira: em regra 1,5% se for programação (art. 714).',cs:'Confira: se for serviço profissional, '+CS,inss:NAO,nota:'Site e o que foi entregue.'}]},
+ saude:{t:'Saúde',i:[
+  {it:'04.01',n:'Consultas médicas',ex:'Atendimento médico em consultório ou clínica pequena.',loc:'p',r6:0,ir:'1,5% (medicina está na lista do art. 714).',cs:CS,inss:NAO,nota:'Nome do profissional e o atendimento. Para pessoa física, o CPF do paciente.'},
+  {it:'04.02',n:'Exames, análises clínicas e imagem',ex:'Laboratório, raio-X, ultrassom, tomografia, ressonância.',loc:'p',r6:0,ir:'1,5% (análise clínica e radiologia estão na lista do art. 714).',cs:CS,inss:NAO,nota:'Exames feitos e a data.'},
+  {it:'04.03',n:'Hospital, clínica e pronto-socorro',ex:'Internação, cirurgias, atendimento em hospital ou clínica com estrutura.',loc:'p',r6:0,ir:'Não (hospital, clínica, pronto-socorro e ambulatório ficam fora da lista).',cs:NAO,inss:NAO,nota:'Atendimento e período da internação.'},
+  {it:'04.08',n:'Fisioterapia, fonoaudiologia e terapia ocupacional',ex:'Sessões de reabilitação.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Número de sessões e período.'},
+  {it:'04.12',n:'Odontologia',ex:'Tratamento dentário.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Procedimentos feitos.'},
+  {it:'04.16',n:'Psicologia',ex:'Atendimento psicológico.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Sessões e período.'}]},
+ educacao:{t:'Educação',i:[
+  {it:'08.01',n:'Ensino regular',ex:'Escola de educação infantil, fundamental, médio e faculdade.',loc:'p',r6:0,ir:'Confira: "ensino e treinamento" está na lista do art. 714 (1,5%) quando o pagador é empresa.',cs:'Confira: se for serviço profissional, '+CS,inss:NAO,nota:'Aluno, curso e mês da mensalidade.'},
+  {it:'08.02',n:'Cursos livres, treinamentos e idiomas',ex:'Treinamento de equipes, cursos profissionalizantes, escolas de idiomas, palestras de capacitação.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Curso, carga horária e participantes.'},
+  {it:'17.24',n:'Palestras, conferências e seminários',ex:'Palestra contratada por empresa.',loc:'p',r6:0,ir:'Confira: se for treinamento, 1,5%.',cs:'Confira: se for treinamento, '+CS,inss:NAO,nota:'Tema, data e local.'}]},
+ comercio:{t:'Comércio',x:'Venda de mercadoria sai em nota de mercadoria (NF-e ou NFC-e, com ICMS), não em nota de serviço. Abaixo, os serviços que o comércio costuma prestar junto com a venda.',i:[
+  {it:'14.01',n:'Assistência técnica e conserto',ex:'Conserto, revisão e manutenção de aparelhos, veículos e máquinas.',loc:'p',r6:0,ir:NAO,cs:CS,inss:INSSN,nota:'Aparelho atendido. Peças em nota separada (ICMS) ou destacadas, conforme a cidade.'},
+  {it:'14.06',n:'Instalação e montagem',ex:'Montagem de móveis, instalação de aparelhos com material do cliente.',loc:'p',r6:0,ir:NAO,cs:NAO,inss:INSSN,nota:'Local da instalação e o que foi montado.'},
+  {it:'10.09',n:'Representação comercial',ex:'Representante que vende para uma empresa e recebe comissão.',loc:'p',r6:0,ir:'1,5% (comissões e corretagens, código 8045).',cs:NAO,inss:NAO,nota:'Valor da comissão e o período das vendas.'},
+  {it:'16.02',n:'Entrega e frete dentro da cidade',ex:'Entrega de mercadorias no mesmo município.',loc:'l',r6:0,ir:NAO,cs:NAO,inss:NAO,nota:'Origem e destino. Frete entre cidades não é ISS (é ICMS, com CT-e).'}]},
+ industria:{t:'Indústria',x:'Venda de produto fabricado sai em nota de mercadoria (NF-e, com ICMS e IPI). Abaixo, os serviços mais comuns da indústria.',i:[
+  {it:'14.05',n:'Industrialização por encomenda',ex:'Pintura, corte, polimento, galvanoplastia, costura e acabamento de peças do cliente.',loc:'p',r6:0,ir:NAO,cs:NAO,inss:INSSN,nota:'Peças recebidas e devolvidas. Atenção: se a peça volta para ser industrializada ou vendida, não há ISS (STF, Tema 816); só há ISS quando vai para o consumidor final.'},
+  {it:'14.06',n:'Instalação e montagem de máquinas',ex:'Montagem industrial com material do cliente.',loc:'p',r6:0,ir:NAO,cs:NAO,inss:'11% se for por empreitada ou cessão de mão de obra.',nota:'Local da montagem e equipamento.'},
+  {it:'14.01',n:'Manutenção de máquinas',ex:'Manutenção preventiva e corretiva de equipamentos industriais.',loc:'p',r6:0,ir:NAO,cs:CS,inss:INSSN,nota:'Equipamento atendido e período.'},
+  {it:'07.12',n:'Tratamento de efluentes',ex:'Controle e tratamento de efluentes e resíduos.',loc:'l',r6:1,ir:NAO,cs:NAO,inss:INSSN,nota:'Local do tratamento e período.'}]},
+ agro:{t:'Agro',x:'Venda da produção sai em nota de produtor ou NF-e (ICMS). Abaixo, os serviços mais comuns no agro.',i:[
+  {it:'07.16',n:'Plantio, colheita, adubação e silvicultura',ex:'Semeadura, colheita, silagem, preparo e reparação de solo, reflorestamento.',loc:'l',r6:1,ir:NAO,cs:NAO,inss:INSSN,nota:'Fazenda ou área atendida e período.'},
+  {it:'05.01',n:'Veterinária e zootecnia',ex:'Atendimento veterinário de rebanho, consultoria zootécnica.',loc:'p',r6:0,ir:'1,5% (veterinária está na lista do art. 714).',cs:CS,inss:NAO,nota:'Animais ou rebanho atendido.'},
+  {it:'14.01',n:'Manutenção de máquinas agrícolas',ex:'Revisão e conserto de tratores, colheitadeiras, implementos.',loc:'p',r6:0,ir:NAO,cs:CS,inss:INSSN,nota:'Máquina atendida.'},
+  {it:'07.01',n:'Agronomia e agrimensura',ex:'Projeto agronômico, georreferenciamento, topografia da propriedade.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Propriedade e o projeto.'}]},
+ transporte:{t:'Transporte',x:'Transporte entre cidades ou estados (carga ou passageiros) paga ICMS, com CT-e ou BP-e, e não ISS. Só o transporte dentro da mesma cidade é serviço com nota de serviço.',i:[
+  {it:'16.01',n:'Transporte coletivo dentro da cidade',ex:'Ônibus urbano, fretamento municipal de passageiros.',loc:'l',r6:0,ir:NAO,cs:NAO,inss:NAO,nota:'Trajeto e período.'},
+  {it:'16.02',n:'Outros transportes dentro da cidade',ex:'Frete, mudança, entregas e fretamento no mesmo município.',loc:'l',r6:0,ir:NAO,cs:NAO,inss:NAO,nota:'Origem, destino e data.'},
+  {it:'26.01',n:'Coleta e entrega de documentos e encomendas (courier)',ex:'Motoboy, courier, entrega expressa.',loc:'p',r6:0,ir:NAO,cs:NAO,inss:NAO,nota:'Período e quantidade de entregas.'},
+  {it:'11.01',n:'Estacionamento e guarda de veículos',ex:'Estacionamento, guarda de veículos e embarcações.',loc:'l',r6:0,ir:NAO,cs:NAO,inss:NAO,nota:'Local e período.'}]},
+ financeiro:{t:'Financeiro e seguros',i:[
+  {it:'10.01',n:'Corretagem de seguros, câmbio e planos',ex:'Corretora de seguros, de planos de saúde e de previdência.',loc:'p',r6:0,ir:'1,5% (comissões e corretagens, código 8045).',cs:NAO,inss:NAO,nota:'Valor da comissão e a apólice ou o contrato.'},
+  {it:'10.02',n:'Intermediação de títulos e valores',ex:'Agenciamento e intermediação de títulos e contratos.',loc:'p',r6:0,ir:'1,5% (comissões e corretagens, código 8045).',cs:NAO,inss:NAO,nota:'Operação intermediada e valor da comissão.'},
+  {it:'17.20',n:'Consultoria econômica e financeira',ex:'Assessoria financeira, planejamento financeiro de empresas.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Escopo e período.'},
+  {it:'17.22',n:'Cobrança',ex:'Cobrança de dívidas para empresas.',loc:'p',r6:0,ir:NAO,cs:'4,65% (gestão de crédito e administração de contas a receber estão na Lei 10.833, art. 30). Em pagamentos a partir de 01/01/2027, só a CSLL de 1%.',inss:NAO,nota:'Carteira cobrada e período.'}]},
+ turismo:{t:'Hotelaria, bares e turismo',x:'Comida e bebida de bares e restaurantes pagam ICMS (nota de mercadoria ou NFC-e), não ISS.',i:[
+  {it:'09.01',n:'Hospedagem',ex:'Hotel, pousada, apart-hotel. A taxa de serviço e o café da manhã incluídos fazem parte do preço.',loc:'p',r6:0,ir:NAO,cs:NAO,inss:NAO,nota:'Hóspede, datas de entrada e saída.'},
+  {it:'09.02',n:'Agência de turismo',ex:'Pacotes, passeios, reservas e excursões.',loc:'p',r6:0,ir:'Confira: se a receita for comissão, 1,5% (código 8045).',cs:NAO,inss:NAO,nota:'Pacote ou reserva e, se for intermediação, só a comissão da agência.'},
+  {it:'17.10',n:'Organização de feiras, congressos e eventos',ex:'Planejamento e administração de feiras, exposições e congressos.',loc:'l',r6:1,ir:'1,5% (organização de feiras e congressos está na lista do art. 714).',cs:CS,inss:INSSN,nota:'Evento, local e data.'},
+  {it:'17.11',n:'Festas, recepções e bufê',ex:'Organização de festas. A comida e a bebida do bufê pagam ICMS à parte.',loc:'p',r6:0,ir:NAO,cs:NAO,inss:NAO,nota:'Evento, data e separação entre serviço e alimentação.'}]},
+ liberais:{t:'Profissionais liberais',x:'Sociedades de profissionais (advogados, contadores, médicos, engenheiros e outros) podem pagar ISS fixo por profissional, se a lei da cidade permitir (Decreto-Lei 406/1968, art. 9º, §§ 1º e 3º).',i:[
+  {it:'17.14',n:'Advocacia',ex:'Honorários de escritório de advocacia.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Processo ou assunto e período.'},
+  {it:'17.19',n:'Contabilidade',ex:'Escrituração, folha de pagamento, declarações.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Competência (mês) atendida.'},
+  {it:'07.01',n:'Engenharia e arquitetura',ex:'Projetos, cálculo estrutural, laudos de engenharia.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Projeto e obra ou imóvel.'},
+  {it:'17.01',n:'Assessoria e consultoria',ex:'Consultoria empresarial, de gestão, de RH.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Escopo e período.'},
+  {it:'17.16',n:'Auditoria',ex:'Auditoria contábil e de processos.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Período auditado.'},
+  {it:'17.09',n:'Perícias, laudos e avaliações',ex:'Perícia técnica, laudo de avaliação.',loc:'p',r6:0,ir:IR15,cs:CS,inss:NAO,nota:'Objeto da perícia ou do laudo.'}]},
+ cooperativas:{t:'Cooperativas',x:'A cooperativa emite a nota do serviço dos cooperados no código do serviço prestado (saúde, transporte, trabalho). Quando o cliente paga uma cooperativa de trabalho, retém 1,5% de IR sobre o valor dos serviços dos cooperados (Regulamento do IR, art. 719).',i:[
+  {it:'04.01',n:'Cooperativa médica',ex:'Atendimento feito por médicos cooperados.',loc:'p',r6:0,ir:'1,5% sobre a parte dos serviços dos cooperados (art. 719).',cs:CS,inss:NAO,nota:'Atendimentos e período.'},
+  {it:'16.02',n:'Cooperativa de transporte (dentro da cidade)',ex:'Frete e transporte municipal feito por cooperados.',loc:'l',r6:0,ir:'1,5% sobre a parte dos serviços dos cooperados (art. 719).',cs:NAO,inss:NAO,nota:'Origem, destino e data.'},
+  {it:'17.05',n:'Cooperativa de trabalho (mão de obra)',ex:'Cooperados que prestam serviço nas instalações do cliente.',loc:'l',r6:1,ir:'1,5% sobre a parte dos serviços dos cooperados (art. 719).',cs:CS,inss:'Confira o contrato: cessão de mão de obra tem regra própria de INSS (IN RFB 2.110/2022).',nota:'Local, número de cooperados e período.'}]}
+};
+const SN={servicos:'Serviços em geral',tecnologia:'Tecnologia',saude:'Saúde',educacao:'Educação',comercio:'Comércio',industria:'Indústria',agro:'Agro',transporte:'Transporte',financeiro:'Financeiro e seguros',turismo:'Hotelaria, bares e turismo',liberais:'Profissionais liberais',cooperativas:'Cooperativas'};
+const RG={'':'Todos os regimes',simples:'Simples Nacional',mei:'MEI',presumido:'Lucro Presumido',real:'Lucro Real'};
+const REGT={
+ simples:{h:'Sua empresa é do Simples Nacional',l:[
+  'Escreva na nota que a empresa é <b>optante pelo Simples Nacional</b>. Com isso o cliente <b>não retém IRRF nem PIS/COFINS/CSLL</b> (IN SRF 459/2004, art. 3º, XI, e IN RFB 765/2007). Por isso o IRRF e o PIS/COFINS/CSLL aparecem riscados nos serviços abaixo.',
+  'Se o cliente tiver de reter o ISS, ele usa a <b>alíquota de ISS da sua faixa do Simples</b>, que você informa na nota (LC 123/2006, art. 21, §4º). O valor retido é abatido do DAS.',
+  'INSS: o cliente pode reter 11% nos serviços por cessão de mão de obra ou empreitada. Confira a regra do seu anexo do Simples (IN RFB 2.110/2022).',
+  'Reforma: em 2027 a empresa escolhe entre IBS e CBS dentro do DAS ("Simples puro") ou por fora ("Simples híbrido"). Veja a aba Reforma.'],f:[[LC123,'LC 123/2006',1],['https://www.legisweb.com.br/legislacao/?id=75965','IN SRF 459/2004',0]]},
+ mei:{h:'Você é MEI',l:[
+  'O MEI emite a nota de serviço pelo <b>Emissor Nacional</b> (gov.br/nfse), em qualquer cidade.',
+  'O ISS do MEI já está no valor fixo mensal (DAS-MEI, LC 123/2006, art. 18-A). Em regra o cliente <b>não retém ISS</b> e <b>não retém IRRF nem PIS/COFINS/CSLL</b> (o MEI é optante pelo Simples). Por isso o IRRF e o PIS/COFINS/CSLL aparecem riscados nos serviços abaixo.',
+  'Se uma empresa contratar o MEI para hidráulica, elétrica, pintura, alvenaria, carpintaria ou conserto de veículos, ela paga a contribuição previdenciária de 20% sobre o valor (LC 123/2006, art. 18-B).'],f:[[LC123,'LC 123/2006',1],['https://www.gov.br/nfse/pt-br','Portal da NFS-e Nacional',1]]},
+ presumido:{h:'Sua empresa é do Lucro Presumido',l:[
+  'O cliente empresa retém o que aparece em cada serviço abaixo: IRRF, PIS/COFINS/CSLL, INSS e, quando a lei manda, ISS. Destaque cada retenção na nota.',
+  'O que foi retido é abatido depois: IRRF e CSLL do IRPJ e da CSLL do trimestre; PIS e COFINS do mês.',
+  'Para pagamentos a partir de <b>01/01/2027</b> acaba a retenção de PIS e COFINS (fica só a CSLL de 1%), e a CBS substitui o PIS e a COFINS (LC 214/2025, art. 509).'],f:[[RIR,'Regulamento do IR (Decreto 9.580/2018)',1],[L10833,'Lei 10.833/2003, art. 30',1]]},
+ real:{h:'Sua empresa é do Lucro Real',l:[
+  'O cliente empresa retém o que aparece em cada serviço abaixo: IRRF, PIS/COFINS/CSLL, INSS e, quando a lei manda, ISS. Destaque cada retenção na nota.',
+  'O que foi retido é abatido depois: IRRF e CSLL do IRPJ e da CSLL (mensal ou trimestral); PIS e COFINS do mês.',
+  'Para pagamentos a partir de <b>01/01/2027</b> acaba a retenção de PIS e COFINS (fica só a CSLL de 1%), e a CBS substitui o PIS e a COFINS (LC 214/2025, art. 509).'],f:[[RIR,'Regulamento do IR (Decreto 9.580/2018)',1],[L10833,'Lei 10.833/2003, art. 30',1]]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOC={l:'Na cidade onde o serviço é feito (LC 116, art. 3º).',p:'Na cidade do estabelecimento de quem presta o serviço.'};
+const sec=document.querySelector('[data-city="notas"]');
+const h1=sec.querySelector('.fh h1'),intro=sec.querySelector('.gn-intro');
+const H1=h1.textContent,INTRO=intro.innerHTML;
+const ent=sec.querySelector('details.ent');
+const nb=[sec.querySelector('.gnbar'),document.getElementById('gnv'),document.getElementById('gnl'),ent];
+const sel=document.createElement('div');sel.id='gsel';sel.innerHTML='<div class="lfil pl" id="gss" role="group" aria-label="Setor"></div><div class="lfil pl" id="gsr" role="group" aria-label="Regime"></div>';
+sec.querySelector('.pf').before(sel);
+const box=document.createElement('div');box.id='gsl';sec.append(box);
+let gs='imoveis',gr='';
+function chips(){
+ document.getElementById('gss').innerHTML='<span class="lbl">Serviços do setor:</span>'+[['imoveis','Imóveis e construção'],...Object.entries(SN)].map(([k,t])=>`<button type="button" class="f" data-gs="${k}" aria-pressed="${k===gs}">${esc(t)}</button>`).join('');
+ document.getElementById('gsr').innerHTML='<span class="lbl">Regime de quem emite:</span>'+Object.entries(RG).map(([k,t])=>`<button type="button" class="f" data-gr="${k}" aria-pressed="${k===gr}">${esc(t)}</button>`).join('');
+}
+function card(x){
+ const reg=gr==='simples'||gr==='mei';
+ const cli=x.r6?'<b class="y">O cliente empresa sempre retém o ISS</b> deste serviço (LC 116, art. 6º, §2º, II). Na nota, marque "ISS retido pelo tomador".':'O cliente só retém o ISS se a prefeitura dele o nomear responsável (substituto tributário). Se não, você mesmo paga o ISS.';
+ return `<article class="gn"><h3><span class="cod">${esc(x.it)}</span>${esc(x.n)}</h3><p class="ex">${esc(x.ex)} · item ${esc(x.it)} da LC 116 · código nacional começa com ${esc(x.it)} (confira o final na tabela nacional)</p>
+ <div class="gs-cli">${cli}</div>
+ <dl><dt>ISS é devido</dt><dd>${LOC[x.loc]}</dd><dt>IRRF retido pelo cliente</dt><dd>${reg?'<s>'+esc(x.ir)+'</s> Não se aplica a quem é do Simples ou MEI.':esc(x.ir)}</dd><dt>PIS/COFINS/CSLL retidos</dt><dd>${reg?'<s>'+esc(x.cs)+'</s> Não se aplica a quem é do Simples ou MEI.':esc(x.cs)}</dd><dt>INSS retido</dt><dd>${esc(x.inss)}</dd><dt>O que pôr na nota</dt><dd>${esc(x.nota)}</dd></dl>
+ <div class="fts"><a class="src of" href="${L116}">LC 116/2003 ↗</a><a class="src of" href="${CTN}">Tabela nacional de códigos ↗</a><a class="src of" href="${RIR}">Regulamento do IR, arts. 714, 716 e 719 ↗</a><a class="src of" href="${L10833}">Lei 10.833/2003, art. 30 ↗</a><a class="src sec" href="${IN2110}">IN RFB 2.110/2022 (INSS) ↗</a></div></article>`;
+}
+function draw(){
+ chips();
+ const imo=gs==='imoveis';
+ nb.forEach(e=>e&&e.classList.toggle('hide',!imo));
+ box.classList.toggle('hide',imo);sec.classList.toggle('gs-on',!imo);
+ const btn=document.querySelector('a.guia-btn[href="#notas"]');
+ if(imo){h1.textContent=H1;intro.innerHTML=INTRO;if(btn)btn.textContent='🧾 Guia: como emitir cada nota (obra, loteamento, corretagem, publicidade) →';box.innerHTML='';return}
+ const S=GS[gs];
+ h1.textContent='Guia: notas de serviço em '+S.t;
+ if(btn)btn.textContent='🧾 Guia: como emitir as notas de serviço em '+S.t+' →';
+ intro.innerHTML='Os serviços mais prestados por empresas de <b>'+esc(S.t)+'</b>, do lado de quem <b>emite a nota</b>: o item da lista da LC 116, em qual cidade o ISS é devido, o que o cliente empresa retém (ISS, IRRF, PIS/COFINS/CSLL e INSS) e o que precisa constar na nota. Escolha a prefeitura abaixo para ver prazos e regras dela. A lei de cada cidade pode acrescentar regras: veja também a ficha da prefeitura.';
+ const R=REGT[gr];
+ const rb=R?`<div class="gn-box gs-reg"><h3>${R.h}</h3><ul>${R.l.map(t=>'<li>'+t+'</li>').join('')}</ul><div class="fts">${R.f.map(([u,t,o])=>`<a class="src ${o?'of':'sec'}" href="${u}">${t} ↗</a>`).join('')}</div></div>`:`<div class="gn-box gs-reg"><h3>O regime muda as retenções</h3><ul><li><b>Simples Nacional e MEI:</b> o cliente não retém IRRF nem PIS/COFINS/CSLL, e o ISS retido usa a alíquota do Simples (MEI: em regra sem retenção de ISS).</li><li><b>Lucro Presumido e Lucro Real:</b> o cliente retém o que está em cada serviço abaixo.</li></ul><p style="margin-top:6px">Escolha o regime acima para ver só o que vale para a sua empresa.</p></div>`;
+ box.innerHTML=(S.x?`<div class="gn-box"><p><b>Atenção:</b> ${esc(S.x)}</p></div>`:'')+rb+S.i.map(card).join('');
+}
+sel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.gs!==undefined)gs=b.dataset.gs;else if(b.dataset.gr!==undefined)gr=b.dataset.gr;draw()});
+window.__guiaPerfil=p=>{p=p||{};gs=(p.t==='nb'||!p.s)?(p.t==='outro'&&!p.s?'servicos':'imoveis'):(p.s==='geral'?'servicos':p.s);if(!GS[gs]&&gs!=='imoveis')gs='servicos';gr=p.r||'';draw()};
+window.__guiaPerfil(window.__PERFIL);
+}
+</script>
 
 <!-- ===================== REFORMA TRIBUTÁRIA ===================== -->
 <style>
@@ -972,7 +1126,7 @@ painel();desenha();
   document.querySelectorAll('.rt-i[data-regime]').forEach(x=>x.classList.toggle('meu',!!r&&x.dataset.regime===r));
   const rb=document.querySelector('#rtsf [data-rs="'+(document.querySelector('.rt-setor[data-setor="'+s+'"]')?s:'')+'"]');
   if(rb)rb.click();else vr.st.s=s;
-  refreshAll();if(window.__perfilCapa)window.__perfilCapa();
+  refreshAll();if(window.__perfilCapa)window.__perfilCapa();if(window.__guiaPerfil)window.__guiaPerfil(q);
  };
  (async()=>{
   try{
