@@ -32,7 +32,13 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 <!-- ===================== PERFIL (tela de entrada) ===================== -->
 <style>
 #perfil .wrap{max-width:980px}
-.pf-int{color:var(--mute);max-width:70ch;margin:12px 0 22px}
+.pf-eye{margin:0 0 10px;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--nat)}
+.pf-lead{font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:62ch;margin:14px 0 20px;color:var(--ink)}
+.pf-feat{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.pf-feat li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.pf-feat b{font-family:"Space Grotesk",sans-serif;font-size:16px}.pf-feat span{font-size:14px;color:var(--mute)}
+.pf-q{font-size:24px;padding-top:22px;border-top:1px solid var(--line)}
+.pf-int{color:var(--mute);max-width:70ch;margin:6px 0 18px}
 .pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
 .pf-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--warn);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .pf-card.ou{border-top-color:var(--hot)}
@@ -49,8 +55,16 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
 </style>
 <section class="band hide" id="perfil">
  <div class="wrap">
+  <p class="pf-eye">ISS · Nota fiscal de serviço · Reforma Tributária</p>
   <h1>NFS-e nas 9 prefeituras</h1>
-  <p class="pf-int">Antes de começar, escolha para quem é a consulta. O site já abre com as novidades, a Reforma Tributária e o painel filtrados para esse setor e esse regime. Dá para trocar a qualquer momento.</p>
+  <p class="pf-lead">Regras de emissão, retenção e prazos em Goiânia, Aparecida, São Paulo, Rio Verde, Trindade, Silvânia, Mineiros, Caçapava e Senador Canedo, com a lei e o link de cada uma.</p>
+  <ul class="pf-feat">
+   <li><b>📍 9 prefeituras</b><span>O que pode, o que não pode, retenção e vencimentos</span></li>
+   <li><b>🏛 Reforma Tributária</b><span>O que muda com IBS e CBS no seu setor e regime</span></li>
+   <li><b>🔔 Novidades todo dia</b><span>Leis, decretos e prazos novos, em linguagem simples</span></li>
+  </ul>
+  <h2 class="pf-q">Para quem é a consulta?</h2>
+  <p class="pf-int">Escolha um perfil. Novidades, Reforma e painel já abrem filtrados para ele, e dá para trocar quando quiser.</p>
   <div class="pf-grid">
    <div class="pf-card">
     <h2>🏗 Grupo NB</h2>
