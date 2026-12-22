@@ -1,6 +1,39 @@
 {
-  "atualizado": "21/12/2026",
+  "atualizado": "22/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-21",
+      "lei": "STF, ADIs 8053 e 8071 — ministro Dias Toffoli homologa o acordo que adia a cobrança da CBS, do IBS e do Imposto Seletivo para 01/03/2027 (reforma tributária)",
+      "res": "O ministro Dias Toffoli, do STF (Supremo Tribunal Federal), aprovou em 21/12/2026 o acordo entre o governo federal, o CGIBS (Comitê Gestor do IBS, o órgão que administra o imposto novo de estados e municípios) e as confederações de empresas. Com isso, os impostos novos da reforma tributária começam a ser cobrados dois meses mais tarde, em 01/03/2027, e não mais em 01/01/2027. São eles: a CBS (o imposto federal novo que substitui o PIS e a COFINS), o IBS de teste de 0,1% (o imposto novo de estados e municípios) e o Imposto Seletivo (o imposto extra sobre produtos que fazem mal à saúde ou ao meio ambiente). Em janeiro e fevereiro de 2027 continuam valendo os impostos de hoje: PIS, COFINS, IPI, ICMS e ISS, cobrados normalmente sobre as vendas desses dois meses. O adiamento é único: não pode ser prorrogado de novo. O ano de 2027 também será de orientação: a fiscalização deve priorizar avisar e deixar corrigir erros, mas os impostos continuam tendo de ser pagos. A decisão já vale e foi levada ao plenário do STF para confirmação em sessão virtual que termina em 22/12/2026 às 18h. Ainda não saiu regra oficial da Receita sobre como ficam as notas fiscais e a retenção de PIS e COFINS nas notas pagas em janeiro e fevereiro. Na prática: empresas de todos os setores e regimes (Lucro Presumido e Lucro Real, e também Simples Nacional e MEI, cujo imposto novo vem dentro da guia) continuam calculando e pagando PIS e COFINS sobre o que venderem em janeiro e fevereiro de 2027; a CBS e o IBS passam a ser cobrados nas vendas a partir de 01/03/2027. Vale acompanhar o resultado do plenário e as orientações da Receita e do CGIBS antes de mudar sistemas e preços.",
+      "u": "https://www.migalhas.com.br/quentes/471035/toffoli-homologa-acordo-e-adia-reforma-tributaria-para-marco-de-2027",
+      "f": "Migalhas",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "industria",
+        "comercio",
+        "transporte"
+      ],
+      "regime": [
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-17",
+      "lei": "Atos Conjuntos RFB/CGIBS nº 16, 17 e 18/2026 (IBS e CBS: retorno de mercadoria exportada, drawback e Reporto)",
+      "res": "A Receita Federal e o CGIBS (Comitê Gestor do IBS, o órgão que administra o imposto novo de estados e municípios) publicaram três regras sobre a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios) para quem exporta e importa. 1) Mercadoria exportada que volta ao Brasil sem ter sido vendida (por exemplo, enviada em consignação) não paga CBS nem IBS na volta, se retornar em até 360 dias; para pedras preciosas e joias o prazo é de 720 dias, que podem ser prorrogados. 2) Drawback (benefício que suspende o imposto dos insumos importados ou comprados para fabricar produto que será exportado): até 30/06/2027 não é preciso pedir uma habilitação à parte para suspender a CBS e o IBS; basta o ato de concessão do drawback dentro da validade. 3) Reporto (benefício para máquinas e equipamentos de portos e ferrovias): quem vender o bem antes de 5 anos paga os impostos suspensos com multa e juros, a menos que venda para outra empresa do Reporto com autorização prévia da Receita e do CGIBS. Na prática: indústrias, exportadoras, comerciais exportadoras e empresas de portos e transporte ferroviário (em geral do Lucro Real ou Presumido) devem conferir esses documentos e prazos para não perder a suspensão do imposto a partir de 2027.",
+      "u": "https://rotadajurisprudencia.com.br/2026/12/receita-federal-e-comite-gestor-do-ibs-publicam-tres-atos-conjuntos-sobre-exportacoes-drawback-e-reporto/",
+      "f": "Rota da Jurisprudência",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "setor": [
