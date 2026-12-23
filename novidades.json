@@ -1,6 +1,89 @@
 {
-  "atualizado": "22/12/2026",
+  "atualizado": "23/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-21",
+      "lei": "STF, ADIs 8053 e 8071 — ministro Flávio Dino pede destaque no referendo do acordo que adia a CBS, o IBS e o Imposto Seletivo (reforma tributária)",
+      "res": "O acordo que adiou os impostos novos da reforma tributária para 01/03/2027 estava sendo confirmado pelos outros ministros do STF (Supremo Tribunal Federal) em votação pela internet. O ministro Flávio Dino pediu que o caso seja julgado em sessão presencial (\"destaque\"). Com isso, a votação recomeça do zero no plenário presencial, que volta a funcionar em fevereiro/2027; a data será marcada pelo presidente do STF. Dino citou risco de insegurança e a falta de participação do Congresso no acordo. Enquanto isso, a decisão do ministro Dias Toffoli que aprovou o acordo continua valendo. Os impostos novos são a CBS (o imposto federal novo que substitui o PIS e a COFINS), o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) e o Imposto Seletivo. Na prática: por enquanto nada muda: em janeiro e fevereiro/2027 seguem PIS, COFINS, IPI, ICMS e ISS como em 2026, e a CBS e o IBS começam em 01/03/2027. Mas existe a chance de o STF mudar isso em fevereiro, então empresas de todos os setores e regimes devem deixar sistemas e notas prontos para as duas datas.",
+      "u": "https://conjur.com.br/2026-dez-22/dino-pede-destaque-e-interrompe-julgamento-sobre-adiamento-da-reforma-tributaria/",
+      "f": "ConJur",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "imoveis"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-21",
+      "lei": "Ato Conjunto RFB/CGIBS nº 20/2026 (créditos de IBS e CBS separados por empreendimento — LC 214/2025)",
+      "res": "A Receita Federal e o CGIBS (Comitê Gestor do IBS, o órgão que administra o imposto novo de estados e municípios) definiram como incorporadoras e loteadoras devem separar os créditos da CBS (o imposto federal novo que substitui o PIS e a COFINS) e do IBS (o imposto novo que vai substituir o ICMS e o ISS). Crédito é o imposto que veio nas compras e que pode ser abatido do imposto a pagar. Cada empreendimento é uma \"conta\" separada, identificada pelo CIB-Obra; enquanto esse cadastro não funcionar, usa-se o CNO (Cadastro Nacional de Obras). A separação é feita com uma nota própria, a NF-e ABI (modelo 77) do tipo \"alocação de créditos\". Compras que não são de um empreendimento ficam numa conta à parte. Custos gerais (por exemplo, o escritório) são divididos todo mês conforme o custo direto de cada obra. Gastos com contrapartidas (obras exigidas pela prefeitura ou pelo órgão ambiental) que já entraram no \"redutor de ajuste\" (o desconto do custo do terreno e da obra no valor da venda) não dão crédito; se o crédito já foi usado, precisa ser devolvido. Enquanto não houver regra própria para construção, vale o mesmo, com cada obra separada. Na prática: incorporadoras, loteadoras e construtoras do Lucro Presumido, do Lucro Real e do Simples híbrido devem exigir que as notas de obra tragam o CNO certo e organizar o controle de custos por empreendimento a partir de 2027.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-comite-gestor-definem-alocacao-de-creditos-de-cbs-113584",
+      "f": "Atlas Público",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "imoveis"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-21",
+      "lei": "Ato Conjunto RFB/CGIBS nº 21/2026 (recálculo da CBS e do IBS quando o redutor de ajuste foi estimado — LC 214/2025)",
+      "res": "Na venda de imóveis a partir de 2027, a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios) têm um desconto chamado \"redutor de ajuste\" (o custo do terreno e da obra é tirado do valor sobre o qual se paga o imposto). Às vezes a empresa ainda não sabe o valor exato no início das vendas: por exemplo, contrapartidas exigidas pela prefeitura que ainda não foram feitas, ou terreno pago com um percentual das vendas (permuta financeira). Nesses casos ela usa uma estimativa e depois refaz a conta. Quando a obra termina (habite-se ou documento parecido), o recálculo deve ser feito até o último dia útil do mês seguinte. No caso do terreno pago em percentual, há também um recálculo todo ano, em dezembro. Se a estimativa foi maior que o real, a diferença de imposto é paga até o último dia útil do mês seguinte (no recálculo anual, até o fim de janeiro); depois disso há multa e juros. Se foi menor, o valor pago a mais vira crédito ou pode ser devolvido. Os valores são corrigidos pela inflação (IPCA). Na prática: incorporadoras e loteadoras do Lucro Presumido, do Lucro Real e do Simples híbrido que usarem estimativa no redutor devem guardar a memória de cálculo e marcar na agenda o prazo do mês seguinte ao habite-se.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-comite-gestor-do-ibs-fixam-regras-de-recalculo-de-113580",
+      "f": "Atlas Público",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "industria",
+        "comercio"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-21",
+      "lei": "Ato Conjunto RFB/CGIBS nº 19/2026 (taxas que entram no valor da CBS e do IBS na importação de bens)",
+      "res": "Na importação de mercadorias, a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios) são calculados sobre o valor da mercadoria mais alguns custos. A Receita e o CGIBS (Comitê Gestor do IBS) listaram as taxas do governo que entram nessa conta quando cobradas até a liberação da mercadoria, por exemplo: taxa de avaliação da conformidade (Inmetro), taxa de serviços metrológicos e taxas de fiscalização de produtos vegetais, entre outras. Na prática: indústrias e comércios que importam, em qualquer regime, devem somar essas taxas ao calcular a CBS e o IBS da importação a partir de 2027 e conferir se o despachante e o sistema já fazem isso.",
+      "u": "https://efficienza.com.br/ato-conjunto-rfb-cgibs-no-19-de-18-de-dezembro-de-2026/",
+      "f": "Efficienza (texto do ato)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "financeiro",
+        "comercio"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-21",
+      "lei": "Atos Conjuntos RFB/CGIBS de 18/12/2026 (DOU extra de 21/12/2026): seguros e alíquota zero na compra de carro por PcD e TEA (IBS e CBS)",
+      "res": "No mesmo dia, a Receita e o CGIBS (Comitê Gestor do IBS) publicaram mais duas regras sobre a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios). 1) Seguros: definem como calcular o valor sobre o qual se paga o imposto nos seguros de ramos elementares (como seguro de carro, de casa e de empresa) e nos seguros de pessoas sem cobertura de sobrevivência (como seguro de vida comum). 2) Carros para PcD (pessoa com deficiência) e pessoas com TEA (transtorno do espectro autista): definem o laudo que comprova a condição e como é reconhecido o direito de comprar o carro sem CBS e IBS (alíquota zero). Na prática: seguradoras e corretoras devem ajustar o cálculo dos impostos novos; concessionárias e revendas de veículos devem conferir o laudo exigido antes de vender com alíquota zero.",
+      "u": "https://www.infomoney.com.br/economia/receita-e-cgibs-publicam-5-atos-para-operacionalizar-reforma-tributaria/",
+      "f": "InfoMoney",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "setor": [
