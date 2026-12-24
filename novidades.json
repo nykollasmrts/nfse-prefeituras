@@ -1,6 +1,107 @@
 {
-  "atualizado": "23/12/2026",
+  "atualizado": "24/12/2026",
   "itens": [
+    {
+      "cidade": "goiania",
+      "setor": [
+        "geral",
+        "imoveis"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-23",
+      "lei": "PLC 40/2026 (revisão do Código Tributário, altera a LC 344/2021) — aprovado em definitivo (2ª votação) pela Câmara",
+      "res": "A Câmara de Goiânia aprovou em definitivo, em 23/12/2026, a revisão das regras de impostos da cidade (Código Tributário). Agora falta a assinatura do prefeito (sanção) e a publicação no Diário Oficial; as mudanças estão previstas para valer a partir de 01/01/2027. Pontos divulgados pela Prefeitura e pela Câmara: ISS (o imposto municipal sobre serviços) de 4% para algumas atividades da construção civil (a lista das atividades ainda não foi divulgada); IPTU Social para imóveis de até R$ 185 mil (isenção total para quem está no CadÚnico, o cadastro de programas sociais do governo, e 50% de desconto para quem não está); direito de contestar, com laudo, o valor usado para cobrar o ITBI (o imposto da compra e venda de imóveis); taxa nova de Projetos Urbanísticos, de R$ 5,4 mil a R$ 61 mil conforme o tamanho do empreendimento; taxa de publicação no Diário Oficial (R$ 43 por centímetro, mínimo de R$ 117); correção das dívidas pela inflação (IPCA) no lugar da Selic; multa limitada a 75% do imposto (salvo fraude) e desconto de até 80% na multa paga em até 3 dias úteis após o auto de infração. Na discussão do projeto, foi dito que ele tira do Código o desconto de materiais no ISS de obra, mas as notícias da aprovação final não detalham esse ponto. Na prática: construtoras, incorporadoras, loteadoras e quem contrata obras em Goiânia, de qualquer regime, devem acompanhar a publicação da lei para conferir a alíquota do ISS, a regra de materiais na retenção do ISS de obra e a taxa de aprovação de projetos a partir de janeiro/2027.",
+      "u": "https://www.goiania.go.gov.br/agora/novo-codigo-tributario-de-goiania-amplia-beneficios-fiscais-e-garante-mais-direitos-aos-contribuintes",
+      "f": "Prefeitura de Goiânia",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-23",
+      "lei": "Comunicado conjunto Receita Federal e CGIBS sobre o adiamento da reforma tributária para 01/03/2027 (CBS, IBS e Imposto Seletivo)",
+      "res": "Depois do acordo aprovado no STF, a Receita Federal e o CGIBS (Comitê Gestor do IBS, o órgão que administra o imposto novo de estados e municípios) explicaram como ficam janeiro e fevereiro de 2027. Os impostos novos, a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS), só passam a ser cobrados em 01/03/2027. De 01/01/2027 a 28/02/2027: as notas fiscais já devem mostrar a CBS de 10,4% e o IBS de 0,1%, mas só como teste, sem pagamento; continuam valendo e sendo pagos o PIS, a COFINS, o IPI e o IOF-Seguros, com as declarações de sempre (ICMS e ISS seguem as regras do estado e da prefeitura); o Imposto Seletivo (o imposto extra sobre produtos que fazem mal à saúde ou ao meio ambiente) só aparece nas notas a partir de março. O programa que evita multa por erro no preenchimento dos campos novos foi prorrogado até 28/02/2027. Os créditos de PIS e COFINS de janeiro e fevereiro poderão ser usados para abater a CBS a partir de março. A devolução de imposto para famílias do CadÚnico (cashback) vale para compras a partir de março/2027. Empresas do Simples Nacional que pagam tudo pela guia única (Simples \"puro\") não precisam destacar IBS e CBS nas notas até 28/02/2027. Na prática: em janeiro e fevereiro/2027 o imposto pago continua o de hoje; empresas do Lucro Presumido, do Lucro Real e do Simples híbrido, de todos os setores, devem preencher os campos de teste da CBS e do IBS nas notas e guardar os créditos de PIS/COFINS desses dois meses; o Simples puro e o MEI seguem como hoje até março.",
+      "u": "https://www.agazeta.com.br/economia/receita-federal-e-comite-gestor-confirmam-adiamento-da-reforma-tributaria-para-marco-de-1226",
+      "f": "A Gazeta",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral",
+        "imoveis"
+      ],
+      "regime": [
+        "simples",
+        "mei",
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-23",
+      "lei": "Ato Conjunto RFB/CGIBS nº 27/2026 (altera o Ato Conjunto nº 4/2026 — datas de obrigatoriedade das notas com IBS e CBS)",
+      "res": "A Receita Federal e o CGIBS (Comitê Gestor do IBS) adiaram para 01/03/2027 o início da obrigação de emitir nota fiscal com a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) para quatro grupos: 1) empresas do Simples Nacional que não escolheram pagar IBS e CBS por fora da guia única (Simples \"puro\"); 2) condomínios de prédios, na cobrança da taxa de condomínio; 3) aluguel de bens móveis (como máquinas e equipamentos) e aluguel, cessão e arrendamento de imóveis; 4) venda de bens que não são mercadoria nem serviço da lista do ISS (como direitos e licenças). Vale desde a publicação, no Diário Oficial extra de 23/12/2026. Na prática: quem está nesses grupos, de qualquer setor, ganha até março/2027 para adaptar o sistema de emissão das notas com os campos novos.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-cgibs-fixam-1-de-marco-de-2027-para-emissao-de-114797",
+      "f": "Atlas Público",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "imoveis",
+        "agro"
+      ],
+      "regime": [
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-23",
+      "lei": "Ato Conjunto RFB/CGIBS nº 25/2026 (valor de mercado de aluguel, arrendamento e direitos sobre imóveis para a CBS e o IBS — LC 214/2025)",
+      "res": "Quando um imóvel é alugado, arrendado ou cedido de graça ou por preço abaixo do mercado, a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) são calculados sobre um valor de mercado. A Receita e o CGIBS (Comitê Gestor do IBS) definiram percentuais para estimar esse valor a partir do valor de referência do imóvel no cadastro nacional (CIB). Aluguel por mês: residencial de 0,35% a 0,80% do valor de referência; não residencial de 0,45% a 1,00%; arrendamento ou parceria rural de 0,30% a 0,65%. Exemplo: sala comercial com valor de referência de R$ 500 mil cedida de graça → aluguel de mercado de R$ 2.250 a R$ 5.000 por mês. Também há percentuais para direitos sobre imóveis, como usufruto (de 33% a 50% do valor, conforme a idade de quem recebe), direito de superfície (50%) e laje (40% ou 85%). Se o imóvel ainda não tiver valor de referência, usa-se a estimativa do Ato Conjunto nº 11/2026. Na prática: empresas e produtores rurais que pagam IBS e CBS no regime regular (Lucro Presumido, Lucro Real e quem aluga muitos imóveis) e que cedem imóveis de graça ou barato, inclusive a empresas do mesmo grupo ou a sócios, devem calcular o imposto por esses percentuais a partir de 2027.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-comite-gestor-fixam-percentuais-para-estimar-o-114799",
+      "f": "Atlas Público",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "agro",
+        "comercio",
+        "industria"
+      ],
+      "regime": [
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-23",
+      "lei": "Ato Conjunto RFB/CGIBS nº 24/2026 (habilitação para suspender a CBS e o IBS em vendas para exportação — LC 214/2025)",
+      "res": "Explica como pedir a habilitação para vender sem a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) (suspensão) em dois casos: venda de produtos a uma comercial exportadora (empresa que compra para exportar) e venda de produtos agropecuários in natura (sem industrializar) para uma indústria do regime regular que exporta. Requisitos na Receita: certificação OEA (selo de operador confiável do comércio exterior) no caso da comercial exportadora, caixa postal eletrônica da Receita ativa, contabilidade digital, impostos em dia e patrimônio líquido (o valor que sobra dos bens depois de pagar as dívidas) de pelo menos R$ 1 milhão. O pedido é feito na Receita e vale a partir da publicação da habilitação no Diário Oficial. De 01/01/2027 a 31/03/2027, a comercial exportadora com OEA fica habilitada direto, com conferência depois. Na prática: produtores rurais, indústrias e comércios que vendem para exportação devem conferir, antes de vender sem CBS e IBS, se o comprador está habilitado; a partir de 01/04/2027 só vale com a habilitação normal.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-cgibs-definem-como-empresas-obtem-habilitacao-114798",
+      "f": "Atlas Público",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "industria"
+      ],
+      "regime": [
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-23",
+      "lei": "Ato Conjunto RFB/CGIBS nº 26/2026 (suspensão da CBS e do IBS na compra de nafta e outros insumos petroquímicos — LC 214/2025)",
+      "res": "Indústrias petroquímicas habilitadas pela Receita e pelo CGIBS (Comitê Gestor do IBS) podem comprar ou importar derivados de petróleo e gás usados como matéria-prima (como nafta e condensado) sem a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) (suspensão), a partir de 01/01/2027. O insumo deve ser usado em até 6 meses e a empresa precisa manter um controle mensal de entradas, uso e saídas por produto. Se o insumo for desviado ou não for usado, a empresa paga os impostos suspensos com juros e multa. Na prática: interessa só a indústrias petroquímicas e a seus fornecedores de insumos; quem não é desse ramo não precisa fazer nada.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-cgibs-regulamentam-suspensao-de-cbs-e-ibs-na-114800",
+      "f": "Atlas Público",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "setor": [
