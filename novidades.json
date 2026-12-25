@@ -1,6 +1,71 @@
 {
-  "atualizado": "24/12/2026",
+  "atualizado": "25/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "simples",
+        "mei"
+      ],
+      "d": "2026-12-22",
+      "lei": "Resolução CGSN nº 199, de 18/12/2026 (DOU extra de 22/12/2026) — altera as Resoluções CGSN 140/2018 e 196/2026 (Simples Nacional, IBS e CBS da reforma tributária)",
+      "res": "O CGSN (Comitê Gestor do Simples Nacional, o órgão que faz as regras do Simples) ajustou as regras do Simples para a reforma tributária. Vale a partir de 01/01/2027. Principais pontos: 1) Empresa que sair do MEI em 2027 e continuar no Simples, ou que entrar no Simples com data para trás, ainda não tem o faturamento dos últimos 12 meses no sistema; enquanto isso, paga pela 1ª faixa da tabela (a alíquota mais baixa) e, nos serviços que dependem da folha de salários (o chamado \"fator r\"), usa 28%; depois a diferença é acertada. 2) A apuração do IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) e da CBS (o imposto federal novo que substitui o PIS e a COFINS) que o sistema faz sozinho a partir das notas fiscais deve ser corrigida pela empresa quando a nota estiver errada, incompleta ou não existir. 3) O acesso pela conta gov.br só será exigido a partir de 05/04/2027. 4) Novas tabelas de alíquotas do Anexo V (serviços com pouca folha de salários) para 2027 a 2033, com o ISS diminuindo de 2029 a 2032 e saindo da tabela em 2033, e nova tabela do comércio (Anexo I) a partir de 2029. Na prática: empresas do Simples Nacional de todos os setores, e MEIs que vão virar microempresa em 2027, devem conferir se o sistema de emissão de notas está preenchendo certo os campos de IBS e CBS e acompanhar o acerto da alíquota provisória; prestadores de serviço do Anexo V devem refazer as contas de preço com a tabela nova.",
+      "u": "https://atlaspublico.com.br/regulacao/dou/resolucao-cgsn-n-199-de-18-de-dezembro-de-2026-1063680",
+      "f": "Atlas Público (texto do DOU)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "mei",
+        "simples"
+      ],
+      "d": "2026-11-16",
+      "lei": "Resolução CGSN nº 198, de 16/11/2026 (altera a Resolução CGSN 140/2018 — regras do MEI a partir de 2027)",
+      "res": "O CGSN (Comitê Gestor do Simples Nacional) mudou as regras do MEI (microempreendedor individual) a partir de 01/01/2027. O limite de faturamento do MEI sobe para R$ 110 mil por ano. Quem abrir o MEI durante 2027 tem limite proporcional: R$ 9.166,67 por mês de atividade (mês começado conta como mês inteiro). Como fica quem já é MEI, pelo faturamento de 2026: até R$ 97,2 mil continua no MEI normalmente; entre R$ 97,2 mil e R$ 110 mil pode pedir de novo para entrar no MEI em janeiro/2027; acima de R$ 110 mil não pode optar pelo MEI em janeiro/2027. O MEI também passa a poder ter até 2 empregados, cada um ganhando só 1 salário mínimo ou o piso da categoria; pagar gorjeta, comissão ou gratificação a esse empregado tira a empresa da regra. Se um empregado se afastar (licença, por exemplo), dá para contratar um substituto enquanto durar o afastamento. Na prática: MEIs de todos os setores que faturaram entre R$ 97,2 mil e R$ 110 mil em 2026 devem fazer o pedido no Portal do Simples Nacional em janeiro/2027 para continuar no MEI; quem quer contratar o segundo empregado deve conferir o salário pago.",
+      "u": "https://atlaspublico.com.br/regulacao/dou/resolucao-cgsn-n-198-de-16-de-novembro-de-2026-944789",
+      "f": "Atlas Público (texto do DOU)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "presumido"
+      ],
+      "d": "2026-11-24",
+      "lei": "Lei Complementar nº 239, de 24/11/2026 (DOU extra) — aumento de 10% para 20% no acréscimo da presunção do Lucro Presumido e corte de benefícios fiscais (art. 15: vigência)",
+      "res": "No Lucro Presumido, o IRPJ e a CSLL (os impostos federais sobre o lucro) não são calculados sobre o lucro real, mas sobre um percentual fixo do faturamento (a \"presunção\"; por exemplo, 32% para serviços). Desde 2026 esse percentual já tinha um acréscimo de 10% na parte do faturamento anual acima de R$ 5 milhões. A LC 239/2026 dobrou esse acréscimo para 20%. Exemplo: em serviços, a parte do faturamento acima de R$ 5 milhões passa a ser tributada como se 38,4% fosse lucro (antes 35,2%); no comércio e na indústria, o IRPJ passa de 8,8% para 9,6% nessa parte. Abaixo de R$ 5 milhões por ano nada muda. Vale para o IRPJ a partir de 01/01/2027 e para a CSLL a partir de 01/03/2027. A lei também permite que o governo limite, por ato futuro, o uso de créditos de outros tributos para pagar impostos (compensação). Na prática: empresas do Lucro Presumido de todos os setores com faturamento acima de R$ 5 milhões por ano, em especial prestadoras de serviço e holdings que alugam imóveis, devem recalcular o imposto de 2027 e comparar com o Lucro Real; abaixo desse valor, nada muda.",
+      "u": "https://cepeda.law/lc-239-2026-publicada-a-lei-do-ajuste-fiscal-que-eleva-para-20-o-acrescimo-aos-percentuais-de-presuncao-do-lucro-presumido-a-partir-de-2027/",
+      "f": "Cepeda Advogados",
+      "of": 0
+    },
+    {
+      "cidade": "sao-paulo",
+      "setor": [
+        "servicos",
+        "turismo",
+        "transporte",
+        "tecnologia"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-07",
+      "lei": "Lei municipal de São Paulo (origem: PL 805/2026), publicada em 07/12/2026 — isenção de ISS para serviços da Copa do Mundo Feminina de 2027 (com base na LC federal 232/2026)",
+      "res": "A cidade de São Paulo isentou do ISS (o imposto municipal sobre serviços) os serviços ligados só à organização e à realização da Copa do Mundo Feminina de 2027 (jogos de 24/06 a 25/07/2027), como organização, logística, transporte, tecnologia, comunicação, publicidade e hospedagem. A isenção vale da sanção até o fim da Copa. Usar a marca ou o símbolo do evento não basta: a empresa precisa provar que o serviço é para a Copa. A isenção é só do ISS (não vale para IPTU, ITBI nem taxas) e não dispensa a emissão da nota fiscal e as declarações. A forma de comprovar ainda depende de regra complementar da Prefeitura. Na prática: prestadoras de serviço de qualquer regime, inclusive do Simples Nacional, contratadas para a Copa em São Paulo devem guardar o contrato que liga o serviço ao evento e acompanhar a regulamentação antes de emitir nota sem ISS.",
+      "u": "https://www.saopaulo.sp.leg.br/blog/capital-paulista-tera-isencao-de-iss-para-servicos-ligados-a-copa-do-mundo-feminina-de-2027/",
+      "f": "Câmara Municipal de São Paulo",
+      "of": 1
+    },
     {
       "cidade": "goiania",
       "setor": [
