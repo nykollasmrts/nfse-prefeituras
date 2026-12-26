@@ -1,6 +1,40 @@
 {
-  "atualizado": "25/12/2026",
+  "atualizado": "26/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "comercio",
+        "industria",
+        "agro"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-23",
+      "lei": "Nota Técnica 2025.002 versão 1.62 (NF-e e NFC-e, campos de IBS, CBS e Imposto Seletivo da reforma tributária) e Nota Técnica 2026.011 versão 1.01 (eventos da NF-e)",
+      "res": "Saiu a atualização técnica das notas fiscais de venda de mercadorias, a NF-e (nota fiscal eletrônica) e a NFC-e (o cupom fiscal eletrônico do varejo), por causa do adiamento da reforma tributária para 01/03/2027. Até 28/02/2027 o sistema aceita a nota com as alíquotas de teste de 2026 ou com as de 2027 da CBS (o imposto federal novo que substitui o PIS e a COFINS) e do IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS): CBS de 0,9% ou 10,4%; IBS estadual de 0,1% ou 0,05%; IBS municipal de 0% ou 0,05%. A orientação oficial é já usar as de 2027. Em janeiro e fevereiro esses valores são só informativos: não entram no total a pagar e não podem ser cobrados do cliente. Exemplo: venda de R$ 1.000 continua com total de R$ 1.000 na nota, mesmo mostrando CBS de R$ 104. Nesse período o PIS, a COFINS e o IPI continuam valendo e sendo pagos. Nos combustíveis, a CBS por litro (valor fixo por unidade) só passa a ser exigida em 01/03/2027. A nota de débito de pagamento antecipado pode trazer PIS e COFINS se emitida até 28/02/2027. E o crédito de CBS sobre mercadoria devolvida só vale para devoluções recebidas a partir de 01/03/2027. Na prática: comércio, indústria e agro que emitem NF-e ou NFC-e, de qualquer regime, devem atualizar o sistema emissor; não somar IBS e CBS ao total da nota até fevereiro, para a nota não ser rejeitada.",
+      "u": "https://www.reformatributaria.com/wp-content/uploads/2026/12/NFe_Nota_Tecnica_2025.002_RTC_v1.62.pdf",
+      "f": "Texto da Nota Técnica 2025.002 v1.62 (cópia publicada por ReformaTributaria.com; original no Portal Nacional da NF-e)",
+      "of": 0
+    },
+    {
+      "cidade": "sao-paulo",
+      "setor": [
+        "servicos"
+      ],
+      "regime": [
+        "simples",
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-22",
+      "lei": "Orientação da Prefeitura de São Paulo sobre o Emissor Nacional para empresas do Simples Nacional (IN SF/SUREM nº 10/2011, art. 1º, §2º, com redação da IN SF/SUREM nº 13/2026)",
+      "res": "Desde 01/11/2026, as micro e pequenas empresas do Simples Nacional de São Paulo emitem a nota de serviço no Emissor Nacional (o sistema nacional de nota de serviço do governo federal), e essas notas não aparecem mais na Nota Fiscal Paulistana. A Prefeitura explicou três situações. 1) Empresa dentro do sublimite (o teto de faturamento para pagar o ISS, o imposto municipal sobre serviços, dentro da guia única do Simples, o DAS): nada muda, o ISS continua no DAS. 2) Empresa acima do sublimite: o ISS dos serviços feitos desde 01/11/2026 é pago com guia tirada no portal Fique em Dia, na opção \"Cesta de pagamentos\"; a guia \"Simples – DAMSP\" não deve mais ser usada. 3) Empresa excluída do Simples depois de ter passado para o Emissor Nacional (mesmo com exclusão com data para trás): continua emitindo no Emissor Nacional e paga o ISS também pelo Fique em Dia; quem foi excluída antes de 01/11/2026 e não migrou segue na Nota Fiscal Paulistana. Para quem contrata o serviço (tomador) e precisa reter o ISS de um prestador de São Paulo que emitiu no Emissor Nacional: primeiro emite a NFTS (a nota do tomador de serviços de São Paulo), marcando \"Dispensado de emissão ou autorizado no Ambiente Nacional\", informa o regime e a alíquota que estão na nota do prestador, e depois gera a guia do ISS retido. Na prática: empresas de serviços do Simples em São Paulo acima do sublimite ou excluídas devem trocar a guia do ISS; tomadores de qualquer regime que retêm ISS devem seguir esse passo a passo na NFTS.",
+      "u": "https://legisweb.com.br/noticia/?id=35356",
+      "f": "LegisWeb (reproduz orientação da Prefeitura de São Paulo)",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "setor": [
