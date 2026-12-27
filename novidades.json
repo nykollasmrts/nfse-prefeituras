@@ -1,6 +1,25 @@
 {
-  "atualizado": "26/12/2026",
+  "atualizado": "27/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral",
+        "financeiro",
+        "tecnologia"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-21",
+      "lei": "Ato Técnico Conjunto RFB/SUARA/CGIBS nº 17/2026 (DOU de 21/12/2026) — novas versões dos manuais da Plataforma Pública do Split Payment da CBS e do IBS (LC 214/2025, arts. 31 a 36)",
+      "res": "A Receita Federal e o CGIBS (Comitê Gestor do IBS, o órgão que administra o imposto novo de estados e municípios) aprovaram as novas versões dos manuais técnicos do split payment. Split payment é o \"pagamento dividido\": quando o cliente paga uma compra por Pix, cartão ou boleto, o banco separa na hora a parte da CBS (o imposto federal novo que substitui o PIS e a COFINS) e do IBS (o imposto novo que vai substituir o ICMS e o ISS) e manda direto para o governo; a empresa recebe só o valor sem esses impostos. Foram aprovados seis documentos: Guia Introdutório (versão 1.0.0), Manual de Integração (1.2.0), documento OpenAPI (1.2.0, as regras de conexão dos sistemas), Manual de Operações (1.1.0), Manual de Segurança (1.1.0) e Manual de Tempos (1.1.0). Correções só de erro de digitação ou de formatação podem sair depois sem nova aprovação, mas não podem criar nem mudar regras. O ato é técnico: não fixa a data em que o split payment passa a ser obrigatório. Na prática: interessa sobretudo a bancos, maquininhas de cartão, empresas de pagamento e fornecedores de sistemas, que precisam adaptar seus programas. Para as demais empresas de todos os setores e regimes, nada muda no pagamento por enquanto, mas vale perguntar ao banco e ao fornecedor do sistema de vendas como vão se preparar.",
+      "u": "https://cgibs.gov.br/upload/arquivos/202612/21073949-ato-tecnico-conjunto-atc-17-assinado-assinado-assinado-assinado.pdf",
+      "f": "CGIBS (Comitê Gestor do IBS)",
+      "of": 1
+    },
     {
       "cidade": "todas",
       "setor": [
