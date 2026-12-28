@@ -1,6 +1,79 @@
 {
-  "atualizado": "27/12/2026",
+  "atualizado": "28/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "tecnologia",
+        "servicos"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-21",
+      "lei": "Nota Técnica SE/CGNFS-e nº 011/2026, versão 1.00 (datada de 11/12/2026) — NFS-e Digi para plataformas e serviços digitais (LC 214/2025, art. 22, §§ 1º e 5º; LC 116/2003, subitens 1.03, 1.05 e 1.09)",
+      "res": "O CGNFS-e (Comitê Gestor da NFS-e, o grupo que cuida da nota fiscal de serviço nacional) criou a NFS-e Digi: um modelo novo de nota de serviço para plataformas digitais e empresas de serviços digitais que fazem milhares ou milhões de vendas pela internet. Em vez de uma nota por venda, a empresa manda as vendas em lotes, e cada venda é conferida uma a uma. Plataforma digital, pela LC 214/2025, art. 22, é a empresa que fica no meio da venda e controla pelo menos um ponto essencial dela, como a cobrança, o pagamento, as regras ou a entrega. A primeira versão foi pensada para streaming (filmes, músicas e vídeos pela internet), que estão nos subitens 1.03, 1.05 e 1.09 da lista do ISS (LC 116/2003). Usar a NFS-e Digi será opcional: a nota de serviço comum continua valendo. Mas quem aderir não poderá emitir a nota comum com IBS (o imposto novo de estados e municípios) e CBS (o imposto federal novo que substitui o PIS e a COFINS) para as mesmas vendas. Ainda não há data para começar: ela será marcada por ato conjunto da Receita Federal e do CGIBS (Comitê Gestor do IBS), e as regras de adesão sairão em resolução do CGNFS-e. Na prática: por enquanto nada muda; empresas de tecnologia, streaming e plataformas digitais, de qualquer regime, devem acompanhar o cronograma e avisar o fornecedor do sistema de notas.",
+      "u": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-011-se-cgnfse-v1-0.pdf/@@download/file",
+      "f": "Portal NFS-e (gov.br)",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral",
+        "imoveis",
+        "tecnologia"
+      ],
+      "regime": [
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-07",
+      "lei": "Instrução Normativa RFB nº 2.353, de 30/11/2026 (DOU extra de 07/12/2026) — novo Anexo Único da IN RFB 2.198/2024 (Dirbi), com itens 174 a 211 e inclusão da CBS",
+      "res": "A Dirbi é a declaração mensal em que a empresa conta à Receita Federal quanto deixou de pagar de imposto por usar um benefício fiscal (isenção, redução, suspensão). A Receita aumentou a lista de benefícios que precisam ser declarados de 173 para 211 itens (itens novos 174 a 211) e incluiu a CBS (o imposto federal novo que substitui o PIS e a COFINS da reforma tributária) entre os tributos da declaração. Exemplos de itens novos: redução de 75% do IRPJ (imposto de renda da empresa) para quem tem incentivo da Sudene ou da Sudam; RET da construção (regime especial de imposto da obra) de 4% para unidades de até R$ 124 mil; isenção de entidades sem fins lucrativos e de previdência complementar; gastos com capacitação em software (tecnologia). Os benefícios de PIS e COFINS passam a ter dezembro/2026 como último mês. Os itens novos valem a partir de janeiro/2027. A Dirbi é entregue até o dia 20 do segundo mês seguinte: a de janeiro/2027 vence em 20/03/2027. Na prática: empresas do Lucro Real e do Lucro Presumido (e entidades isentas) que usam algum benefício fiscal, de qualquer setor, inclusive construtoras no RET, devem conferir a nova lista e preparar a Dirbi de janeiro/2027.",
+      "u": "https://fenacon.org.br/noticias/receita-federal-amplia-lista-de-beneficios-tributarios-da-dirbi/",
+      "f": "Fenacon",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "transporte",
+        "comercio",
+        "industria",
+        "agro"
+      ],
+      "regime": [
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-17",
+      "lei": "Portaria Conjunta MF/CGIBS nº 16/2026 (DOU extra de 17/12/2026) — crédito presumido de CBS e IBS no frete de transportador autônomo (LC 214/2025, art. 169, § 4º)",
+      "res": "Quando uma empresa contrata frete de um caminhoneiro autônomo pessoa física que não paga CBS (o imposto federal novo que substitui o PIS e a COFINS) nem IBS (o imposto novo de estados e municípios), ou de um caminhoneiro MEI (microempreendedor individual), ela pode abater dos seus impostos um crédito presumido (um crédito calculado por um percentual fixo, mesmo sem imposto destacado na nota). O Ministério da Fazenda e o CGIBS (Comitê Gestor do IBS) fixaram os percentuais de 2027: 4,48% para a CBS e 0,054% para o IBS, sobre o valor do frete. Exemplo: frete de R$ 10.000 → crédito de R$ 448 de CBS e R$ 5,40 de IBS. Vale o percentual da data em que o serviço foi contratado, mesmo que o pagamento ao caminhoneiro seja feito no ano seguinte. Produz efeitos a partir de 01/01/2027. Na prática: indústrias, comércios, agro e transportadoras que contratam caminhoneiros autônomos e que apuram crédito de CBS e IBS (em geral Lucro Real e Lucro Presumido) devem cadastrar esses percentuais no sistema.",
+      "u": "https://netcpa.com.br/colunas/portaria-conjunta-rfbcgibs-no-162026-define-e-divulga-os-percentuais-aplicaveis-no-ano-de-2027-para-calculo-do-credito-presumido-da-cbs-e-ibs/28872",
+      "f": "Portal CPA",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "agro",
+        "industria",
+        "comercio"
+      ],
+      "regime": [
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-17",
+      "lei": "Portaria Conjunta MF/CGIBS nº 17/2026 (DOU extra de 17/12/2026), Anexo II — crédito presumido de CBS e IBS na compra de produtor rural não contribuinte (LC 214/2025)",
+      "res": "Quem compra produtos ou serviços de um produtor rural (ou produtor rural integrado, aquele que produz em parceria com uma agroindústria) que não paga CBS (o imposto federal novo que substitui o PIS e a COFINS) nem IBS (o imposto novo de estados e municípios) pode abater um crédito presumido (um crédito calculado por percentual fixo). O Ministério da Fazenda e o CGIBS (Comitê Gestor do IBS) fixaram os percentuais de 2027 (CBS / IBS): Grupo 1 (ex.: açaí, banana, café arábica, leite cru, mandioca, uva) 2,32% / 0,022%; Grupo 2 (ex.: abacaxi, alho, laranja, maçã, soja em grão) 2,59% / 0,025%; Grupo 3 (ex.: amendoim, café conilon, cana-de-açúcar, feijão, trigo) 4,36% / 0,040%; Grupo 4 (ex.: arroz em casca, frango de corte, milho, manga, tomate) 4,08% / 0,038%; produtor integrado 1,58% / 0,015%; demais bens e serviços 3,12% / 0,029%. O grupo é definido pela descrição e pelo código NCM (o código do produto) na nota. Exemplo: compra de R$ 100.000 de milho → crédito de R$ 4.080 de CBS e R$ 38 de IBS. Vale para compras de 01/01/2027 a 31/12/2027. Na prática: agroindústrias, cerealistas, cooperativas e comércios que compram de produtor rural não contribuinte e apuram crédito de CBS e IBS devem cadastrar os percentuais por produto e conferir a descrição nas notas.",
+      "u": "https://www.reformatributaria.com/iva/credito-presumido-cbs-ibs-produtor-rural-2027/",
+      "f": "Reforma Tributária (portal)",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "setor": [
