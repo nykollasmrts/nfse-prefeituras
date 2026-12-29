@@ -564,7 +564,7 @@ window.__BL=(function(){
 .cn-sb{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
 .cn-sb[data-st=nao]{border-left-color:var(--no)}.cn-sb[aria-pressed=true]{outline:2px solid var(--hot)}
 .cn-sb b{display:block}.cn-sb small{color:var(--mute);font-size:13px;display:block}
-.cn-st{font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:6px;white-space:nowrap;background:var(--warn);color:#111418;margin-left:auto}.cn-st.nao{background:var(--no);color:#111418}
+.cn-st{font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:6px;white-space:nowrap;background:var(--warn);color:#111418;margin-left:auto}.cn-st.nao{background:var(--no);color:#111418}.cn-st.sim{background:var(--ok);color:#111418}.cn-sb[data-st=sim]{border-left-color:var(--ok)}.cn-opt{margin-top:12px;padding:10px 12px;background:var(--card2);border-radius:10px;display:grid;gap:8px}.cn-opt>div{display:flex;flex-wrap:wrap;gap:8px}.cn-opt small{color:var(--mute);font-size:13px}
 .cn-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0 0}
 .cn-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .cn-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
@@ -637,9 +637,9 @@ window.__BL=(function(){
  </div>
 
  <div class="cn-sec"><h2>2. Mapa: o Grupo NB é substituto tributário em cada cidade?</h2>
- <p class="cn-int">Toque numa cidade no mapa ou na lista para ver os serviços dela. O número no pino é a quantidade de notas no quadro de novembro/2026.</p>
+ <p class="cn-int">Toque numa cidade no mapa ou na lista para ver os serviços dela. O número no pino é a quantidade de notas no quadro de novembro/2026. A substituição tributária é <b>opcional</b>: em cada cidade você marca Sim, Não ou Não sei, e os cartões se ajustam.</p>
  <div class="cn-mapgrid"><div class="cn-map" id="cnmap"></div><div class="cn-subs" id="cnsubs"></div></div>
- <div class="cn-leg"><span><i style="background:var(--no)"></i>Não é substituto (confirmado)</span><span><i style="background:var(--warn)"></i>A confirmar com a prefeitura</span><span>Mapa fora de escala</span></div>
+ <div class="cn-leg"><span><i style="background:var(--ok)"></i>É substituto</span><span><i style="background:var(--no)"></i>Não é substituto</span><span><i style="background:var(--warn)"></i>Não sei (a confirmar)</span><span>Mapa fora de escala</span></div>
  </div>
 
  <div class="cn-sec" id="cnserv"><h2>3. Serviços por prefeitura</h2>
@@ -669,7 +669,7 @@ window.__BL=(function(){
  </tbody></table></div>
  <p class="cn-int" style="margin-top:12px">Mais detalhes, novidades e o checklist na <a href="#reforma">aba Reforma Tributária →</a></p>
  </div>
- <p class="foot">Guia de estudo, não parecer jurídico. Status de substituto: só Goiânia está confirmado (23/12/2026). Nas outras cidades, confirme com a prefeitura antes de deixar de reter.</p>
+ <p class="foot">Guia de estudo, não parecer jurídico. Status de substituto: só Goiânia está confirmado (23/12/2026). Nas outras cidades o padrão é "Não sei"; a escolha que você marcar fica salva só neste navegador. Confirme com a prefeitura antes de deixar de reter.</p>
  </div>
 </section>
 <script>
@@ -759,11 +759,15 @@ const CID={
  'cacapava':{n:'Caçapava',st:'conf',x:480,y:272,lx:0,ly:-22,la:'middle',sub:'Não localizei norma de substituto, e o sistema nacional não mostra a retenção da LC 116 ativada. Valem as retenções obrigatórias da LC 116.',lei:'LC 116/2003, art. 6º',q:{'07.11.02':2,'07.02.02':2,'17.01.01':1,'14.14.01':1,'07.20.03':1,'11.02.01':1}}
 };
 let cs='goiania';try{cs=localStorage.getItem('nfse-cen-cidade')||'goiania'}catch(e){}
+const STD={};Object.keys(CID).forEach(k=>STD[k]=CID[k].st);
+let STU={};try{STU=JSON.parse(localStorage.getItem('nfse-cen-subst'))||{}}catch(e){}
+const st=k=>STU[k]||STD[k];
+const STL={sim:'É substituto',nao:'Não é substituto',conf:'Não sei'};
 if(!CID[cs]&&cs!=='venda')cs='goiania';
 const tot=k=>Object.values(CID[k].q).reduce((a,b)=>a+b,0);
 function mapa(){
- const pins=Object.entries(CID).map(([k,c])=>{const col=c.st==='nao'?R:Y,t=tot(k);
-  return `<g class="cn-pin${k===cs?' on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${E(c.n)}: ${c.st==='nao'?'não é substituto':'a confirmar'}, ${t} notas"><circle class="cn-dot" cx="${c.x}" cy="${c.y}" r="${t?15:11}" fill="${col}"/><text x="${c.x}" y="${c.y+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#111418">${t||'–'}</text><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.la}" font-size="12.5" font-weight="600" fill="${INK}">${E(c.n)}</text></g>`}).join('');
+ const pins=Object.entries(CID).map(([k,c])=>{const col=st(k)==='nao'?R:st(k)==='sim'?G:Y,t=tot(k);
+  return `<g class="cn-pin${k===cs?' on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${E(c.n)}: ${STL[st(k)]}, ${t} notas"><circle class="cn-dot" cx="${c.x}" cy="${c.y}" r="${t?15:11}" fill="${col}"/><text x="${c.x}" y="${c.y+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#111418">${t||'–'}</text><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.la}" font-size="12.5" font-weight="600" fill="${INK}">${E(c.n)}</text></g>`}).join('');
  document.getElementById('cnmap').innerHTML=`<svg viewBox="0 0 540 340" font-family="Inter,sans-serif" role="group" aria-label="Mapa das 9 prefeituras">
   <path d="M20 70L120 35L240 28L350 50L380 110L360 200L310 245L210 262L110 255L15 225L4 140Z" fill="#1d2630" stroke="${C2}" stroke-width="2"/>
   <text x="330" y="40" font-size="14" font-weight="700" fill="#9aa6b2">GOIÁS</text>
@@ -772,7 +776,7 @@ function mapa(){
   <text x="520" y="318" text-anchor="end" font-size="14" font-weight="700" fill="#9aa6b2">SÃO PAULO</text>${pins}</svg>`;
 }
 function lista(){
- document.getElementById('cnsubs').innerHTML=Object.entries(CID).map(([k,c])=>`<button type="button" class="cn-sb" data-k="${k}" data-st="${c.st}" aria-pressed="${k===cs}"><span><b>${E(c.n)}</b><small>${tot(k)} nota${tot(k)===1?'':'s'} em nov/26</small></span><span class="cn-st ${c.st}">${c.st==='nao'?'Não é substituto':'A confirmar'}</span></button>`).join('');
+ document.getElementById('cnsubs').innerHTML=Object.entries(CID).map(([k,c])=>`<button type="button" class="cn-sb" data-k="${k}" data-st="${st(k)}" aria-pressed="${k===cs}"><span><b>${E(c.n)}</b><small>${tot(k)} nota${tot(k)===1?'':'s'} em nov/26</small></span><span class="cn-st ${st(k)}">${STL[st(k)]}</span></button>`).join('');
  document.getElementById('cnchips').innerHTML=Object.entries(CID).map(([k,c])=>`<button type="button" class="f" data-k="${k}" aria-pressed="${k===cs}">${E(c.n)}${tot(k)?' · '+tot(k):''}</button>`).join('')+`<button type="button" class="f" data-k="venda" aria-pressed="${cs==='venda'}">🏡 Venda do lote</button>`;
 }
 function issBox(s,k){
@@ -780,7 +784,8 @@ function issBox(s,k){
  if(s.loc==='x')return['nao','Sem ISS: não é serviço','A venda do lote ou da unidade não está na lista da LC 116. Não emite NFS-e. O comprador paga o ITBI na cidade do imóvel.','LC 116/2003, art. 1º'];
  const onde=s.loc==='l'?`na cidade onde o serviço é feito${c?' ('+c.n+', se for lá)':''}`:'na cidade do prestador (onde ele é estabelecido)';
  if(s.r6)return['retem','ISS incide · Grupo NB RETÉM',`Retenção obrigatória para qualquer tomador empresa, em qualquer cidade. O Grupo NB desconta o ISS da nota e paga a guia ${onde}.`,'LC 116/2003, arts. 3º e 6º, §2º, II'];
- if(c&&c.st==='nao')return['prest','ISS incide · PRESTADOR recolhe',`Não está na lista obrigatória e o Grupo NB não é substituto em ${c.n}. Não retém: o prestador paga o ISS ${onde}.`,'LC 116/2003, arts. 3º e 6º; Decreto 3.794/2022, Anexo III'];
+ if(c&&st(k)==='sim')return['retem','ISS incide · Grupo NB RETÉM',`Você marcou que o Grupo NB é substituto tributário em ${c.n}: retém o ISS de todos os serviços que contrata, mesmo fora da lista obrigatória, e paga a guia ${onde}.`,'LC 116/2003, art. 6º, caput; lei ou decreto de substitutos da cidade'];
+ if(c&&st(k)==='nao')return['prest','ISS incide · PRESTADOR recolhe',`Não está na lista obrigatória e o Grupo NB não é substituto em ${c.n}. Não retém: o prestador paga o ISS ${onde}.`,'LC 116/2003, arts. 3º e 6º; Decreto 3.794/2022, Anexo III'];
  return['dep','ISS incide · depende',`Não está na lista obrigatória. Se o Grupo NB for substituto em ${c?c.n:'na cidade'}, retém; se não for, o prestador paga o ISS ${onde}.`,'LC 116/2003, arts. 3º e 6º'];
 }
 function tx(lbl,v){const c=/^N[ãa]o/.test(v[0])?'cn-no':/^Depende/.test(v[0])?'cn-dp':'cn-ok';return `<li><span>${lbl}</span><span><b class="${c}">${E(v[0])}</b>${v[1]?' · '+E(v[1]):''}</span></li>`}
@@ -796,13 +801,13 @@ function cidade(){
  const box=document.getElementById('cncity'),cards=document.getElementById('cncards');
  if(cs==='venda'){box.innerHTML=`<div class="cn-city"><h3>🏡 Venda do lote ou da unidade</h3><p class="cn-cs">É a receita principal do Grupo NB, mas não é serviço: não tem ISS nem retenção. Muda bastante com a reforma.</p></div>`;cards.innerHTML=card('venda',S.venda,'',0);return}
  const c=CID[cs];
- box.innerHTML=`<div class="cn-city"><h3>📍 ${E(c.n)} <span class="cn-st ${c.st}" style="vertical-align:4px;margin-left:8px">${c.st==='nao'?'Não é substituto':'Substituto: a confirmar'}</span></h3><p class="cn-cs">${c.sub}</p><p class="cn-lei" style="margin-top:6px">${E(c.lei)} · <a class="src" href="#${cs}">Abrir ficha de ${E(c.n)} →</a></p></div>`;
+ const s0=st(cs);box.innerHTML=`<div class="cn-city"><h3>📍 ${E(c.n)} <span class="cn-st ${s0}" style="vertical-align:4px;margin-left:8px">${STL[s0]}</span></h3><p class="cn-cs">${STU[cs]?`<b>Você marcou: ${STL[s0]}.</b> Os cartões abaixo seguem a sua escolha. <span style="color:var(--mute)">Referência do site: ${c.sub}</span>`:c.sub}</p><div class="cn-opt"><span>O Grupo NB é substituto tributário em ${E(c.n)}? <small>(opcional)</small></span><div>${['sim','nao','conf'].map(v=>`<button type="button" class="f" data-sub="${v}" aria-pressed="${s0===v}">${v==='sim'?'Sim':v==='nao'?'Não':'Não sei'}</button>`).join('')}</div>${STU[cs]?`<small>Escolha salva só neste navegador. <a href="#" data-sub="reset">Voltar ao padrão</a></small>`:`<small>Padrão: ${STD[cs]==='nao'?'Não (confirmado em 23/12/2026)':'Não sei'}. Se marcar Sim, os cartões passam a mostrar a retenção de todos os serviços.</small>`}</div><p class="cn-lei" style="margin-top:6px">${E(c.lei)} · <a class="src" href="#${cs}">Abrir ficha de ${E(c.n)} →</a></p></div>`;
  const it=Object.entries(c.q).sort((a,b)=>b[1]-a[1]);
  cards.innerHTML=it.length?it.map(([cod,q])=>card(cod,S[cod],cs,q)).join(''):`<p class="cn-int">Nenhuma nota desta cidade no quadro de novembro/2026.</p>`;
 }
 function sel(k){cs=k;try{localStorage.setItem('nfse-cen-cidade',k)}catch(e){}mapa();lista();cidade()}
 const sec=document.querySelector('[data-city="cenarios"]');
-sec.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const fromTop=!!b.closest('#cnmap,#cnsubs');sel(b.dataset.k);if(fromTop)document.getElementById('cnserv').scrollIntoView({behavior:'smooth'})});
+sec.addEventListener('click',e=>{const o=e.target.closest('[data-sub]');if(o){e.preventDefault();const v=o.dataset.sub;if(v==='reset'||v===STD[cs])delete STU[cs];else STU[cs]=v;try{localStorage.setItem('nfse-cen-subst',JSON.stringify(STU))}catch(err){}sel(cs);return}const b=e.target.closest('[data-k]');if(!b)return;const fromTop=!!b.closest('#cnmap,#cnsubs');sel(b.dataset.k);if(fromTop)document.getElementById('cnserv').scrollIntoView({behavior:'smooth'})});
 sec.addEventListener('keydown',e=>{const b=e.target.closest('.cn-pin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel(b.dataset.k);document.getElementById('cnserv').scrollIntoView({behavior:'smooth'})}});
 sel(cs);
 })();
