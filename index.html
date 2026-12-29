@@ -156,7 +156,7 @@ a{color:inherit}.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width
   </div>
  </div>
 </header>
-<section class="band" style="padding-top:0;padding-bottom:8px"><div class="wrap"><a class="guia-btn" href="#notas">🧾 Guia: como emitir cada nota (obra, loteamento, corretagem, publicidade) →</a><a class="guia-btn" href="#reforma" style="margin-top:8px;background:var(--hot);color:#fff">🏛 Reforma Tributária: o que muda por setor e por regime →</a><a class="guia-btn" href="#painel" style="margin-top:8px;background:var(--nat);color:#111418">📰 Painel de novidades: filtrar por setor, regime e minha categoria →</a></div></section>
+<section class="band" style="padding-top:0;padding-bottom:8px"><div class="wrap"><a class="guia-btn" href="#cenarios" style="margin-bottom:8px;background:var(--ok);color:#111418">🗺 Cenários tributários do Grupo NB: quem paga o ISS em cada serviço e prefeitura →</a><a class="guia-btn" href="#notas">🧾 Guia: como emitir cada nota (obra, loteamento, corretagem, publicidade) →</a><a class="guia-btn" href="#reforma" style="margin-top:8px;background:var(--hot);color:#fff">🏛 Reforma Tributária: o que muda por setor e por regime →</a><a class="guia-btn" href="#painel" style="margin-top:8px;background:var(--nat);color:#111418">📰 Painel de novidades: filtrar por setor, regime e minha categoria →</a></div></section>
 <div class="bar"><div class="in" id="filtros"><span class="lbl">Filtrar:</span></div></div>
 <main class="band" style="padding-top:20px">
  <div class="grid" id="grid">
@@ -548,6 +548,266 @@ window.__BL=(function(){
  };
 })();
 </script>
+<!-- ===================== CENÁRIOS TRIBUTÁRIOS DO GRUPO NB ===================== -->
+<style>
+.cn-wrap{max-width:1240px;margin:0 auto}
+.cn-sec{margin-top:28px}.cn-sec>h2{margin-bottom:6px}.cn-sec>.cn-int{color:var(--mute);margin:0 0 14px;max-width:80ch}
+.cn-flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.cn-flow svg{display:block;width:100%;height:auto}.cn-fm{display:none;list-style:none;margin:0;padding:0}.cn-fm li{padding:10px 12px;border-radius:10px;background:var(--card2);margin-bottom:8px;font-size:14.5px}.cn-fm li b{display:block}.cn-fm .s{border-left:4px solid var(--ok)}.cn-fm .n{border-left:4px solid var(--no)}.cn-fm .q{border-left:4px solid var(--warn)}.cn-fm .ar{background:none;padding:0 0 0 14px;color:var(--mute);margin:-4px 0 4px}@media (max-width:700px){.cn-flow svg{display:none}.cn-fm{display:block}}
+.cn-mapgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){.cn-mapgrid{grid-template-columns:1fr}}
+.cn-map{align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.cn-map svg{display:block;width:100%;height:auto}
+.cn-pin{cursor:pointer}.cn-pin:focus{outline:none}.cn-pin:focus-visible circle.cn-dot,.cn-pin:hover circle.cn-dot{stroke:var(--ink);stroke-width:3}
+.cn-pin.on circle.cn-dot{stroke:#fff;stroke-width:3.5}
+.cn-subs{display:grid;gap:8px;align-content:start}
+.cn-sb{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.cn-sb[data-st=nao]{border-left-color:var(--no)}.cn-sb[aria-pressed=true]{outline:2px solid var(--hot)}
+.cn-sb b{display:block}.cn-sb small{color:var(--mute);font-size:13px;display:block}
+.cn-st{font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:6px;white-space:nowrap;background:var(--warn);color:#111418;margin-left:auto}.cn-st.nao{background:var(--no);color:#111418}
+.cn-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.cn-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cn-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.cn-city{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.cn-city h3{font-size:22px}.cn-city .cn-cs{margin:8px 0 0;max-width:90ch}
+.cn-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.cn-card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--mute);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.cn-card[data-iss=retem]{border-top-color:var(--ok)}.cn-card[data-iss=prest]{border-top-color:var(--no)}.cn-card[data-iss=dep]{border-top-color:var(--warn)}.cn-card[data-iss=nao]{border-top-color:var(--nat)}
+.cn-art{background:var(--card2);border-radius:10px;height:130px;display:flex;align-items:center;justify-content:center}
+.cn-art svg{height:120px;width:auto;max-width:100%}
+.cn-card h4{margin:0;font:700 17px "Space Grotesk",sans-serif}.cn-card .cn-cod{font-size:13px;color:var(--mute)}
+.cn-qt{font:700 12px Inter,sans-serif;background:var(--hot);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.cn-iss{border-radius:10px;padding:8px 10px;font-size:14px;background:var(--card2)}
+.cn-iss b.t{display:block;font-size:15px;margin-bottom:2px}
+.cn-iss.retem b.t{color:var(--ok)}.cn-iss.prest b.t{color:var(--no)}.cn-iss.dep b.t{color:var(--warn)}.cn-iss.nao b.t{color:var(--nat)}
+.cn-tx{list-style:none;margin:0;padding:0;font-size:14px}.cn-tx li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.cn-tx li span:first-child{flex:0 0 58px;font-weight:700}
+.cn-ok{color:var(--ok)}.cn-no{color:var(--mute)}.cn-dp{color:var(--warn)}
+.cn-rf{background:color-mix(in srgb,var(--hot) 14%,var(--card));border-radius:10px;padding:8px 10px;font-size:14px}
+.cn-rf b{color:var(--nat)}
+.cn-lei{font-size:12.5px;color:var(--mute);margin:0}
+.cn-tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.cn-tl>div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--nat);border-radius:12px;padding:12px 14px}
+.cn-tl>div.now{border-top-color:var(--ok)}.cn-tl>div.end{border-top-color:var(--no)}
+.cn-tl h3{font-size:18px;color:var(--nat);margin-bottom:6px}.cn-tl p{margin:0 0 6px;font-size:14.5px}
+.cn-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}.cn-tbl th,.cn-tbl td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.cn-tbl th{color:var(--mute);font-weight:600}
+.cn-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 8px}
+.cn-pp .arm{animation:cnSw 1.6s ease-in-out infinite alternate}
+.cn-pp .bob{animation:cnBob 1.6s ease-in-out infinite alternate}
+.cn-pp .stamp{animation:cnSt 1.2s ease-in-out infinite}
+.cn-pp .blink{animation:cnBl 1.4s steps(2) infinite}
+@keyframes cnSw{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes cnBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes cnSt{0%,100%{transform:translateY(-8px)}50%{transform:translateY(4px)}}
+@keyframes cnBl{50%{opacity:.25}}
+</style>
+<section class="band ficha hide" data-city="cenarios" data-s="pro">
+ <div class="cn-wrap">
+ <a class="back" href="#">← Todas as prefeituras</a>
+ <div class="fh"><h1>Cenários tributários do Grupo NB</h1></div>
+ <p class="sum">Os serviços que o Grupo NB já contrata (quadro de retenções de novembro/2026, 71 notas), separados por prefeitura. Cada serviço tem um bonequinho fazendo o trabalho e mostra se o ISS incide, <b>quem paga</b> (o Grupo NB retém ou o prestador recolhe), as retenções federais e <b>o que muda com a Reforma Tributária</b>. Olhamos do lado de quem contrata (tomador), Lucro Presumido. Conferido em 29/12/2026.</p>
+
+ <div class="cn-sec"><h2>1. Como decidir quem paga o ISS</h2>
+ <p class="cn-int">O ISS incide sobre todo serviço da lista da LC 116. A pergunta é <b>quem recolhe</b> e <b>para qual cidade</b>. Siga as setas:</p>
+ <div class="cn-flow"><svg viewBox="0 0 980 300" role="img" aria-label="Fluxo: o Grupo NB contrata um serviço. Se o serviço está na lista obrigatória do art. 6º da LC 116, o Grupo NB retém o ISS em qualquer cidade. Se não está, o Grupo NB só retém se for substituto tributário naquela cidade; se não for, o prestador recolhe o ISS.">
+  <defs><marker id="cnA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa6b2"/></marker></defs>
+  <g font-family="Inter,sans-serif" fill="#eef1f4">
+   <rect x="10" y="110" width="170" height="80" rx="12" fill="#232a32" stroke="#6fa8ff"/>
+   <text x="95" y="143" text-anchor="middle" font-weight="700" font-size="15">Grupo NB</text><text x="95" y="164" text-anchor="middle" font-size="13" fill="#9aa6b2">contrata um serviço</text>
+   <path d="M180 150H228" stroke="#9aa6b2" stroke-width="2" marker-end="url(#cnA)"/>
+   <rect x="232" y="100" width="230" height="100" rx="12" fill="#232a32" stroke="#f5d04a"/>
+   <text x="347" y="130" text-anchor="middle" font-weight="700" font-size="14">Está na lista obrigatória?</text>
+   <text x="347" y="152" text-anchor="middle" font-size="12.5" fill="#9aa6b2">LC 116, art. 6º, §2º, II: obra 7.02,</text>
+   <text x="347" y="170" text-anchor="middle" font-size="12.5" fill="#9aa6b2">reforma 7.05, entulho 7.09, vigilância 11.02,</text>
+   <text x="347" y="188" text-anchor="middle" font-size="12.5" fill="#9aa6b2">mão de obra 17.05, eventos 17.10…</text>
+   <path d="M462 130C520 130 520 55 566 55" fill="none" stroke="#5cc98f" stroke-width="2" marker-end="url(#cnA)"/><text x="500" y="80" font-size="13" font-weight="700" fill="#5cc98f">SIM</text>
+   <path d="M462 172C520 172 520 230 566 230" fill="none" stroke="#ff7b6b" stroke-width="2" marker-end="url(#cnA)"/><text x="498" y="222" font-size="13" font-weight="700" fill="#ff7b6b">NÃO</text>
+   <rect x="570" y="15" width="400" height="80" rx="12" fill="#1d2b24" stroke="#5cc98f"/>
+   <text x="590" y="45" font-weight="700" font-size="15" fill="#5cc98f">✔ Grupo NB RETÉM o ISS</text>
+   <text x="590" y="67" font-size="13">Em qualquer cidade. Paga a guia de ISS na cidade</text><text x="590" y="85" font-size="13">onde o serviço foi feito (onde está a obra).</text>
+   <rect x="570" y="140" width="190" height="150" rx="12" fill="#232a32" stroke="#f5d04a"/>
+   <text x="665" y="170" text-anchor="middle" font-weight="700" font-size="14">É substituto</text><text x="665" y="189" text-anchor="middle" font-weight="700" font-size="14">tributário nesta</text><text x="665" y="208" text-anchor="middle" font-weight="700" font-size="14">cidade?</text>
+   <text x="665" y="232" text-anchor="middle" font-size="12" fill="#9aa6b2">(lei ou decreto da</text><text x="665" y="248" text-anchor="middle" font-size="12" fill="#9aa6b2">prefeitura nomeia a empresa)</text>
+   <path d="M760 175C790 175 790 120 805 112" fill="none" stroke="#5cc98f" stroke-width="2" marker-end="url(#cnA)"/><text x="772" y="140" font-size="12" font-weight="700" fill="#5cc98f">SIM</text>
+   <rect x="810" y="105" width="160" height="56" rx="10" fill="#1d2b24" stroke="#5cc98f"/><text x="890" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#5cc98f">✔ Retém o ISS</text><text x="890" y="147" text-anchor="middle" font-size="12">de todos os serviços</text>
+   <path d="M760 255C790 255 790 230 805 228" fill="none" stroke="#ff7b6b" stroke-width="2" marker-end="url(#cnA)"/><text x="770" y="262" font-size="12" font-weight="700" fill="#ff7b6b">NÃO</text>
+   <rect x="810" y="195" width="160" height="95" rx="10" fill="#2b1f1e" stroke="#ff7b6b"/><text x="890" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#ff7b6b">✖ Não retém</text><text x="890" y="240" text-anchor="middle" font-size="12">o PRESTADOR recolhe</text><text x="890" y="257" text-anchor="middle" font-size="12">o ISS (na cidade dele ou</text><text x="890" y="274" text-anchor="middle" font-size="12">onde fez o serviço)</text>
+  </g></svg><ol class="cn-fm"><li><b>Grupo NB contrata um serviço</b></li><li class="ar">↓</li><li class="q"><b>Está na lista obrigatória da LC 116 (art. 6º, §2º, II)?</b>Obra 7.02, reforma 7.05, entulho 7.09, vigilância 11.02, mão de obra 17.05, eventos 17.10…</li><li class="s"><b style="color:var(--ok)">SIM → Grupo NB RETÉM o ISS</b>Em qualquer cidade. Paga a guia na cidade onde o serviço foi feito.</li><li class="q"><b>NÃO → O Grupo NB é substituto tributário nesta cidade?</b>(lei ou decreto da prefeitura nomeia a empresa)</li><li class="s"><b style="color:var(--ok)">SIM → retém o ISS de todos os serviços</b></li><li class="n"><b style="color:var(--no)">NÃO → não retém: o PRESTADOR recolhe o ISS</b>Na cidade dele, ou onde fez o serviço quando a lei manda.</li></ol></div>
+ <p class="cn-lei">Base legal: LC 116/2003, art. 3º (onde o ISS é devido), art. 6º, caput e §2º, II (retenção obrigatória e substituição pela lei municipal). Goiânia: Decreto 3.794/2022, Anexo III (lista de substitutos). <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" target="_blank" rel="noopener">LC 116 ↗</a><a class="src sec" href="https://www.legisweb.com.br/legislacao/?id=436512" target="_blank" rel="noopener">Decreto 3.794/2022 ↗</a></p>
+ </div>
+
+ <div class="cn-sec"><h2>2. Mapa: o Grupo NB é substituto tributário em cada cidade?</h2>
+ <p class="cn-int">Toque numa cidade no mapa ou na lista para ver os serviços dela. O número no pino é a quantidade de notas no quadro de novembro/2026.</p>
+ <div class="cn-mapgrid"><div class="cn-map" id="cnmap"></div><div class="cn-subs" id="cnsubs"></div></div>
+ <div class="cn-leg"><span><i style="background:var(--no)"></i>Não é substituto (confirmado)</span><span><i style="background:var(--warn)"></i>A confirmar com a prefeitura</span><span>Mapa fora de escala</span></div>
+ </div>
+
+ <div class="cn-sec" id="cnserv"><h2>3. Serviços por prefeitura</h2>
+ <p class="cn-int">Cor no topo do cartão: <b style="color:var(--ok)">verde</b> = Grupo NB retém o ISS · <b style="color:var(--no)">vermelho</b> = prestador recolhe · <b style="color:var(--warn)">amarelo</b> = depende de ser substituto · <b style="color:var(--nat)">azul</b> = não é serviço (sem ISS).</p>
+ <div class="cn-chips" id="cnchips"></div>
+ <div id="cncity"></div>
+ <div class="cn-cards" id="cncards"></div>
+ </div>
+
+ <div class="cn-sec"><h2>4. Tudo o que muda com a Reforma Tributária nesses serviços</h2>
+ <p class="cn-int">O ISS, a retenção de ISS e a substituição tributária municipal continuam até 2032. Aos poucos entram o <b>IBS</b> (estados e municípios) e a <b>CBS</b> (federal), e o Grupo NB, por ser do Lucro Presumido (regime regular), passa a <b>abater</b> o imposto destacado nas notas dos serviços que contrata.</p>
+ <div class="cn-tl">
+  <div class="now"><h3>Hoje (2026)</h3><p>ISS retido ou pago pelo prestador como nos cartões acima. Retenção federal de 4,65% (PIS, COFINS e CSLL) e IRRF nos serviços da lista.</p><p class="cn-lei">IN RFB 2.356/2026; LC 116/2003</p></div>
+  <div><h3>01/01/2027</h3><p>Acaba a retenção de PIS e COFINS nos pagamentos; fica a <b>CSLL de 1%</b>, além de IRRF, INSS e ISS. ⚠ A Receita ainda não disse como fica janeiro e fevereiro/2027, com a CBS adiada.</p><p class="cn-lei">LC 214/2025, art. 509 (Lei 10.833, art. 30)</p></div>
+  <div><h3>01/03/2027</h3><p>Começa a cobrança da <b>CBS</b> (no lugar de PIS e COFINS). As notas trazem IBS e CBS destacados e o Grupo NB toma crédito deles.</p><p class="cn-lei">Acordo homologado no STF em 21/12/2026; LC 214/2025, art. 47</p></div>
+  <div><h3>2027 e 2028</h3><p>ISS igual a hoje: mesma retenção, REST, guias e substitutos de cada cidade.</p><p class="cn-lei">LC 116/2003 em vigor</p></div>
+  <div><h3>2029 a 2032</h3><p>O ISS cai ano a ano e o <b>IBS</b> sobe na mesma medida. A retenção de ISS vale só sobre a parte que ainda é ISS.</p><p class="cn-lei">LC 116/2003, art. 8º-B</p></div>
+  <div class="end"><h3>2033</h3><p><b>O ISS acaba</b>, e com ele a retenção de ISS e a substituição tributária das prefeituras. Fica o IBS/CBS, separado na hora do pagamento (<b>split payment</b>).</p><p class="cn-lei">LC 214/2025, arts. 31 a 36 e 543</p></div>
+ </div>
+ <div class="cn-scroll" style="margin-top:14px"><table class="cn-tbl"><thead><tr><th>Tipo de serviço (ícone dos cartões)</th><th>Como fica o IBS e a CBS</th><th>Onde é devido</th><th>Base legal</th></tr></thead><tbody>
+  <tr><td>🏗 Obra, reforma, corretagem e administração de imóveis</td><td>Redução de <b>50%</b> nas alíquotas</td><td>Na cidade onde está o imóvel (a corretagem deixa de ir para a cidade do corretor)</td><td>LC 214/2025, arts. 251, 252 e 11, II</td></tr>
+  <tr><td>📐 Engenharia, topografia, perícia, advocacia, consultoria (profissão regulamentada)</td><td>Redução de <b>30%</b> se o prestador for de profissão fiscalizada por conselho (CREA, OAB, CRC…)</td><td>Regra geral: local de quem contrata</td><td>LC 214/2025, art. 127</td></tr>
+  <tr><td>🧹 Entulho, jardinagem, vigilância, digitação, apoio, publicidade, guincho, cartório</td><td>Alíquota <b>normal</b>, sem redução</td><td>Regra geral (serviço sobre imóvel: cidade do imóvel)</td><td>LC 214/2025, arts. 4º e 11</td></tr>
+  <tr><td>🏦 Tarifas do banco no crédito imobiliário</td><td>Regime <b>regular</b> (tarifas e comissões de banco não entram no regime específico)</td><td>Regra geral</td><td>LC 214/2025, art. 184</td></tr>
+  <tr><td>🛏 Hospedagem</td><td>Regime específico de hotelaria, alíquotas <b>40% menores</b>; o crédito para quem contrata pode ser limitado</td><td>Local do hotel</td><td>LC 214/2025, arts. 277 e seguintes</td></tr>
+  <tr><td>🏡 Venda do lote (não é serviço)</td><td>Regime específico de imóveis: redução de 50%, redutor social de R$ 30 mil por lote; até 31/12/2028 pode optar pelo regime de transição do loteamento (3,65%)</td><td>Local do imóvel</td><td>LC 214/2025, arts. 252, 259 e 486</td></tr>
+ </tbody></table></div>
+ <p class="cn-int" style="margin-top:12px">Mais detalhes, novidades e o checklist na <a href="#reforma">aba Reforma Tributária →</a></p>
+ </div>
+ <p class="foot">Guia de estudo, não parecer jurídico. Status de substituto: só Goiânia está confirmado (23/12/2026). Nas outras cidades, confirme com a prefeitura antes de deixar de reter.</p>
+ </div>
+</section>
+<script>
+(function(){
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- bonecos (SVG) ---------- */
+const INK='#eef1f4',Y='#f5d04a',G='#5cc98f',B='#6fa8ff',R='#ff7b6b',C2='#2e3742',SK='#e8b98c';
+const ln=(a,b,c,d,w,col)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col||INK}" stroke-width="${w||4}" stroke-linecap="round"/>`;
+function boneco(hat,tool,anim){
+ const h=hat==='cap'?`<path d="M36 23a9 9 0 0 1 18 0z" fill="${B}"/><rect x="45" y="21" width="13" height="3" rx="1.5" fill="${B}"/>`
+  :hat==='cap2'?`<path d="M36 23a9 9 0 0 1 18 0z" fill="${R}"/><rect x="45" y="21" width="13" height="3" rx="1.5" fill="${R}"/>`
+  :hat==='hel'?`<path d="M35 24a10 10 0 0 1 20 0z" fill="${Y}"/><rect x="33" y="23" width="24" height="3.5" rx="1.7" fill="${Y}"/>`:'';
+ return `<g class="bob"><circle cx="45" cy="26" r="9" fill="${SK}"/>${h}${ln(45,35,45,66,5)}${ln(45,66,36,93)}${ln(45,66,54,93)}${ln(45,44,33,60)}<g class="${anim||'arm'}" style="transform-origin:45px 44px">${ln(45,44,62,52)}${tool||''}</g></g>`;
+}
+const chao=`<line x1="8" y1="94" x2="136" y2="94" stroke="${C2}" stroke-width="3" stroke-linecap="round"/>`;
+const casa=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M0 22L22 4L44 22V48H0z" fill="${f||'#232a32'}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><rect x="16" y="30" width="12" height="18" fill="${Y}"/></g>`;
+const papel=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="26" height="32" rx="2" fill="#fff"/>${[8,14,20,26].map(v=>`<line x1="5" y1="${v}" x2="21" y2="${v}" stroke="#9aa6b2" stroke-width="2"/>`).join('')}</g>`;
+const ART={
+ obra:()=>boneco('hel',`<path d="M60 50l9 5-6 6z" fill="#9aa6b2"/>`)+[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${78+c*18+(r%2?9:0)}" y="${80-r*12}" width="16" height="10" rx="1.5" fill="#c8664a"/>`).join('')).join(''),
+ entulho:()=>boneco('hel',`${ln(62,52,74,74,3,'#9aa6b2')}<path d="M70 72l9 4-3 6-9-3z" fill="#9aa6b2"/>`)+`<path d="M84 64H134L128 92H90z" fill="#e8823a" stroke="${INK}" stroke-width="2"/><rect x="92" y="56" width="10" height="9" fill="#9aa6b2"/><rect x="106" y="52" width="14" height="13" fill="#7a5a3a"/><circle cx="124" cy="59" r="5" fill="#9aa6b2"/>`,
+ jardim:()=>boneco('cap2',`${ln(62,52,72,44,3,'#9aa6b2')}${ln(62,52,73,52,3,'#9aa6b2')}`)+`<rect x="104" y="58" width="8" height="36" fill="#7a5a3a"/><circle cx="108" cy="46" r="20" fill="${G}"/><circle cx="96" cy="54" r="10" fill="${G}"/><circle cx="121" cy="54" r="10" fill="${G}"/>`,
+ eng:()=>boneco('hel',`<rect x="58" y="38" width="30" height="22" rx="2" fill="${B}"/><path d="M62 44h22M62 50h22M70 41v16M78 41v16" stroke="#fff" stroke-width="1.3" opacity=".8"/>`)+`<path d="M100 94V54h28v40" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M96 54l18-12 18 12" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="4 3"/>`,
+ topo:()=>boneco('hel',``)+`${ln(98,58,86,93,3)}${ln(98,58,110,93,3)}${ln(98,58,98,93,3)}<rect x="90" y="46" width="18" height="12" rx="2" fill="${Y}"/><circle cx="108" cy="52" r="3" fill="${B}"/><g class="blink">${ln(111,52,128,52,2,R)}</g><rect x="128" y="40" width="5" height="54" fill="#fff"/><rect x="128" y="46" width="5" height="8" fill="${R}"/><rect x="128" y="62" width="5" height="8" fill="${R}"/>`,
+ mapa:()=>boneco('cap',`<rect x="60" y="48" width="12" height="8" rx="2" fill="#9aa6b2"/>`)+`<g class="blink"><rect x="92" y="22" width="22" height="7" rx="3" fill="${INK}"/>${ln(84,20,96,24,2)}${ln(110,24,122,20,2)}<ellipse cx="84" cy="19" rx="7" ry="2" fill="#9aa6b2"/><ellipse cx="122" cy="19" rx="7" ry="2" fill="#9aa6b2"/></g><path d="M86 94l10-20 14 6 16-12 8 26z" fill="${G}" opacity=".5"/><path d="M96 74l14 6 16-12" fill="none" stroke="${Y}" stroke-width="2" stroke-dasharray="3 3"/>`,
+ guincho:()=>boneco('cap2',``)+`<rect x="72" y="62" width="44" height="22" rx="3" fill="${R}"/><path d="M116 66h14l6 10v8h-20z" fill="${R}"/><rect x="120" y="69" width="9" height="7" fill="#9aa6b2"/>${ln(80,62,94,36,4,INK)}${ln(94,36,94,52,2,INK)}<path d="M90 52h8l-4 6z" fill="${INK}"/><circle cx="82" cy="88" r="7" fill="#232a32" stroke="${INK}" stroke-width="2.5"/><circle cx="124" cy="88" r="7" fill="#232a32" stroke="${INK}" stroke-width="2.5"/>`,
+ vigi:()=>boneco('cap',`<rect x="60" y="48" width="12" height="7" rx="2" fill="#9aa6b2"/>`)+`<g class="blink"><path d="M72 50L134 34V72z" fill="${Y}" opacity=".35"/></g><rect x="24" y="40" width="10" height="4" fill="${Y}"/>`,
+ moni:()=>boneco('cap',``)+`<rect x="74" y="44" width="50" height="34" rx="3" fill="#232a32" stroke="${INK}" stroke-width="2.5"/><rect x="78" y="48" width="20" height="12" fill="${B}" opacity=".6"/><rect x="100" y="48" width="20" height="12" fill="${G}" opacity=".5"/><rect x="78" y="62" width="20" height="12" fill="${G}" opacity=".5"/><rect x="100" y="62" width="20" height="12" fill="${B}" opacity=".6"/><g class="blink"><circle cx="118" cy="51" r="2.5" fill="${R}"/></g>${ln(99,78,99,94,3)}<path d="M108 20h20v8h-20z" fill="#9aa6b2"/>${ln(126,28,132,36,3,'#9aa6b2')}`,
+ corretor:()=>boneco('',`${ln(62,52,64,20,3,'#7a5a3a')}<rect x="40" y="6" width="50" height="18" rx="2" fill="${Y}"/><text x="65" y="19" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle" fill="#111418">VENDE-SE</text>`)+casa(88,46,1)+`<rect x="40" y="40" width="10" height="20" fill="${B}" opacity=".0"/>`,
+ banco:()=>boneco('',papel(58,40).replace('<rect width="26"','<rect width="22"'))+`<path d="M84 42l24-14 24 14z" fill="#9aa6b2"/><rect x="86" y="42" width="44" height="4" fill="#9aa6b2"/>${[90,102,114,126].map(x=>`<rect x="${x-3}" y="47" width="6" height="40" fill="${INK}"/>`).join('')}<rect x="84" y="87" width="48" height="6" fill="#9aa6b2"/><text x="108" y="40" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" fill="#111418">R$</text>`,
+ pub:()=>boneco('',`<path d="M62 48l18-10v24l-18-8z" fill="${R}"/><rect x="58" y="47" width="6" height="8" fill="${INK}"/>`)+`<g class="blink"><path d="M86 40q8 10 0 20M94 34q12 16 0 32" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round"/></g><rect x="104" y="22" width="30" height="22" rx="2" fill="${B}"/><text x="119" y="37" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">LOTES</text>${ln(119,44,119,94,3)}`,
+ consult:()=>boneco('',`${ln(62,52,86,44,2,'#9aa6b2')}`)+`<rect x="84" y="26" width="48" height="40" rx="3" fill="#fff"/><rect x="92" y="48" width="7" height="12" fill="${B}"/><rect x="103" y="40" width="7" height="20" fill="${G}"/><rect x="114" y="32" width="7" height="28" fill="${Y}"/>${ln(100,66,94,94,3)}${ln(116,66,122,94,3)}`,
+ escrit:()=>boneco('',``)+`<rect x="74" y="40" width="40" height="28" rx="3" fill="#232a32" stroke="${INK}" stroke-width="2.5"/><g class="blink"><rect x="79" y="46" width="22" height="3" fill="${G}"/><rect x="79" y="53" width="28" height="3" fill="${G}"/><rect x="79" y="60" width="16" height="3" fill="${G}"/></g>${ln(94,68,94,74,3)}<rect x="66" y="74" width="66" height="5" fill="#9aa6b2"/>${ln(72,79,72,94,3)}${ln(126,79,126,94,3)}<rect x="118" y="52" width="14" height="22" fill="${Y}"/><rect x="121" y="56" width="14" height="18" fill="${B}"/>`,
+ pericia:()=>boneco('',`<circle cx="70" cy="50" r="8" fill="none" stroke="${INK}" stroke-width="3"/>${ln(64,56,60,60,3)}`)+papel(90,50)+`<path d="M120 40l5 5 10-12" fill="none" stroke="${G}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+ admbens:()=>boneco('',`<circle cx="66" cy="50" r="5" fill="none" stroke="${Y}" stroke-width="3"/>${ln(71,50,82,50,3,Y)}${ln(79,50,79,55,3,Y)}`)+casa(90,46,1)+`<rect x="88" y="38" width="10" height="6" fill="none"/>`,
+ adv:()=>boneco('',`<rect x="58" y="44" width="16" height="20" rx="2" fill="#7a3a3a"/><rect x="60" y="46" width="2" height="16" fill="${Y}"/>`)+`${ln(108,40,108,90,3)}${ln(88,44,128,44,3)}<path d="M88 44l-8 16h16z" fill="none" stroke="${Y}" stroke-width="2.5"/><path d="M128 44l-8 16h16z" fill="none" stroke="${Y}" stroke-width="2.5"/><path d="M80 60h16a8 4 0 0 1-16 0zM120 60h16a8 4 0 0 1-16 0z" fill="${Y}"/><rect x="98" y="88" width="20" height="5" fill="${INK}"/>`,
+ cartorio:()=>boneco('',`<g class="stamp"><rect x="60" y="56" width="14" height="5" fill="${R}"/><rect x="64" y="46" width="6" height="10" fill="#7a5a3a"/></g>`,'')+`<rect x="56" y="70" width="40" height="5" fill="#9aa6b2"/>`+papel(100,58)+`<circle cx="113" cy="80" r="6" fill="none" stroke="${R}" stroke-width="2"/>`,
+ hotel:()=>boneco('',`${ln(62,52,62,64,3,'#9aa6b2')}<rect x="54" y="64" width="18" height="22" rx="3" fill="${B}"/>`)+`<rect x="82" y="66" width="52" height="16" rx="3" fill="#fff"/><rect x="82" y="60" width="16" height="10" rx="4" fill="#9aa6b2"/><rect x="82" y="50" width="5" height="44" fill="#7a5a3a"/>${ln(84,82,84,94,4,'#7a5a3a')}${ln(132,82,132,94,4,'#7a5a3a')}<g class="blink"><path d="M122 26a10 10 0 1 0 8 16a8 8 0 0 1-8-16z" fill="${Y}"/></g>`,
+ lote:()=>boneco('',papel(56,40).replace('<rect width="26"','<rect width="22"'))+`<path d="M82 94l12-18h40l-6 18z" fill="${G}" opacity=".45"/>${[86,98,110,122].map(x=>ln(x,76,x,64,2.5,'#c8a46e')).join('')}${ln(84,68,126,68,2,'#c8a46e')}${ln(112,76,112,40,2.5)}<path d="M112 40h16l-4 5 4 5h-16z" fill="${R}"/><circle cx="96" cy="44" r="9" fill="${Y}"/><text x="96" y="48" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="#111418">R$</text>`
+};
+const svgArt=k=>`<svg class="cn-pp" viewBox="0 0 140 100" aria-hidden="true">${chao}${(ART[k]||ART.escrit)()}</svg>`;
+
+/* ---------- reforma por tipo ---------- */
+const RF={
+ imovel:['Redução de 50% no IBS e na CBS (operação com imóveis). Devido na cidade do imóvel. O Grupo NB abate o IBS/CBS da nota.','LC 214/2025, arts. 11, II, 47, 251 e 252'],
+ prof:['Redução de 30% no IBS e na CBS se o prestador for de profissão regulamentada (conselho profissional). Se não for, alíquota normal. O Grupo NB abate o IBS/CBS da nota.','LC 214/2025, arts. 47 e 127'],
+ geral:['IBS e CBS com alíquota normal, sem redução. O Grupo NB abate o IBS/CBS da nota.','LC 214/2025, arts. 4º, 11 e 47'],
+ banco:['Tarifa de banco fica no regime regular do IBS/CBS, com nota e crédito normal para o Grupo NB.','LC 214/2025, arts. 47 e 184'],
+ hotel:['Regime específico de hotelaria: IBS e CBS 40% menores. O crédito para quem contrata pode ser limitado: confirme antes de contar com ele.','LC 214/2025, arts. 277 e seguintes'],
+ venda:['Regime específico de imóveis: redução de 50%, redutor social de R$ 30 mil por lote e IBS/CBS a cada parcela recebida. Até 31/12/2028 pode optar pelo regime de transição do loteamento (3,65%).','LC 214/2025, arts. 252, 259 e 486']
+};
+/* ---------- serviços (quadro nov/2026) ---------- */
+/* loc: l = ISS na cidade onde o serviço é feito; p = na cidade do prestador; x = não é serviço. r6 = retenção obrigatória LC 116 art. 6º §2º II */
+const S={
+ '07.02.01':{n:'Obra por administração',a:'obra',loc:'l',r6:1,ir:['Não','obra de construção civil fica fora (IN RFB 2.356/2026, art. 8º, §3º, II, "b")'],cs:['Não','obra não está na lista da CSLL retida (IN RFB 2.356/2026, art. 5º)'],inss:['11%','na empreitada parcial ou cessão de mão de obra (IN RFB 2.110/2022)'],rf:'imovel'},
+ '07.02.02':{n:'Obra por empreitada ou subempreitada',a:'obra',loc:'l',r6:1,ir:['Não','obra de construção civil fica fora (IN RFB 2.356/2026, art. 8º, §3º, II, "b")'],cs:['Não','obra não está na lista da CSLL retida (IN RFB 2.356/2026, art. 5º)'],inss:['11%','na empreitada parcial e na subempreitada (IN RFB 2.110/2022)'],rf:'imovel'},
+ '07.09.01':{n:'Coleta e remoção de lixo e entulho',a:'entulho',loc:'l',r6:1,ir:['Depende','1% só se o contrato for de limpeza ou conservação (IN RFB 2.356/2026, art. 2º)'],cs:['Depende','1% só se for limpeza ou conservação'],inss:['Depende','11% se for por cessão de mão de obra'],rf:'geral'},
+ '07.11.02':{n:'Jardinagem, corte e poda de árvores',a:'jardim',loc:'l',r6:0,ir:['Depende','1% se o contrato for de conservação do imóvel (IN RFB 2.356/2026, art. 2º)'],cs:['Depende','1% se for conservação'],inss:['Depende','11% só se houver cessão de mão de obra'],rf:'geral'},
+ '07.01.01':{n:'Engenharia',a:'eng',loc:'p',r6:0,ir:['1,5%','serviço profissional (IN RFB 2.356/2026, art. 2º, IX)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65% com PIS/COFINS)'],inss:['Não','em regra'],rf:'prof'},
+ '07.20.01':{n:'Aerofotogrametria, cartografia e mapeamento',a:'mapa',loc:'p',r6:0,ir:['1,5%','provável (serviço técnico profissional): confirme no contrato'],cs:['1%','provável; a partir de 01/01/2027'],inss:['Não','em regra'],rf:'prof'},
+ '07.20.03':{n:'Levantamento topográfico',a:'topo',loc:'p',r6:0,ir:['1,5%','provável (serviço técnico profissional): confirme no contrato'],cs:['1%','provável; a partir de 01/01/2027'],inss:['Não','em regra'],rf:'prof'},
+ '14.14.01':{n:'Guincho intramunicipal',a:'guincho',loc:'l',r6:0,ir:['Não',''],cs:['Não',''],inss:['Não','em regra'],rf:'geral'},
+ '11.02.01':{n:'Vigilância e segurança',a:'vigi',loc:'l',r6:1,ir:['1%','vigilância (IN RFB 2.356/2026, art. 2º, V)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['11%','cessão de mão de obra'],rf:'geral'},
+ '11.05.01':{n:'Monitoramento e rastreamento a distância',a:'moni',loc:'p',r6:0,ir:['Depende','1% se o contrato for de segurança'],cs:['Depende','1% se for segurança'],inss:['Não',''],rf:'geral'},
+ '10.05.01':{n:'Corretagem de imóveis',a:'corretor',loc:'p',r6:0,ir:['1,5%','comissões e corretagens, DARF 8045'],cs:['Não',''],inss:['Não',''],rf:'imovel'},
+ '15.18.03':{n:'Crédito imobiliário: contrato (tarifa do banco)',a:'banco',loc:'p',r6:0,ir:['Não','tarifa bancária'],cs:['Não',''],inss:['Não',''],rf:'banco'},
+ '17.06.01':{n:'Propaganda e publicidade',a:'pub',loc:'p',r6:0,ir:['Não retém','o IR de 1,5% é recolhido pela agência'],cs:['Não',''],inss:['Não',''],rf:'geral'},
+ '17.01.01':{n:'Assessoria ou consultoria',a:'consult',loc:'p',r6:0,ir:['1,5%','serviço profissional (IN RFB 2.356/2026, art. 2º, IX)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['Não',''],rf:'prof'},
+ '17.02.01':{n:'Digitação e congêneres',a:'escrit',loc:'p',r6:0,ir:['Depende','1% se for locação de mão de obra'],cs:['Depende','1% se for locação de mão de obra'],inss:['Depende','11% se for cessão de mão de obra'],rf:'geral'},
+ '17.02.02':{n:'Apoio administrativo e secretaria',a:'escrit',loc:'p',r6:0,ir:['Depende','1% se for locação de mão de obra'],cs:['Depende','1% se for locação de mão de obra'],inss:['Depende','11% se for cessão de mão de obra'],rf:'geral'},
+ '17.09.01':{n:'Perícias, laudos e avaliações',a:'pericia',loc:'p',r6:0,ir:['1,5%','serviço profissional (Regulamento do IR, art. 714)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['Não',''],rf:'prof'},
+ '17.12.01':{n:'Administração de bens e negócios',a:'admbens',loc:'p',r6:0,ir:['1,5%','serviço profissional (Regulamento do IR, art. 714)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['Não',''],rf:'imovel',rfx:'A redução vale para administração de imóveis; para outros bens, alíquota normal.'},
+ '17.14.01':{n:'Advocacia',a:'adv',loc:'p',r6:0,ir:['1,5%','serviço profissional (Regulamento do IR, art. 714)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['Não',''],rf:'prof'},
+ '21.01.01':{n:'Cartório e registros públicos',a:'cartorio',loc:'p',r6:0,ir:['Não',''],cs:['Não',''],inss:['Não',''],rf:'geral',rfx:'Os cartórios passam a ter IBS e CBS, sem regime diferenciado.'},
+ '09.01':{n:'Hospedagem',a:'hotel',loc:'p',r6:0,ir:['Não',''],cs:['Não',''],inss:['Não',''],rf:'hotel'},
+ 'venda':{n:'Venda do lote ou da unidade',a:'lote',loc:'x',r6:0,ir:['Não se aplica',''],cs:['Não se aplica',''],inss:['Não se aplica',''],rf:'venda'}
+};
+/* status de substituto e notas por cidade */
+const CID={
+ 'goiania':{n:'Goiânia',st:'nao',x:205,y:112,lx:0,ly:-22,la:'middle',sub:'A ATID Urbanismo (Grupo NB) <b>não é substituta tributária</b> em Goiânia (confirmado em 23/12/2026). Só retém o ISS dos serviços da lista obrigatória da LC 116; nos outros, quem recolhe é o prestador.',lei:'LC 116/2003, art. 6º; Decreto 3.794/2022, Anexo III',q:{'10.05.01':7,'15.18.03':3,'17.02.01':3,'17.14.01':3,'17.06.01':2,'07.20.01':1,'07.01.01':1,'11.05.01':1,'17.09.01':1,'17.01.01':1,'17.02.02':1,'17.12.01':1}},
+ 'aparecida':{n:'Aparecida de Goiânia',st:'conf',x:205,y:165,lx:0,ly:31,la:'middle',sub:'Não localizei a lista municipal de substitutos. Valem as retenções obrigatórias da LC 116. Confirme com a Prefeitura se o Grupo NB foi nomeado substituto.',lei:'LC 116/2003, art. 6º',q:{'07.02.01':1,'07.09.01':1}},
+ 'trindade':{n:'Trindade',st:'conf',x:140,y:140,lx:0,ly:31,la:'middle',sub:'Não localizei norma de substituto. Valem as retenções obrigatórias da LC 116; quem retém recolhe até o dia 15 do mês seguinte (LC 018/2014).',lei:'LC 116/2003, art. 6º; LC municipal 018/2014',q:{'07.02.02':4}},
+ 'senador-canedo':{n:'Senador Canedo',st:'conf',x:275,y:142,lx:0,ly:31,la:'middle',sub:'Não localizei norma de substituto. A retenção obrigatória da LC 116 vale mesmo que o sistema da cidade não mostre a retenção ativada.',lei:'LC 116/2003, art. 6º',q:{'07.02.01':10,'07.02.02':5}},
+ 'silvania':{n:'Silvânia',st:'conf',x:318,y:108,lx:0,ly:-22,la:'middle',sub:'Não localizei norma local de substituição tributária. Valem as retenções obrigatórias da LC 116.',lei:'LC 116/2003, art. 6º',q:{'07.02.01':4,'07.02.02':3}},
+ 'rio-verde':{n:'Rio Verde',st:'conf',x:100,y:198,lx:0,ly:31,la:'middle',sub:'No sistema nacional a retenção da LC 116 está ativada. Não localizei a lista de substitutos: confirme no Manual de Retenções da Fazenda.',lei:'LC 116/2003, art. 6º',q:{'07.09.01':2}},
+ 'mineiros':{n:'Mineiros',st:'conf',x:45,y:170,lx:0,ly:-22,la:'middle',sub:'Não localizei norma de substituto, e o sistema nacional não mostra a retenção da LC 116 ativada. Confirme com a Prefeitura.',lei:'LC 116/2003, art. 6º',q:{'09.01':3,'21.01.01':3,'07.20.01':1,'17.14.01':1}},
+ 'sao-paulo':{n:'São Paulo',st:'conf',x:405,y:290,lx:-18,ly:5,la:'end',sub:'Sem notas no quadro de novembro/2026. Antes de contratar prestador de outra cidade, confira o Cadastro de Prestadores de Outros Municípios (CPOM) e a regra de retenção de São Paulo na ficha da cidade.',lei:'Ver ficha de São Paulo',q:{}},
+ 'cacapava':{n:'Caçapava',st:'conf',x:480,y:272,lx:0,ly:-22,la:'middle',sub:'Não localizei norma de substituto, e o sistema nacional não mostra a retenção da LC 116 ativada. Valem as retenções obrigatórias da LC 116.',lei:'LC 116/2003, art. 6º',q:{'07.11.02':2,'07.02.02':2,'17.01.01':1,'14.14.01':1,'07.20.03':1,'11.02.01':1}}
+};
+let cs='goiania';try{cs=localStorage.getItem('nfse-cen-cidade')||'goiania'}catch(e){}
+if(!CID[cs]&&cs!=='venda')cs='goiania';
+const tot=k=>Object.values(CID[k].q).reduce((a,b)=>a+b,0);
+function mapa(){
+ const pins=Object.entries(CID).map(([k,c])=>{const col=c.st==='nao'?R:Y,t=tot(k);
+  return `<g class="cn-pin${k===cs?' on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${E(c.n)}: ${c.st==='nao'?'não é substituto':'a confirmar'}, ${t} notas"><circle class="cn-dot" cx="${c.x}" cy="${c.y}" r="${t?15:11}" fill="${col}"/><text x="${c.x}" y="${c.y+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#111418">${t||'–'}</text><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.la}" font-size="12.5" font-weight="600" fill="${INK}">${E(c.n)}</text></g>`}).join('');
+ document.getElementById('cnmap').innerHTML=`<svg viewBox="0 0 540 340" font-family="Inter,sans-serif" role="group" aria-label="Mapa das 9 prefeituras">
+  <path d="M20 70L120 35L240 28L350 50L380 110L360 200L310 245L210 262L110 255L15 225L4 140Z" fill="#1d2630" stroke="${C2}" stroke-width="2"/>
+  <text x="330" y="40" font-size="14" font-weight="700" fill="#9aa6b2">GOIÁS</text>
+  <circle cx="215" cy="138" r="78" fill="none" stroke="${B}" stroke-dasharray="4 4" opacity=".5"/><text x="215" y="232" text-anchor="middle" font-size="11" fill="#9aa6b2">região metropolitana</text>
+  <path d="M340 250L430 235L520 250L530 320L420 335L330 320Z" fill="#1d2630" stroke="${C2}" stroke-width="2"/>
+  <text x="520" y="318" text-anchor="end" font-size="14" font-weight="700" fill="#9aa6b2">SÃO PAULO</text>${pins}</svg>`;
+}
+function lista(){
+ document.getElementById('cnsubs').innerHTML=Object.entries(CID).map(([k,c])=>`<button type="button" class="cn-sb" data-k="${k}" data-st="${c.st}" aria-pressed="${k===cs}"><span><b>${E(c.n)}</b><small>${tot(k)} nota${tot(k)===1?'':'s'} em nov/26</small></span><span class="cn-st ${c.st}">${c.st==='nao'?'Não é substituto':'A confirmar'}</span></button>`).join('');
+ document.getElementById('cnchips').innerHTML=Object.entries(CID).map(([k,c])=>`<button type="button" class="f" data-k="${k}" aria-pressed="${k===cs}">${E(c.n)}${tot(k)?' · '+tot(k):''}</button>`).join('')+`<button type="button" class="f" data-k="venda" aria-pressed="${cs==='venda'}">🏡 Venda do lote</button>`;
+}
+function issBox(s,k){
+ const c=CID[k];
+ if(s.loc==='x')return['nao','Sem ISS: não é serviço','A venda do lote ou da unidade não está na lista da LC 116. Não emite NFS-e. O comprador paga o ITBI na cidade do imóvel.','LC 116/2003, art. 1º'];
+ const onde=s.loc==='l'?`na cidade onde o serviço é feito${c?' ('+c.n+', se for lá)':''}`:'na cidade do prestador (onde ele é estabelecido)';
+ if(s.r6)return['retem','ISS incide · Grupo NB RETÉM',`Retenção obrigatória para qualquer tomador empresa, em qualquer cidade. O Grupo NB desconta o ISS da nota e paga a guia ${onde}.`,'LC 116/2003, arts. 3º e 6º, §2º, II'];
+ if(c&&c.st==='nao')return['prest','ISS incide · PRESTADOR recolhe',`Não está na lista obrigatória e o Grupo NB não é substituto em ${c.n}. Não retém: o prestador paga o ISS ${onde}.`,'LC 116/2003, arts. 3º e 6º; Decreto 3.794/2022, Anexo III'];
+ return['dep','ISS incide · depende',`Não está na lista obrigatória. Se o Grupo NB for substituto em ${c?c.n:'na cidade'}, retém; se não for, o prestador paga o ISS ${onde}.`,'LC 116/2003, arts. 3º e 6º'];
+}
+function tx(lbl,v){const c=/^N[ãa]o/.test(v[0])?'cn-no':/^Depende/.test(v[0])?'cn-dp':'cn-ok';return `<li><span>${lbl}</span><span><b class="${c}">${E(v[0])}</b>${v[1]?' · '+E(v[1]):''}</span></li>`}
+function card(cod,s,k,q){
+ const [cl,t,txt,lei]=issBox(s,k);const r=RF[s.rf];
+ return `<article class="cn-card" data-iss="${cl}"><div class="cn-art">${svgArt(s.a)}</div>
+  <div><h4>${E(s.n)}${q?`<span class="cn-qt">${q} nota${q>1?'s':''}</span>`:''}</h4><span class="cn-cod">${cod==='venda'?'Não é serviço':'Código '+E(cod)}</span></div>
+  <div class="cn-iss ${cl}"><b class="t">${t}</b>${txt}<p class="cn-lei" style="margin-top:4px">${lei}</p></div>
+  <ul class="cn-tx">${tx('IRRF',s.ir)}${tx('CSLL',s.cs)}${tx('INSS',s.inss)}</ul>
+  <div class="cn-rf"><b>Com a reforma:</b> ${E(r[0])}${s.rfx?' '+E(s.rfx):''}<p class="cn-lei" style="margin-top:4px">${r[1]}</p></div></article>`;
+}
+function cidade(){
+ const box=document.getElementById('cncity'),cards=document.getElementById('cncards');
+ if(cs==='venda'){box.innerHTML=`<div class="cn-city"><h3>🏡 Venda do lote ou da unidade</h3><p class="cn-cs">É a receita principal do Grupo NB, mas não é serviço: não tem ISS nem retenção. Muda bastante com a reforma.</p></div>`;cards.innerHTML=card('venda',S.venda,'',0);return}
+ const c=CID[cs];
+ box.innerHTML=`<div class="cn-city"><h3>📍 ${E(c.n)} <span class="cn-st ${c.st}" style="vertical-align:4px;margin-left:8px">${c.st==='nao'?'Não é substituto':'Substituto: a confirmar'}</span></h3><p class="cn-cs">${c.sub}</p><p class="cn-lei" style="margin-top:6px">${E(c.lei)} · <a class="src" href="#${cs}">Abrir ficha de ${E(c.n)} →</a></p></div>`;
+ const it=Object.entries(c.q).sort((a,b)=>b[1]-a[1]);
+ cards.innerHTML=it.length?it.map(([cod,q])=>card(cod,S[cod],cs,q)).join(''):`<p class="cn-int">Nenhuma nota desta cidade no quadro de novembro/2026.</p>`;
+}
+function sel(k){cs=k;try{localStorage.setItem('nfse-cen-cidade',k)}catch(e){}mapa();lista();cidade()}
+const sec=document.querySelector('[data-city="cenarios"]');
+sec.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const fromTop=!!b.closest('#cnmap,#cnsubs');sel(b.dataset.k);if(fromTop)document.getElementById('cnserv').scrollIntoView({behavior:'smooth'})});
+sec.addEventListener('keydown',e=>{const b=e.target.closest('.cn-pin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel(b.dataset.k);document.getElementById('cnserv').scrollIntoView({behavior:'smooth'})}});
+sel(cs);
+})();
+</script>
+
 <section class="band ficha hide" data-city="notas" data-s="pro">
  <a class="back" href="#">← Todas as prefeituras</a>
  <div class="fh"><h1>Guia: como emitir cada nota</h1></div>
@@ -1300,7 +1560,7 @@ window.__guiaPerfil(window.__PERFIL);
  const PRE=['Prioridade','Conferir com a prefeitura','Atenção','Em dia'];
  function ligaFichas(){
  fichas.forEach(f=>{
-  const id=f.dataset.city;if(id==='notas'||id==='reforma'||id==='painel'||f.querySelector('.catbox'))return;
+  const id=f.dataset.city;if(id==='notas'||id==='reforma'||id==='painel'||id==='cenarios'||f.querySelector('.catbox'))return;
   const box=document.createElement('div');box.className='catbox';
   const lab=document.createElement('label');lab.htmlFor='cat-'+id;lab.textContent='Minha categoria:';
   const inp=document.createElement('input');inp.id='cat-'+id;inp.setAttribute('list','cats');inp.placeholder='Digite e clique em Salvar';inp.value=cats[id]||'';
