@@ -582,7 +582,7 @@ window.__BL=(function(){
 .cn-iss.retem b.t{color:var(--ok)}.cn-iss.prest b.t{color:var(--no)}.cn-iss.dep b.t{color:var(--warn)}.cn-iss.nao b.t{color:var(--nat)}
 .cn-tx{list-style:none;margin:0;padding:0;font-size:14px}.cn-tx li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
 .cn-tx li span:first-child{flex:0 0 58px;font-weight:700}
-.cn-ok{color:var(--ok)}.cn-no{color:var(--mute)}.cn-dp{color:var(--warn)}
+.cn-ok{color:var(--ok)}.cn-no{color:var(--mute)}.cn-dp{color:var(--warn)}.cn-sum{display:flex;flex-wrap:wrap;gap:6px}.cn-sum span{font:700 12.5px Inter,sans-serif;padding:3px 9px;border-radius:99px;background:var(--card2)}.cn-sum .retem{color:var(--ok)}.cn-sum .prest{color:var(--no)}.cn-sum .dep{color:var(--warn)}.cn-sum .nao{color:var(--nat)}.cn-cls{background:var(--card2);border-radius:10px;padding:8px 10px}.cn-cls summary{cursor:pointer;font-weight:700;font-size:14px}.cn-q{display:grid;gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.cn-q:first-of-type{border-top:0}.cn-q>div{display:flex;flex-wrap:wrap;gap:6px}.cn-q .f{min-height:34px;padding:5px 12px;font-size:13px}
 .cn-rf{background:color-mix(in srgb,var(--hot) 14%,var(--card));border-radius:10px;padding:8px 10px;font-size:14px}
 .cn-rf b{color:var(--nat)}
 .cn-lei{font-size:12.5px;color:var(--mute);margin:0}
@@ -643,7 +643,7 @@ window.__BL=(function(){
  </div>
 
  <div class="cn-sec" id="cnserv"><h2>3. Serviços por prefeitura</h2>
- <p class="cn-int">Cor no topo do cartão: <b style="color:var(--ok)">verde</b> = Grupo NB retém o ISS · <b style="color:var(--no)">vermelho</b> = prestador recolhe · <b style="color:var(--warn)">amarelo</b> = depende de ser substituto · <b style="color:var(--nat)">azul</b> = não é serviço (sem ISS).</p>
+ <p class="cn-int">Cada cartão mostra os 4 impostos que o tomador pode reter: <b>ISS, IRRF, CSLL (com PIS/COFINS até 2026) e INSS</b>. Quando depende do contrato, abra "Classificar esta nota" e responda: o cartão muda na hora (as respostas ficam salvas só neste navegador). Cor no topo do cartão: <b style="color:var(--ok)">verde</b> = Grupo NB retém o ISS · <b style="color:var(--no)">vermelho</b> = prestador recolhe · <b style="color:var(--warn)">amarelo</b> = depende de ser substituto · <b style="color:var(--nat)">azul</b> = não é serviço (sem ISS).</p>
  <div class="cn-chips" id="cnchips"></div>
  <div id="cncity"></div>
  <div class="cn-cards" id="cncards"></div>
@@ -721,30 +721,41 @@ const RF={
  venda:['Regime específico de imóveis: redução de 50%, redutor social de R$ 30 mil por lote e IBS/CBS a cada parcela recebida. Até 31/12/2028 pode optar pelo regime de transição do loteamento (3,65%).','LC 214/2025, arts. 252, 259 e 486']
 };
 /* ---------- serviços (quadro nov/2026) ---------- */
-/* loc: l = ISS na cidade onde o serviço é feito; p = na cidade do prestador; x = não é serviço. r6 = retenção obrigatória LC 116 art. 6º §2º II */
+/* loc: l = ISS na cidade onde o serviço é feito; p = na cidade do prestador; x = não é serviço. r6 = retenção obrigatória LC 116 art. 6º §2º II
+   Impostos federais: [tipo, %, texto, base legal, pergunta]. tipo: sim = retém, nao = não retém, dep = depende da pergunta. */
+const LIR='IN RFB 2.356/2026, art. 2º',LCS='IN RFB 2.356/2026, arts. 5º a 7º',LIN='IN RFB 2.110/2022 (retenção de 11%)';
+const IRpro=['sim','1,5%','Serviço profissional. DARF 1708; na EFD-Reinf, evento R-4020.',LIR+', IX'];
+const CSs=['sim','1%','A partir de 01/01/2027 só a CSLL de 1% (DARF 5987). Nos pagamentos até 31/12/2026: PIS, COFINS e CSLL juntos, 4,65% (DARF 5952).',LCS+'; LC 214/2025, art. 509'];
+const N=(t,l)=>['nao','',t||'',l||''];
+const Q={
+ mo:'O contrato é de locação ou cessão de mão de obra?',
+ lc:'O contrato é de limpeza ou conservação do imóvel?',
+ seg:'O contrato é de segurança (vigilância)?',
+ emp:'É empreitada parcial, subempreitada ou cessão de mão de obra?'
+};
 const S={
- '07.02.01':{n:'Obra por administração',a:'obra',loc:'l',r6:1,ir:['Não','obra de construção civil fica fora (IN RFB 2.356/2026, art. 8º, §3º, II, "b")'],cs:['Não','obra não está na lista da CSLL retida (IN RFB 2.356/2026, art. 5º)'],inss:['11%','na empreitada parcial ou cessão de mão de obra (IN RFB 2.110/2022)'],rf:'imovel'},
- '07.02.02':{n:'Obra por empreitada ou subempreitada',a:'obra',loc:'l',r6:1,ir:['Não','obra de construção civil fica fora (IN RFB 2.356/2026, art. 8º, §3º, II, "b")'],cs:['Não','obra não está na lista da CSLL retida (IN RFB 2.356/2026, art. 5º)'],inss:['11%','na empreitada parcial e na subempreitada (IN RFB 2.110/2022)'],rf:'imovel'},
- '07.09.01':{n:'Coleta e remoção de lixo e entulho',a:'entulho',loc:'l',r6:1,ir:['Depende','1% só se o contrato for de limpeza ou conservação (IN RFB 2.356/2026, art. 2º)'],cs:['Depende','1% só se for limpeza ou conservação'],inss:['Depende','11% se for por cessão de mão de obra'],rf:'geral'},
- '07.11.02':{n:'Jardinagem, corte e poda de árvores',a:'jardim',loc:'l',r6:0,ir:['Depende','1% se o contrato for de conservação do imóvel (IN RFB 2.356/2026, art. 2º)'],cs:['Depende','1% se for conservação'],inss:['Depende','11% só se houver cessão de mão de obra'],rf:'geral'},
- '07.01.01':{n:'Engenharia',a:'eng',loc:'p',r6:0,ir:['1,5%','serviço profissional (IN RFB 2.356/2026, art. 2º, IX)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65% com PIS/COFINS)'],inss:['Não','em regra'],rf:'prof'},
- '07.20.01':{n:'Aerofotogrametria, cartografia e mapeamento',a:'mapa',loc:'p',r6:0,ir:['1,5%','provável (serviço técnico profissional): confirme no contrato'],cs:['1%','provável; a partir de 01/01/2027'],inss:['Não','em regra'],rf:'prof'},
- '07.20.03':{n:'Levantamento topográfico',a:'topo',loc:'p',r6:0,ir:['1,5%','provável (serviço técnico profissional): confirme no contrato'],cs:['1%','provável; a partir de 01/01/2027'],inss:['Não','em regra'],rf:'prof'},
- '14.14.01':{n:'Guincho intramunicipal',a:'guincho',loc:'l',r6:0,ir:['Não',''],cs:['Não',''],inss:['Não','em regra'],rf:'geral'},
- '11.02.01':{n:'Vigilância e segurança',a:'vigi',loc:'l',r6:1,ir:['1%','vigilância (IN RFB 2.356/2026, art. 2º, V)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['11%','cessão de mão de obra'],rf:'geral'},
- '11.05.01':{n:'Monitoramento e rastreamento a distância',a:'moni',loc:'p',r6:0,ir:['Depende','1% se o contrato for de segurança'],cs:['Depende','1% se for segurança'],inss:['Não',''],rf:'geral'},
- '10.05.01':{n:'Corretagem de imóveis',a:'corretor',loc:'p',r6:0,ir:['1,5%','comissões e corretagens, DARF 8045'],cs:['Não',''],inss:['Não',''],rf:'imovel'},
- '15.18.03':{n:'Crédito imobiliário: contrato (tarifa do banco)',a:'banco',loc:'p',r6:0,ir:['Não','tarifa bancária'],cs:['Não',''],inss:['Não',''],rf:'banco'},
- '17.06.01':{n:'Propaganda e publicidade',a:'pub',loc:'p',r6:0,ir:['Não retém','o IR de 1,5% é recolhido pela agência'],cs:['Não',''],inss:['Não',''],rf:'geral'},
- '17.01.01':{n:'Assessoria ou consultoria',a:'consult',loc:'p',r6:0,ir:['1,5%','serviço profissional (IN RFB 2.356/2026, art. 2º, IX)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['Não',''],rf:'prof'},
- '17.02.01':{n:'Digitação e congêneres',a:'escrit',loc:'p',r6:0,ir:['Depende','1% se for locação de mão de obra'],cs:['Depende','1% se for locação de mão de obra'],inss:['Depende','11% se for cessão de mão de obra'],rf:'geral'},
- '17.02.02':{n:'Apoio administrativo e secretaria',a:'escrit',loc:'p',r6:0,ir:['Depende','1% se for locação de mão de obra'],cs:['Depende','1% se for locação de mão de obra'],inss:['Depende','11% se for cessão de mão de obra'],rf:'geral'},
- '17.09.01':{n:'Perícias, laudos e avaliações',a:'pericia',loc:'p',r6:0,ir:['1,5%','serviço profissional (Regulamento do IR, art. 714)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['Não',''],rf:'prof'},
- '17.12.01':{n:'Administração de bens e negócios',a:'admbens',loc:'p',r6:0,ir:['1,5%','serviço profissional (Regulamento do IR, art. 714)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['Não',''],rf:'imovel',rfx:'A redução vale para administração de imóveis; para outros bens, alíquota normal.'},
- '17.14.01':{n:'Advocacia',a:'adv',loc:'p',r6:0,ir:['1,5%','serviço profissional (Regulamento do IR, art. 714)'],cs:['1%','a partir de 01/01/2027 (em 2026: 4,65%)'],inss:['Não',''],rf:'prof'},
- '21.01.01':{n:'Cartório e registros públicos',a:'cartorio',loc:'p',r6:0,ir:['Não',''],cs:['Não',''],inss:['Não',''],rf:'geral',rfx:'Os cartórios passam a ter IBS e CBS, sem regime diferenciado.'},
- '09.01':{n:'Hospedagem',a:'hotel',loc:'p',r6:0,ir:['Não',''],cs:['Não',''],inss:['Não',''],rf:'hotel'},
- 'venda':{n:'Venda do lote ou da unidade',a:'lote',loc:'x',r6:0,ir:['Não se aplica',''],cs:['Não se aplica',''],inss:['Não se aplica',''],rf:'venda'}
+ '07.02.01':{n:'Obra por administração',a:'obra',loc:'l',r6:1,ir:N('Obra de construção civil fica fora da retenção.','IN RFB 2.356/2026, art. 8º, §3º, II, "b"'),cs:N('Obra não está na lista da CSLL retida.','IN RFB 2.356/2026, art. 5º'),inss:['dep','11%','Retém 11% sobre a mão de obra da nota. Na empreitada total não retém: a construtora recolhe e a obra vai ao CNO.',LIN,'emp'],rf:'imovel'},
+ '07.02.02':{n:'Obra por empreitada ou subempreitada',a:'obra',loc:'l',r6:1,ir:N('Obra de construção civil fica fora da retenção.','IN RFB 2.356/2026, art. 8º, §3º, II, "b"'),cs:N('Obra não está na lista da CSLL retida.','IN RFB 2.356/2026, art. 5º'),inss:['dep','11%','Retém 11% na empreitada parcial e na subempreitada. Na empreitada total não retém: a construtora inscreve a obra no CNO.',LIN,'emp'],rf:'imovel'},
+ '07.09.01':{n:'Coleta e remoção de lixo e entulho',a:'entulho',loc:'l',r6:1,ir:['dep','1%','Limpeza ou conservação: DARF 1708; EFD-Reinf R-4020 (natureza 15043 ou 15044).',LIR+', I e II','lc'],cs:['dep','1%',CSs[2],LCS,'lc'],inss:['dep','11%','Retém 11% quando há cessão de mão de obra.',LIN,'mo'],rf:'geral'},
+ '07.11.02':{n:'Jardinagem, corte e poda de árvores',a:'jardim',loc:'l',r6:0,ir:['dep','1%','Conservação do imóvel: DARF 1708; EFD-Reinf R-4020 (natureza 15044).',LIR+', II','lc'],cs:['dep','1%',CSs[2],LCS,'lc'],inss:['dep','11%','Retém 11% só se houver cessão de mão de obra.',LIN,'mo'],rf:'geral'},
+ '07.01.01':{n:'Engenharia',a:'eng',loc:'p',r6:0,ir:IRpro,cs:CSs,inss:N('Em regra não há cessão de mão de obra.'),rf:'prof'},
+ '07.20.01':{n:'Aerofotogrametria, cartografia e mapeamento',a:'mapa',loc:'p',r6:0,ir:['sim','1,5%','Provável (serviço técnico profissional): confirme no contrato. DARF 1708.',LIR+', IX'],cs:CSs,inss:N('Em regra não.'),rf:'prof'},
+ '07.20.03':{n:'Levantamento topográfico',a:'topo',loc:'p',r6:0,ir:['sim','1,5%','Provável (serviço técnico profissional): confirme no contrato. DARF 1708.',LIR+', IX'],cs:CSs,inss:N('Em regra não.'),rf:'prof'},
+ '14.14.01':{n:'Guincho intramunicipal',a:'guincho',loc:'l',r6:0,ir:N('Fora da lista de retenção.',LIR),cs:N('Fora da lista da CSLL retida.',LCS),inss:N('Em regra não.'),rf:'geral'},
+ '11.02.01':{n:'Vigilância e segurança',a:'vigi',loc:'l',r6:1,ir:['sim','1%','Vigilância. DARF 1708; EFD-Reinf R-4020.',LIR+', V'],cs:CSs,inss:['sim','11%','Cessão de mão de obra.',LIN],rf:'geral'},
+ '11.05.01':{n:'Monitoramento e rastreamento a distância',a:'moni',loc:'p',r6:0,ir:['dep','1%','Segurança: DARF 1708; EFD-Reinf R-4020.',LIR+', V','seg'],cs:['dep','1%',CSs[2],LCS,'seg'],inss:N('Não há cessão de mão de obra.'),rf:'geral'},
+ '10.05.01':{n:'Corretagem de imóveis',a:'corretor',loc:'p',r6:0,ir:['sim','1,5%','Comissões e corretagens. DARF 8045; EFD-Reinf R-4020.','IN RFB 2.356/2026, arts. 2º a 4º'],cs:N('Comissões e corretagens não estão na lista da CSLL retida.',LCS),inss:N(),rf:'imovel'},
+ '15.18.03':{n:'Crédito imobiliário: contrato (tarifa do banco)',a:'banco',loc:'p',r6:0,ir:N('Tarifa bancária.',LIR),cs:N('Tarifa bancária.',LCS),inss:N(),rf:'banco'},
+ '17.06.01':{n:'Propaganda e publicidade',a:'pub',loc:'p',r6:0,ir:N('Quem recolhe o IR de 1,5% é a própria agência.','IN RFB 2.356/2026, arts. 2º a 4º'),cs:N('Publicidade não está na lista da CSLL retida.',LCS),inss:N(),rf:'geral'},
+ '17.01.01':{n:'Assessoria ou consultoria',a:'consult',loc:'p',r6:0,ir:IRpro,cs:CSs,inss:N(),rf:'prof'},
+ '17.02.01':{n:'Digitação e congêneres',a:'escrit',loc:'p',r6:0,ir:['dep','1%','Locação de mão de obra: DARF 1708; EFD-Reinf R-4020.',LIR+', VII','mo'],cs:['dep','1%',CSs[2],LCS,'mo'],inss:['dep','11%','Retém 11% quando há cessão de mão de obra.',LIN,'mo'],rf:'geral'},
+ '17.02.02':{n:'Apoio administrativo e secretaria',a:'escrit',loc:'p',r6:0,ir:['dep','1%','Locação de mão de obra: DARF 1708; EFD-Reinf R-4020.',LIR+', VII','mo'],cs:['dep','1%',CSs[2],LCS,'mo'],inss:['dep','11%','Retém 11% quando há cessão de mão de obra.',LIN,'mo'],rf:'geral'},
+ '17.09.01':{n:'Perícias, laudos e avaliações',a:'pericia',loc:'p',r6:0,ir:IRpro,cs:CSs,inss:N(),rf:'prof'},
+ '17.12.01':{n:'Administração de bens e negócios',a:'admbens',loc:'p',r6:0,ir:IRpro,cs:CSs,inss:N(),rf:'imovel',rfx:'A redução vale para administração de imóveis; para outros bens, alíquota normal.'},
+ '17.14.01':{n:'Advocacia',a:'adv',loc:'p',r6:0,ir:IRpro,cs:CSs,inss:N(),rf:'prof'},
+ '21.01.01':{n:'Cartório e registros públicos',a:'cartorio',loc:'p',r6:0,ir:N('Fora da lista de retenção.',LIR),cs:N('Fora da lista da CSLL retida.',LCS),inss:N(),rf:'geral',rfx:'Os cartórios passam a ter IBS e CBS, sem regime diferenciado.'},
+ '09.01':{n:'Hospedagem',a:'hotel',loc:'p',r6:0,ir:N('Fora da lista de retenção.',LIR),cs:N('Fora da lista da CSLL retida.',LCS),inss:N(),rf:'hotel'},
+ 'venda':{n:'Venda do lote ou da unidade',a:'lote',loc:'x',r6:0,ir:N('Não se aplica: não é serviço.'),cs:N('Não se aplica: não é serviço.'),inss:N('Não se aplica: não é serviço.'),rf:'venda'}
 };
 /* status de substituto e notas por cidade */
 const CID={
@@ -788,13 +799,42 @@ function issBox(s,k){
  if(c&&st(k)==='nao')return['prest','ISS incide · PRESTADOR recolhe',`Não está na lista obrigatória e o Grupo NB não é substituto em ${c.n}. Não retém: o prestador paga o ISS ${onde}.`,'LC 116/2003, arts. 3º e 6º; Decreto 3.794/2022, Anexo III'];
  return['dep','ISS incide · depende',`Não está na lista obrigatória. Se o Grupo NB for substituto em ${c?c.n:'na cidade'}, retém; se não for, o prestador paga o ISS ${onde}.`,'LC 116/2003, arts. 3º e 6º'];
 }
-function tx(lbl,v){const c=/^N[ãa]o/.test(v[0])?'cn-no':/^Depende/.test(v[0])?'cn-dp':'cn-ok';return `<li><span>${lbl}</span><span><b class="${c}">${E(v[0])}</b>${v[1]?' · '+E(v[1]):''}</span></li>`}
+let ANS={};try{ANS=JSON.parse(localStorage.getItem('nfse-cen-resp'))||{}}catch(e){}
+const TXL={ir:'IRRF',cs:'CSLL (+ PIS/COFINS até 2026)',inss:'INSS'};
+function fed(s,t,cod){
+ const sp=s[t],a=ANS[cod]||{};
+ if(sp[0]!=='nao'&&(t==='ir'||t==='cs')&&a.spl==='sim')return['nao','','Prestador do Simples Nacional: o Grupo NB não retém IR nem CSLL. Peça a declaração do prestador ou consulte o portal do Simples.','IN RFB 2.356/2026, arts. 22, XI, e 23'];
+ let r=sp;
+ if(sp[0]==='dep'){const v=a[sp[4]];if(v==='sim')r=['sim',sp[1],sp[2],sp[3]];else if(v==='nao')r=['nao','','Pela sua resposta, este contrato não entra na retenção.',sp[3]]}
+ if(t==='inss'&&r[0]!=='nao'&&a.spl==='sim')r=[r[0],r[1],r[2]+' Prestador do Simples: só retém se o serviço for do Anexo IV (obra, vigilância, limpeza).',r[3]+'; LC 123/2006, art. 18, §5º-C'];
+ return r;
+}
+function taxBox(t,r,sp){
+ const cl=r[0]==='sim'?'retem':r[0]==='nao'?'prest':'dep';
+ const tit=r[0]==='sim'?`${TXL[t]} · Grupo NB RETÉM ${r[1]}`:r[0]==='nao'?`${TXL[t]} · não retém`:`${TXL[t]} · depende`;
+ const txt=r[0]==='dep'?`<b>${E(Q[sp[4]])}</b> Se sim: retém ${E(r[1])}. ${E(r[2])}`:E(r[2]);
+ return `<div class="cn-iss ${cl}"><b class="t">${tit}</b>${txt}${r[3]?`<p class="cn-lei" style="margin-top:4px">${E(r[3])}</p>`:''}</div>`;
+}
+const ico=c=>c==='retem'?'✔':c==='prest'?'✖':c==='nao'?'–':'?';
+function perguntas(s,cod){
+ if(cod==='venda')return'';
+ const ks=[...new Set(['ir','cs','inss'].map(t=>s[t][0]==='dep'?s[t][4]:null).filter(Boolean))];
+ const temFed=s.ir[0]!=='nao'||s.cs[0]!=='nao';
+ const lin=(key,txt,op)=>{const v=(ANS[cod]||{})[key]||'';return `<div class="cn-q"><span>${E(txt)}</span><div>${op.map(([o,l])=>`<button type="button" class="f" data-ans="${cod}|${key}|${o}" aria-pressed="${v===o}">${l}</button>`).join('')}</div></div>`};
+ const rows=ks.map(k=>lin(k,Q[k],[['sim','Sim'],['nao','Não'],['','Não sei']]));
+ if(temFed)rows.push(lin('spl','O prestador é optante pelo Simples Nacional?',[['sim','Sim'],['nao','Não'],['','Não sei']]));
+ return rows.length?`<details class="cn-cls"${ks.length||Object.keys(ANS[cod]||{}).length?' open':''}><summary>📝 Classificar esta nota (opcional)</summary>${rows.join('')}</details>`:'';
+}
 function card(cod,s,k,q){
  const [cl,t,txt,lei]=issBox(s,k);const r=RF[s.rf];
+ const fs=['ir','cs','inss'].map(x=>[x,fed(s,x,cod)]);
+ const cc=x=>cod==='venda'?'nao':x[0]==='sim'?'retem':x[0]==='nao'?'prest':'dep';
+ const chips=`<div class="cn-sum"><span class="${cl}">${ico(cl)} ISS</span>${fs.map(([x,v])=>`<span class="${cc(v)}">${ico(cc(v))} ${x==='cs'?'CSLL':TXL[x]}</span>`).join('')}</div>`;
  return `<article class="cn-card" data-iss="${cl}"><div class="cn-art">${svgArt(s.a)}</div>
   <div><h4>${E(s.n)}${q?`<span class="cn-qt">${q} nota${q>1?'s':''}</span>`:''}</h4><span class="cn-cod">${cod==='venda'?'Não é serviço':'Código '+E(cod)}</span></div>
+  ${chips}${perguntas(s,cod)}
   <div class="cn-iss ${cl}"><b class="t">${t}</b>${txt}<p class="cn-lei" style="margin-top:4px">${lei}</p></div>
-  <ul class="cn-tx">${tx('IRRF',s.ir)}${tx('CSLL',s.cs)}${tx('INSS',s.inss)}</ul>
+  ${fs.map(([x,v])=>taxBox(x,v,s[x])).join('')}
   <div class="cn-rf"><b>Com a reforma:</b> ${E(r[0])}${s.rfx?' '+E(s.rfx):''}<p class="cn-lei" style="margin-top:4px">${r[1]}</p></div></article>`;
 }
 function cidade(){
@@ -807,7 +847,7 @@ function cidade(){
 }
 function sel(k){cs=k;try{localStorage.setItem('nfse-cen-cidade',k)}catch(e){}mapa();lista();cidade()}
 const sec=document.querySelector('[data-city="cenarios"]');
-sec.addEventListener('click',e=>{const o=e.target.closest('[data-sub]');if(o){e.preventDefault();const v=o.dataset.sub;if(v==='reset'||v===STD[cs])delete STU[cs];else STU[cs]=v;try{localStorage.setItem('nfse-cen-subst',JSON.stringify(STU))}catch(err){}sel(cs);return}const b=e.target.closest('[data-k]');if(!b)return;const fromTop=!!b.closest('#cnmap,#cnsubs');sel(b.dataset.k);if(fromTop)document.getElementById('cnserv').scrollIntoView({behavior:'smooth'})});
+sec.addEventListener('click',e=>{const an=e.target.closest('[data-ans]');if(an){const [c,k,v]=an.dataset.ans.split('|');const o2=ANS[c]||{};if(v)o2[k]=v;else delete o2[k];if(Object.keys(o2).length)ANS[c]=o2;else delete ANS[c];try{localStorage.setItem('nfse-cen-resp',JSON.stringify(ANS))}catch(err){}cidade();return}const o=e.target.closest('[data-sub]');if(o){e.preventDefault();const v=o.dataset.sub;if(v==='reset'||v===STD[cs])delete STU[cs];else STU[cs]=v;try{localStorage.setItem('nfse-cen-subst',JSON.stringify(STU))}catch(err){}sel(cs);return}const b=e.target.closest('[data-k]');if(!b)return;const fromTop=!!b.closest('#cnmap,#cnsubs');sel(b.dataset.k);if(fromTop)document.getElementById('cnserv').scrollIntoView({behavior:'smooth'})});
 sec.addEventListener('keydown',e=>{const b=e.target.closest('.cn-pin');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel(b.dataset.k);document.getElementById('cnserv').scrollIntoView({behavior:'smooth'})}});
 sel(cs);
 })();
