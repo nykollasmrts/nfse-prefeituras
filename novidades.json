@@ -1,6 +1,41 @@
 {
-  "atualizado": "28/12/2026",
+  "atualizado": "29/12/2026",
   "itens": [
+    {
+      "cidade": "sao-paulo",
+      "setor": [
+        "geral",
+        "servicos"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-09",
+      "lei": "Portaria SF/SUREM nº 91, de 09/12/2026 (Secretaria Municipal da Fazenda de São Paulo), arts. 1º a 4º — prorrogação do ISS de novembro/2026 em notas do ambiente nacional com falha de validação",
+      "res": "A Prefeitura de São Paulo adiou o prazo de pagamento do ISS (o imposto municipal sobre serviços) de novembro/2026 de 10/12/2026 para 11/01/2027, mas só em um caso: notas de serviço emitidas no ambiente nacional (o sistema nacional da NFS-e, a nota fiscal de serviço eletrônica) enviadas por integração de sistema (web service) sem o \"desdobro municipal\", que é o complemento de três dígitos que São Paulo pede depois do código de serviço nacional. Sem esse complemento, o portal Fique em Dia não conseguia calcular o imposto nem gerar a guia (art. 1º, § 1º). O adiamento só vale se o atraso não foi culpa da empresa (art. 1º, § 2º). A empresa precisa substituir a nota no ambiente nacional, informando o desdobro de três dígitos da tabela da Secretaria da Fazenda (art. 2º); a Prefeitura aplica a data nova sozinha, mesmo para notas já substituídas, e o mês de referência do imposto não muda. Os outros prazos e declarações continuam iguais (art. 3º). Na prática: prestadores de serviço de São Paulo, de qualquer setor e regime que paga o ISS por guia própria (Lucro Presumido, Lucro Real e Simples acima do sublimite), que emitiram notas de novembro/2026 sem o desdobro devem substituir essas notas e pagar o ISS até 11/01/2027.",
+      "u": "https://legislacao.prefeitura.sp.gov.br/portaria-secretaria-municipal-da-fazenda-sf-91-de-9-de-dezembro-de-2026",
+      "f": "Catálogo de Legislação Municipal — Prefeitura de São Paulo",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "financeiro",
+        "bpo"
+      ],
+      "regime": [
+        "real",
+        "presumido"
+      ],
+      "d": "2026-11-27",
+      "lei": "Instrução Normativa BCB nº 790, de 26/11/2026 (Banco Central) — altera as INs BCB 426 e 428 a 433/2023 (Cosif) para registrar a CBS e o IBS da reforma tributária",
+      "res": "O Banco Central mudou o Cosif (o plano de contas que bancos, financeiras, corretoras e outras instituições reguladas pelo Banco Central são obrigados a usar na contabilidade) para receber os impostos novos da reforma tributária: a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS). Foram criadas contas para: tributos diferidos (imposto que será pago ou recuperado mais tarde) sobre bens e serviços; créditos de CBS e IBS a compensar; valores recebidos e a recolher; valores devidos e ainda não pagos; uma receita, uma despesa e contas de controle. Duas contas antigas de ativos fiscais diferidos foram excluídas. Entra em vigor em 01/01/2027 e vale para a contabilidade a partir do mês de janeiro/2027. Na prática: instituições financeiras e demais empresas reguladas pelo Banco Central devem ajustar o plano de contas e o sistema contábil antes do fechamento de janeiro/2027. Empresas de BPO financeiro e escritórios de contabilidade que atendem essas instituições também precisam conhecer as contas novas.",
+      "u": "https://atlaspublico.com.br/regulacao/dou/instrucao-normativa-bcb-n-790-de-26-de-novembro-de-2026-948285",
+      "f": "Atlas Público (reproduz o Diário Oficial da União)",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "setor": [
