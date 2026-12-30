@@ -1,6 +1,40 @@
 {
-  "atualizado": "29/12/2026",
+  "atualizado": "30/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-29",
+      "lei": "Ato Conjunto RFB/CGIBS nº 29, de 29/12/2026 (DOU extra de 29/12/2026) — alíquotas da CBS e do IBS para 2027 (LC 214/2025, arts. 344 e 347; Resolução do Senado 61/2026)",
+      "res": "A Receita Federal e o CGIBS (Comitê Gestor do IBS, o órgão que administra o imposto novo de estados e municípios) publicaram as alíquotas (os percentuais do imposto) que valem para 2027. A CBS (o imposto federal novo que substitui o PIS e a COFINS) fica em 10,4%: é a alíquota de referência de 10,5% aprovada pelo Senado, menos 0,1 ponto. O IBS (o imposto novo de estados e municípios) fica em 0,1%: 0,05% do estado e 0,05% do município. Alguns casos têm percentual próprio, já somando CBS e IBS: serviços financeiros 10,85% (ou 8,85% quando também há ISS); venda de lote de loteamento 3,65%; aluguel e arrendamento de imóvel 3,65%; incorporação imobiliária no regime especial 2,08% (ou 0,53%, conforme o caso); operações ligadas ao FGTS 1%. Nas vendas e serviços para o governo (órgãos públicos, autarquias e fundações) as alíquotas da CBS e do IBS têm um corte de 39,7%. Exemplo: um serviço de R$ 1.000 no regime normal leva R$ 104 de CBS e R$ 1 de IBS na nota. Lembrete: pelo acordo no STF, a cobrança de verdade começa em 01/03/2027; em janeiro e fevereiro esses valores aparecem na nota só como teste. Na prática: empresas do Lucro Presumido, do Lucro Real e do Simples híbrido, de todos os setores, devem configurar o sistema de notas com CBS de 10,4% e IBS de 0,05% + 0,05% para 2027; imobiliárias, loteadoras, incorporadoras, bancos, financeiras e quem vende para o governo devem usar os percentuais próprios acima.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-comite-gestor-do-ibs-fixam-aliquotas-de-cbs-e-ibs-115912",
+      "f": "Atlas Público (texto do DOU: in.gov.br, Ato Conjunto RFB/CGIBS nº 29/2026)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-29",
+      "lei": "Ato Conjunto RFB/CGIBS nº 28, de 29/12/2026 (DOU extra de 29/12/2026) — estende o Ato Conjunto RFB/CGIBS nº 5/2026 (Programa Nacional de Conformidade do IBS e da CBS) a 01/01 a 28/02/2027",
+      "res": "O Programa de Conformidade é a regra que evita multa para quem erra no preenchimento dos campos novos da CBS (o imposto federal novo que substitui o PIS e a COFINS) e do IBS (o imposto novo de estados e municípios) nas notas, desde que a empresa corrija o erro quando for avisada. Esse ato, da Receita Federal e do CGIBS (Comitê Gestor do IBS), faz o programa valer também de 01/01/2027 a 28/02/2027, os dois meses em que a cobrança da CBS e do IBS ficou adiada pelo acordo homologado no STF (ADIs 8053 e 8071). O prazo para corrigir os erros avisados pelo Fisco nesse período vai até 28/02/2027 (Ato Conjunto nº 5/2026, art. 2º, § 1º, III). Na prática: empresas do Lucro Presumido, do Lucro Real e do Simples híbrido, de todos os setores, que preencherem a CBS e o IBS de teste nas notas de janeiro e fevereiro/2027 não levam multa por erro, mas devem corrigir até 28/02/2027 o que o Fisco apontar.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-cgibs-aplicam-regras-do-programa-de-conformidade-115914",
+      "f": "Atlas Público (texto do DOU: in.gov.br, Ato Conjunto RFB/CGIBS nº 28/2026)",
+      "of": 0
+    },
     {
       "cidade": "sao-paulo",
       "setor": [
