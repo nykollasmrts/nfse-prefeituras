@@ -853,6 +853,164 @@ sel(cs);
 })();
 </script>
 
+<!-- ===================== CENÁRIOS TRIBUTÁRIOS POR SETOR E REGIME (perfis que não são o Grupo NB) ===================== -->
+<style>
+.cg-wrap{max-width:1080px}
+.cg-sec{margin:26px 0 8px}.cg-sec>h2{font-size:20px;padding-bottom:6px;border-bottom:2px solid var(--ok);color:var(--ok);margin-bottom:12px}
+.cg-int{color:var(--mute);margin:0 0 10px;max-width:75ch}
+.cg-flow{display:grid;grid-template-columns:1fr;gap:8px;max-width:760px}
+.cg-st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cg-st b.q{display:block;margin-bottom:4px}
+.cg-ar{color:var(--mute);text-align:center;font-size:20px;line-height:1}
+.cg-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cg-yes{border-left:5px solid var(--ok)}.cg-no{border-left:5px solid var(--no)}.cg-dep{border-left:5px solid var(--warn)}
+.cg-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.cg-c{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--warn);border-radius:14px;padding:12px 14px}
+.cg-c.v{border-top-color:var(--ok)}.cg-c.a{border-top-color:var(--nat)}
+.cg-c h3{font-size:16px;display:flex;gap:10px;align-items:center;margin:0 0 6px}
+.cg-ic{font-size:30px;display:inline-block;animation:cgBob 1.2s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.cg-ic{animation:none}}
+@keyframes cgBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.cg-c .cod{font:700 12px ui-monospace,monospace;background:var(--card2);border-radius:6px;padding:2px 6px}
+.cg-who{margin:6px 0;padding:6px 10px;border-radius:8px;background:var(--card2);font-size:14px}
+.cg-tx{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cg-tx span{font-size:13px;padding:3px 9px;border-radius:99px;border:1px solid var(--line)}
+.cg-tx .s{background:var(--ok);color:#111418;border-color:var(--ok)}.cg-tx .t{background:var(--warn);color:#111418;border-color:var(--warn)}
+.cg-c dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:14px;margin:6px 0}.cg-c dt{color:var(--mute)}.cg-c dd{margin:0}
+.cg-cid{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.cg-tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cg-tl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.cg-tl b{display:block;color:var(--hot)}
+.cg-tl p.lei,.cg-sec p.lei{font-size:13px;color:var(--mute);margin-top:4px}
+.cg-rt .rt-setor,.cg-rt .rt-i{display:block!important}
+@media(max-width:620px){.cg-2{grid-template-columns:1fr}.cg-c dl{grid-template-columns:1fr}}
+</style>
+<section class="band ficha hide" data-city="cenarios-setor" data-s="pro">
+ <div class="wrap cg-wrap">
+ <a class="back" href="#">← Todas as prefeituras</a>
+ <div class="fh"><h1 id="cg-h1">Cenários tributários</h1></div>
+ <p class="perfil-bar perfil-tag"></p>
+ <p class="sum" id="cg-sum"></p>
+ <div class="lfil pl" id="cg-fs" role="group" aria-label="Setor"></div>
+ <div class="lfil pl" id="cg-fr" role="group" aria-label="Regime"></div>
+ <div class="lfil pl" id="cg-fl" role="group" aria-label="Lado da nota"></div>
+
+ <div class="cg-sec"><h2>1. Como decidir quem paga o ISS</h2>
+  <p class="cg-int">O ISS incide sobre os serviços da lista da LC 116. A pergunta é <b>quem recolhe</b> (quem presta ou quem contrata) e <b>para qual cidade</b>. Siga os passos:</p>
+  <div class="cg-flow">
+   <div class="cg-st"><b class="q">1. Uma empresa contrata um serviço da lista da LC 116</b>O ISS é devido na cidade de quem presta, menos nos serviços que a lei manda pagar onde o serviço é feito (obra, limpeza, vigilância, mão de obra, eventos e outros do art. 3º).</div>
+   <div class="cg-ar">↓</div>
+   <div class="cg-st"><b class="q">2. O serviço está na lista de retenção obrigatória (LC 116, art. 6º, §2º, II)?</b>Exemplos: obra 7.02, reforma 7.05, entulho 7.09, vigilância 11.02, mão de obra 17.05, eventos 17.10.</div>
+   <div class="cg-2">
+    <div class="cg-st cg-yes"><b class="q">SIM → quem contrata (pessoa jurídica) retém o ISS</b>Em qualquer cidade. Paga a guia na cidade onde o serviço foi feito.</div>
+    <div class="cg-st cg-dep"><b class="q">NÃO → a lei da cidade nomeia quem contrata como substituto tributário?</b>Se sim, ele retém. Se não, <b>quem presta</b> recolhe o ISS.</div>
+   </div>
+  </div>
+  <p class="lei">Base legal: LC 116/2003, art. 3º (onde o ISS é devido) e art. 6º, caput e §2º, II (retenção obrigatória e substituição pela lei municipal). Simples Nacional: ISS retido com a alíquota da faixa do Simples (LC 123/2006, art. 21, §4º). MEI: ISS dentro do DAS-MEI (LC 123/2006, art. 18-A). <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" target="_blank" rel="noopener">LC 116 ↗</a> <a class="src of" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">LC 123 ↗</a></p>
+ </div>
+
+ <div class="cg-sec"><h2>2. A regra de retenção em cada prefeitura</h2>
+  <p class="cg-int">Escolha a cidade onde o serviço é feito ou onde fica quem contrata. A lei de cada cidade pode nomear substitutos tributários além da lista da LC 116.</p>
+  <div class="lfil pl" id="cg-fc" role="group" aria-label="Prefeitura"></div>
+  <div class="cg-cid" id="cg-cid"></div>
+ </div>
+
+ <div class="cg-sec"><h2 id="cg-h3">3. Serviços do setor</h2>
+  <p class="cg-int" id="cg-i3"></p>
+  <div class="cg-cards" id="cg-cards"></div>
+ </div>
+
+ <div class="cg-sec"><h2>4. O que muda com a Reforma Tributária</h2>
+  <p class="cg-int">O ISS, a retenção de ISS e a substituição tributária das prefeituras continuam até 2032. Aos poucos entram a CBS (federal, no lugar do PIS e da COFINS) e o IBS (estados e municípios, no lugar do ICMS e do ISS).</p>
+  <div class="cg-tl">
+   <div><b>Hoje (2026)</b>ISS retido ou pago por quem presta, como nos cartões acima. Retenção federal de 4,65% (PIS, COFINS e CSLL) e IR nos serviços da lista.<p class="lei">LC 116/2003 · Lei 10.833/2003, art. 30</p></div>
+   <div><b>01/01/2027</b>Acaba a retenção de PIS e COFINS nos pagamentos; fica a CSLL de 1%, além de IR, INSS e ISS. ⚠ A Receita ainda não disse como fica janeiro e fevereiro/2027, com a CBS adiada.<p class="lei">LC 214/2025, art. 509 · IN RFB 2.356/2026</p></div>
+   <div><b>01/03/2027</b>Começa a cobrança da CBS (10,4% em 2027) e do IBS de 0,1%. Em janeiro e fevereiro os valores aparecem na nota só como teste.<p class="lei">Acordo homologado no STF em 21/12/2026 (ADIs 8053 e 8071) · Ato Conjunto RFB/CGIBS 29/2026</p></div>
+   <div><b>2029 a 2032</b>O ISS cai ano a ano (10%, 20%, 30% e 40% menor) e o IBS sobe na mesma medida.<p class="lei">LC 116/2003, art. 8º-B · LC 214/2025, art. 508</p></div>
+   <div><b>2033</b>O ISS acaba, e com ele a retenção de ISS e a substituição tributária das prefeituras. Fica o IBS e a CBS, separados na hora do pagamento (split payment).<p class="lei">LC 214/2025, arts. 31 a 36 e 543</p></div>
+  </div>
+  <div class="cg-rt" id="cg-rt"></div>
+  <p style="margin-top:10px"><a href="#reforma">Mais detalhes, novidades e o checklist na aba Reforma Tributária →</a> · <a href="#notas">Como emitir cada nota no Guia de notas →</a></p>
+ </div>
+ <p class="note">Guia de estudo, não parecer jurídico. Confirme com a prefeitura e com o contador antes de deixar de reter.</p>
+ </div>
+</section>
+<script>
+(function(){
+ const SETN={servicos:'Serviços em geral',imoveis:'Imóveis e construção',comercio:'Comércio',industria:'Indústria',saude:'Saúde',educacao:'Educação',agro:'Agro',transporte:'Transporte',financeiro:'Financeiro e seguros',bpo:'BPO financeiro',tecnologia:'Tecnologia',turismo:'Hotelaria, bares e turismo',liberais:'Profissionais liberais',cooperativas:'Cooperativas'};
+ const REGN={'':'Todos os regimes',simples:'Simples Nacional',mei:'MEI',presumido:'Lucro Presumido',real:'Lucro Real'};
+ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const IC=it=>{const p=String(it).slice(0,2);return it==='17.05'?'👷':it==='17.06'?'📣':it==='17.19'?'🧮':it==='10.05'?'🏡':({'01':'💻','04':'🩺','05':'🐄','07':'🏗','08':'🎓','09':'🛏','10':'🤝','11':'🛡','12':'🎭','13':'📷','14':'🔧','15':'🏦','16':'🚌','17':'📋','20':'🚢','25':'🕊','26':'📦'})[p]||'🧰'};
+ const LOC={l:'Na cidade onde o serviço é feito (LC 116, art. 3º).',p:'Na cidade do estabelecimento de quem presta (LC 116, art. 3º, caput).',t:'No município do domicílio do cliente (LC 116, art. 3º, XXIV e XXV).'};
+ const sec=document.querySelector('[data-city="cenarios-setor"]');
+ let cs='servicos',cr='',lado='presta',cc='goiania';
+ try{cc=localStorage.getItem('nfse-cg-cidade')||cc;lado=localStorage.getItem('nfse-cg-lado')||lado}catch(e){}
+ const st=t=>/^\s*(não|sem)\b/i.test(t)?0:/confira|provável|em regra não|só se|depende/i.test(t)?2:1;
+ function itens(){
+  if(cs==='imoveis'){const v=new Set();return (window.__GN||[]).filter(x=>{if(!x.it||v.has(x.c))return false;v.add(x.c);return true})}
+  const G=window.__GS||{};return (G[cs]||G.servicos||{i:[]}).i;
+ }
+ function card(x){
+  const simp=cr==='simples'||cr==='mei',mei=cr==='mei';
+  let cor,who;
+  if(lado==='presta'){
+   if(mei){cor='a';who='Como MEI, o ISS já está no valor fixo do DAS-MEI e em regra o cliente <b>não retém ISS</b> (LC 123/2006, art. 18-A).'}
+   else if(x.r6){cor='v';who='<b>O cliente empresa retém o ISS</b> deste serviço em qualquer cidade (LC 116, art. 6º, §2º, II).'+(cr==='simples'?' Ele usa a alíquota da sua faixa do Simples, informada na nota (LC 123/2006, art. 21, §4º).':'')}
+   else{cor='';who='O cliente só retém o ISS se a lei da cidade dele o nomear substituto tributário. Se não, <b>sua empresa paga o ISS</b>.'}
+  }else{
+   if(x.r6){cor='v';who='<b>Sua empresa retém o ISS</b> em qualquer cidade e paga a guia onde o serviço foi feito (LC 116, art. 6º, §2º, II). Se quem presta for MEI, em regra não há ISS a reter (LC 123/2006, art. 18-A).'}
+   else{cor='';who='Sua empresa só retém o ISS se a lei da cidade a nomear substituta tributária (veja o item 2). Se não, <b>quem presta recolhe o ISS</b>.'}
+  }
+  const cut=lado==='presta'&&simp;
+  const ir=cut?0:st(x.ir||''),csl=cut?0:st(x.cs||''),inss=st(x.inss||'');
+  const ch=(n,v)=>`<span class="${v===1?'s':v===2?'t':''}">${n}: ${v===1?'retém':v===2?'depende':'não retém'}</span>`;
+  const issv=lado==='presta'&&mei?0:x.r6?1:2;
+  const simpN=lado==='toma'?' Se quem presta for do Simples Nacional ou MEI, não há retenção de IR nem de CSLL (IN RFB 2.356/2026, art. 22, XI).':'';
+  const irT=cut?'Não: o cliente não retém IR de quem é do Simples ou MEI (IN RFB 2.356/2026, art. 22, XI, e art. 23).':E(x.ir)+(ir?simpN:'');
+  const csT=cut?'Não: o cliente não retém CSLL nem PIS/COFINS de quem é do Simples ou MEI (IN RFB 2.356/2026, art. 22, XI).':E(x.cs);
+  const k=x.k||(cs==='cooperativas'?['coop']:(window.__GSK||{})[x.it]);
+  return `<article class="cg-c ${cor}"><h3><span class="cg-ic" aria-hidden="true">${IC(x.it)}</span><span><span class="cod">${E(x.c||x.it)}</span> ${E(x.n)}</span></h3>
+  <p class="ex" style="font-size:14px;color:var(--mute)">${E(x.ex||'')}</p>
+  <div class="cg-who">${who}</div>
+  <div class="cg-tx">${ch('ISS',issv)}${ch('IR',ir)}${ch('CSLL',csl)}${ch('INSS',inss)}</div>
+  <dl><dt>ISS é devido</dt><dd>${LOC[x.loc]||''}</dd><dt>IR na fonte</dt><dd>${irT}</dd><dt>CSLL (e PIS/COFINS até 2026)</dt><dd>${csT}</dd><dt>INSS</dt><dd>${E(x.inss)}</dd></dl>
+  ${window.__BL?window.__BL(x,{k:k}):''}</article>`;
+ }
+ function cidade(){
+  const C=window.__CIDS||{},S=window.__SRC||{};
+  document.getElementById('cg-fc').innerHTML='<span class="lbl">Prefeitura:</span>'+Object.entries(C).map(([k,v])=>`<button type="button" class="f" data-cc="${k}" aria-pressed="${k===cc}">${E(v.n)}</button>`).join('');
+  const v=C[cc];if(!v)return;
+  document.getElementById('cg-cid').innerHTML=`<h3>${E(v.n)}</h3><p><b>Substitutos e retenção:</b> ${E(v.ret)}</p><p><b>Sistema de notas:</b> ${E(v.sis)}</p><p><b>Prazos:</b> ${E(v.pz)}</p>${cs==='imoveis'?`<p><b>Obras:</b> ${E(v.obra)}</p>`:''}<div class="fts">${(v.fs||[]).map(f=>S[f]?`<a class="src ${S[f].of?'of':'sec'}" href="${E(S[f].u)}" target="_blank" rel="noopener">${E(S[f].f)} ↗</a>`:'').join('')}</div><p style="margin-top:6px"><a href="#${cc}">Abrir a ficha completa de ${E(v.n)} →</a></p>`;
+ }
+ function rt(){
+  const box=document.getElementById('cg-rt');box.innerHTML='';
+  const ss=cs==='geral'?'servicos':cs;
+  const a=cr&&document.querySelector('[data-city="reforma"] .rt-i[data-regime="'+cr+'"]');
+  const b=document.querySelector('[data-city="reforma"] .rt-setor[data-setor="'+ss+'"]');
+  [a,b].forEach(n=>{if(!n)return;const c=n.cloneNode(true);c.classList.remove('hide','lfh','meu');c.removeAttribute('id');c.style.marginTop='12px';box.append(c)});
+  if(!cr)box.insertAdjacentHTML('afterbegin','<p class="cg-int" style="margin-top:12px">Escolha o regime acima para ver o que muda no Simples Nacional, no MEI, no Lucro Presumido ou no Lucro Real.</p>');
+ }
+ function draw(){
+  const sn=SETN[cs]||cs,rn=cr?REGN[cr]:'';
+  document.getElementById('cg-h1').textContent='Cenários tributários: '+sn+(rn?' · '+rn:'');
+  document.getElementById('cg-sum').innerHTML=`Os serviços mais comuns em <b>${E(sn)}</b>, cada um com um bonequinho fazendo o trabalho: se o ISS incide, <b>quem paga</b> (quem contrata retém ou quem presta recolhe), as retenções federais (IR, CSLL e INSS) e <b>o que muda com a Reforma Tributária</b>${rn?' para quem é do <b>'+E(rn)+'</b>':''}. Cada regra traz a lei e o link.`;
+  document.getElementById('cg-fs').innerHTML='<span class="lbl">Setor:</span>'+Object.entries(SETN).map(([k,t])=>`<button type="button" class="f" data-cs="${k}" aria-pressed="${k===cs}">${E(t)}</button>`).join('');
+  document.getElementById('cg-fr').innerHTML='<span class="lbl">Regime da sua empresa:</span>'+Object.entries(REGN).map(([k,t])=>`<button type="button" class="f" data-cr="${k}" aria-pressed="${k===cr}">${E(t)}</button>`).join('');
+  document.getElementById('cg-fl').innerHTML='<span class="lbl">Sua empresa:</span>'+[['presta','Presta o serviço (emite a nota)'],['toma','Contrata o serviço (tomador)']].map(([k,t])=>`<button type="button" class="f" data-cl="${k}" aria-pressed="${k===lado}">${t}</button>`).join('');
+  document.getElementById('cg-h3').textContent='3. Serviços do setor '+sn;
+  document.getElementById('cg-i3').innerHTML=(lado==='presta'?'Do lado de quem <b>emite a nota</b>: o que o cliente empresa retém.':'Do lado de quem <b>contrata</b>: o que sua empresa precisa reter de quem presta.')+' Cor no topo do cartão: verde = quem contrata sempre retém o ISS · amarelo = depende de a cidade nomear substituto · azul = ISS dentro do DAS-MEI. Marcas: verde = retém, amarelo = depende do contrato, sem cor = não retém.';
+  document.getElementById('cg-cards').innerHTML=itens().map(card).join('')||'<p class="cg-int">Sem serviços cadastrados para este setor.</p>';
+  cidade();rt();
+ }
+ sec.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.cs!==undefined)cs=d.cs;else if(d.cr!==undefined)cr=d.cr;else if(d.cl!==undefined){lado=d.cl;try{localStorage.setItem('nfse-cg-lado',lado)}catch(err){}}else if(d.cc!==undefined){cc=d.cc;try{localStorage.setItem('nfse-cg-cidade',cc)}catch(err){}}else return;draw()});
+ window.__cenSetor=q=>{q=q||{};cs=q.s&&q.s!=='geral'&&SETN[q.s]?q.s:'servicos';cr=q.r||'';draw();
+  const a=document.querySelector('a.guia-btn[href="#cenarios"]');
+  if(a)a.textContent=q.t==='nb'?'🗺 Cenários tributários do Grupo NB: quem paga o ISS em cada serviço e prefeitura →':'🗺 Cenários tributários de '+(SETN[cs]||'')+(cr?' · '+REGN[cr]:'')+': quem paga o ISS e o que muda com a reforma →';
+ };
+ document.addEventListener('DOMContentLoaded',()=>window.__cenSetor(window.__PERFIL));
+})();
+</script>
+
 <section class="band ficha hide" data-city="notas" data-s="pro">
  <a class="back" href="#">← Todas as prefeituras</a>
  <div class="fh"><h1>Guia: como emitir cada nota</h1></div>
@@ -989,6 +1147,7 @@ const CIDS={
  'cacapava':{n:'Caçapava',sis:'Aceita o Emissor Nacional desde 18/12/2025 (cadastro oficial). Confirme se o sistema municipal ainda funciona.',ret:'No sistema nacional, Caçapava não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 10 · guia de ISS dia 15 (entrega dia 10)',fs:['cbn']},
  'senador-canedo':{n:'Senador Canedo',sis:'Emissor local no padrão nacional desde 01/01/2026 (não aceita o Emissor Nacional): um item de serviço por nota.',ret:'No sistema nacional, Senador Canedo não aparece com a retenção da LC 116 ativada. Confirme com a Prefeitura.',obra:'Não localizei norma local de obra. Valem as regras nacionais.',pz:'REST vence dia 10 · guia de ISS dia 10 (entrega dia 5)',fs:['sng','sbn']}
 };
+window.__CIDS=CIDS;window.__SRC=SRC;window.__GN=GN;
 /* Quadro de retenções de novembro/2026 (enviado pelo Nykollas): notas por cidade e código. */
 const NOV={};
 let gc='';try{gc=localStorage.getItem('nfse-guia-cidade')||''}catch(e){}
@@ -1190,6 +1349,7 @@ const REGT={
   'Para pagamentos a partir de <b>01/01/2027</b> acaba a retenção de PIS e COFINS (fica só a CSLL de 1%), e a CBS substitui o PIS e a COFINS (LC 214/2025, art. 509).'],f:[[RIR,'Regulamento do IR (Decreto 9.580/2018)',1],[L10833,'Lei 10.833/2003, art. 30',1]]}
 };
 const GSK={'07.10':['limp','cons'],'11.02':['vig'],'17.05':['mao'],'14.01':['man'],'17.02':['nao'],'17.06':['pub'],'01.01':['info'],'01.03':['nao'],'01.05':['info'],'01.06':['info'],'01.07':['info'],'01.08':['info'],'04.01':['prof'],'04.02':['prof'],'04.03':['nao'],'04.08':['prof'],'04.12':['prof'],'04.16':['prof'],'08.01':['prof','nao'],'08.02':['prof'],'17.24':['prof','nao'],'14.06':['nao'],'10.09':['com'],'16.01':['nao'],'16.02':['nao'],'14.05':['nao'],'07.12':['nao'],'07.16':['nao'],'05.01':['prof'],'07.01':['prof'],'26.01':['nao'],'11.01':['nao'],'10.01':['com'],'10.02':['com'],'17.20':['prof'],'09.01':['nao'],'09.02':['com','nao'],'17.10':['prof'],'17.11':['nao'],'17.14':['prof'],'17.19':['prof'],'17.01':['prof'],'17.16':['prof'],'17.09':['prof']};
+window.__GS=GS;window.__REGT=REGT;window.__GSK=GSK;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOC={l:'Na cidade onde o serviço é feito (LC 116, art. 3º).',p:'Na cidade do estabelecimento de quem presta o serviço (LC 116, art. 3º, caput).',t:'No município do domicílio do cliente (LC 116, art. 3º, XXIV e XXV).'};
 const sec=document.querySelector('[data-city="notas"]');
@@ -1562,7 +1722,7 @@ window.__guiaPerfil(window.__PERFIL);
   document.querySelectorAll('.rt-i[data-regime]').forEach(x=>x.classList.toggle('meu',!!r&&x.dataset.regime===r));
   const rb=document.querySelector('#rtsf [data-rs="'+(document.querySelector('.rt-setor[data-setor="'+s+'"]')?s:'')+'"]');
   if(rb)rb.click();else vr.st.s=s;
-  refreshAll();if(window.__perfilCapa)window.__perfilCapa();if(window.__guiaPerfil)window.__guiaPerfil(q);
+  refreshAll();if(window.__perfilCapa)window.__perfilCapa();if(window.__guiaPerfil)window.__guiaPerfil(q);if(window.__cenSetor)window.__cenSetor(q);
  };
  (async()=>{
   try{
@@ -1650,7 +1810,9 @@ window.__guiaPerfil(window.__PERFIL);
  }
 
  function route(){
-  const h=location.hash.slice(1);
+  let h=location.hash.slice(1);
+  const nbp=!!(window.__PERFIL&&window.__PERFIL.t==='nb');
+  if(h==='cenarios'&&!nbp)h='cenarios-setor';else if(h==='cenarios-setor'&&nbp)h='cenarios';
   const f=fichas.find(x=>x.dataset.city===h);
   const pf=h==='perfil'||(!f&&!window.__PERFIL);
   document.getElementById('perfil').classList.toggle('hide',!pf);
