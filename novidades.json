@@ -1,6 +1,91 @@
 {
-  "atualizado": "30/12/2026",
+  "atualizado": "31/12/2026",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "simples"
+      ],
+      "d": "2026-12-30",
+      "lei": "Resolução CGSN nº 200, de 28/12/2026 (DOU de 30/12/2026), art. 1º, §§ 1º e 2º — suspende de 01/01 a 28/02/2027 as regras da reforma tributária (IBS e CBS) no Simples Nacional",
+      "res": "O CGSN (Comitê Gestor do Simples Nacional, o órgão que faz as regras do Simples) adiou para 01/03/2027 quase todas as mudanças da reforma tributária no Simples, para seguir o acordo homologado no STF (Supremo Tribunal Federal) nas ADIs 8053 e 8071. Em janeiro e fevereiro/2027 o Simples continua sendo calculado com as tabelas e regras de 2026 (art. 1º). Ficam para março: o pagamento do IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) e da CBS (o imposto federal novo que substitui o PIS e a COFINS) e o uso de créditos desses impostos; o conceito mais amplo de faturamento (receita bruta); as tabelas novas da LC 214/2025; a mudança no período usado para somar o faturamento e a folha de salários dos últimos 12 meses; as regras novas de separar as receitas; e as mudanças de IPI, PIS e COFINS (art. 1º, § 1º). Os efeitos da escolha pelo \"Simples híbrido\" (pagar IBS e CBS por fora da guia única), feita de 01/09 a 30/10/2026, também começam só em 01/03/2027, mas a escolha não precisa ser refeita. Não foram adiados (art. 1º, § 2º): o fim do regime de caixa (desde 01/01/2027 o imposto é calculado sobre o que foi faturado no mês, mesmo que o cliente ainda não tenha pago; exemplo: nota de R$ 10.000 emitida em janeiro e paga em abril entra no faturamento de janeiro); a entrada no Simples pedida em 2026; e o sublimite único de R$ 3,6 milhões (o teto de faturamento para pagar ICMS e ISS dentro da guia do Simples). Na prática: empresas do Simples Nacional de todos os setores calculam o DAS (a guia do Simples) de janeiro e fevereiro/2027 como em 2026, mas quem usava o regime de caixa precisa passar a contar as vendas pela data da nota já em janeiro; quem escolheu o Simples híbrido só paga IBS e CBS por fora a partir de março.",
+      "u": "https://agenciagov.ebc.com.br/noticias/202612/simples-nacional-mudancas-na-tributacao-decorrentes-da-reforma-tributaria-ficam-para-marco-de-2027",
+      "f": "Agência Gov (Receita Federal); texto da resolução: Tax Prático",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "imoveis",
+        "financeiro",
+        "comercio",
+        "geral"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-30",
+      "lei": "Ato Conjunto RFB/CGIBS nº 30, de 30/12/2026 (DOU extra de 30/12/2026) — muda datas dos Atos Conjuntos nº 11, 21, 22 e 23/2026 e da inscrição de pessoa física no CNPJ para o adiamento da CBS e do IBS (reforma tributária)",
+      "res": "A Receita Federal e o CGIBS (Comitê Gestor do IBS, o órgão que administra o imposto novo de estados e municípios) trocaram datas de quatro regras da reforma para acompanhar o adiamento da cobrança da CBS (o imposto federal novo que substitui o PIS e a COFINS) e do IBS (o imposto novo de estados e municípios) para 01/03/2027, acordado no STF. Nos Atos Conjuntos nº 11 (valor de mercado de imóveis para o redutor de ajuste, o desconto no valor sobre o qual se paga o imposto na venda de imóvel), nº 21 (recálculo do imposto em incorporações e loteamentos), nº 22 (laudo para compra de carro sem imposto por pessoa com deficiência ou com TEA) e nº 23 (cálculo do imposto nos seguros), onde estava 31/12/2026 passa a ser 28/02/2027, e onde estava 01/01/2027 passa a ser 01/03/2027 (no Ato nº 11, menos o art. 8º, I, \"a\", e § 1º). Exemplo: vendas de imóveis feitas de 01/09/2026 a 28/02/2027 podem servir de comparação para achar o valor de mercado. A inscrição no CNPJ de pessoas físicas que passam a ser contribuintes da CBS e do IBS (como quem aluga vários imóveis) passa a ser obrigatória só em 01/03/2027. Vale desde a publicação, enquanto durar a decisão do STF. Na prática: incorporadoras, loteadoras, imobiliárias e donos de imóveis devem usar 28/02/2027 e 01/03/2027 como datas de corte do redutor de ajuste; seguradoras e revendas de veículos ganham dois meses; empresas do Lucro Presumido, do Lucro Real e do Simples híbrido seguem as regras novas só a partir de março.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-comite-gestor-ajustam-datas-do-ibs-e-da-cbs-ao-116256",
+      "f": "Atlas Público (texto do DOU: in.gov.br, Ato Conjunto RFB/CGIBS nº 30/2026)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "imoveis"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-30",
+      "lei": "Instrução Normativa RFB nº 2.349, de 10/11/2026 (DOU extra de 30/12/2026) — acaba com o fator de ajuste na regularização de obra de pessoa física; revoga o art. 28, § 7º, III, o art. 30, § 6º, III, e o art. 33 da IN RFB 2.021/2021",
+      "res": "Quem constrói ou reforma em nome próprio (pessoa física) precisa regularizar a obra na Receita Federal para pagar o INSS (a contribuição para a Previdência) da mão de obra e conseguir a certidão de regularidade da obra, pedida para averbar a construção no cartório. Até agora havia um \"fator de ajuste\", um cálculo que em certos casos diminuía o INSS a pagar. A Receita acabou com esse fator e revogou os trechos da IN RFB 2.021/2021 que tratavam dele (art. 28, § 7º, III; art. 30, § 6º, III; e art. 33). Vale a partir de 01/01/2027. Na prática: pessoas físicas donas de obra, e construtoras, engenheiros e despachantes que regularizam obras para elas, devem refazer a conta do INSS da obra sem o fator de ajuste nas regularizações feitas a partir de 01/01/2027.",
+      "u": "https://atlaspublico.com.br/noticias/receita-federal-extingue-fator-de-ajuste-na-regularizacao-116201",
+      "f": "Atlas Público (texto do DOU: in.gov.br, IN RFB nº 2.349/2026)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "comercio",
+        "industria"
+      ],
+      "regime": [
+        "presumido",
+        "real",
+        "simples"
+      ],
+      "d": "2026-12-30",
+      "lei": "Ato Conjunto RFB/CGIBS nº 32, de 30/12/2026 (DOU extra de 30/12/2026) — importador OEA paga a CBS e o IBS da importação depois da entrega dos bens (reforma tributária)",
+      "res": "Na importação, a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios) seriam pagos antes de a mercadoria ser liberada. Esse ato da Receita Federal e do CGIBS (Comitê Gestor do IBS) deixa o importador com certificação OEA (o selo de operador confiável do comércio exterior, no nível que permite isso) pagar depois: até o dia 20 do mês seguinte à entrega dos bens pelo armazém alfandegado (ou à liberação pela Receita, se vier antes). Exemplo: mercadoria entregue em 15/03/2027 → imposto até 20/04/2027. É preciso registrar a importação na DUIMP (a declaração única de importação) com o enquadramento próprio. Se atrasar, há juros e multa e a empresa perde o direito até regularizar. Vale de 01/01/2027 a 31/12/2027. Na prática: indústrias e comércios importadores com certificação OEA ganham prazo de caixa na CBS e no IBS da importação; quem não tem OEA continua pagando antes da liberação.",
+      "u": "https://atlaspublico.com.br/noticias/receita-e-cgibs-definem-regras-para-importador-oea-pagar-116253",
+      "f": "Atlas Público (texto do DOU: in.gov.br, Ato Conjunto RFB/CGIBS nº 32/2026)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "industria",
+        "comercio",
+        "financeiro"
+      ],
+      "regime": [
+        "real"
+      ],
+      "d": "2026-12-30",
+      "lei": "Instrução Normativa RFB nº 2.358, de 30/12/2026 (DOU extra de 30/12/2026) — altera as INs RFB 2.228/2024 (adicional da CSLL, imposto mínimo global) e 1.520/2014 (lucros no exterior), arts. 11-A e 30-A a 30-C",
+      "res": "Vale para empresas brasileiras do Lucro Real que têm empresas controladas ou coligadas (sócias) no exterior. A Receita Federal permitiu tirar do IRPJ (o imposto de renda da empresa) e da CSLL (a contribuição sobre o lucro) o \"imposto mínimo\" que a empresa do exterior pagou no país dela, na proporção da participação, com documentos que provem o pagamento e sem descontar duas vezes (IN 1.520/2014, arts. 30-A a 30-C). Também criou uma conta simplificada para o adicional da CSLL dos grandes grupos multinacionais: se a taxa efetiva de imposto no país for de 15% ou mais, o adicional fica zero (IN 2.228/2024, arts. 8º-A e 141-A, para anos a partir de 01/01/2027). Na prática: só interessa a grupos do Lucro Real com empresas fora do Brasil; quem não tem empresa no exterior não precisa fazer nada.",
+      "u": "https://atlaspublico.com.br/noticias/receita-federal-regulamenta-deducao-de-imposto-minimo-pago-116257",
+      "f": "Atlas Público (texto do DOU: in.gov.br, IN RFB nº 2.358/2026)",
+      "of": 0
+    },
     {
       "cidade": "todas",
       "setor": [
@@ -406,7 +491,7 @@
       ],
       "d": "2026-12-21",
       "lei": "Ato Conjunto RFB/CGIBS nº 21/2026 (recálculo da CBS e do IBS quando o redutor de ajuste foi estimado — LC 214/2025)",
-      "res": "Na venda de imóveis a partir de 2027, a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios) têm um desconto chamado \"redutor de ajuste\" (o custo do terreno e da obra é tirado do valor sobre o qual se paga o imposto). Às vezes a empresa ainda não sabe o valor exato no início das vendas: por exemplo, contrapartidas exigidas pela prefeitura que ainda não foram feitas, ou terreno pago com um percentual das vendas (permuta financeira). Nesses casos ela usa uma estimativa e depois refaz a conta. Quando a obra termina (habite-se ou documento parecido), o recálculo deve ser feito até o último dia útil do mês seguinte. No caso do terreno pago em percentual, há também um recálculo todo ano, em dezembro. Se a estimativa foi maior que o real, a diferença de imposto é paga até o último dia útil do mês seguinte (no recálculo anual, até o fim de janeiro); depois disso há multa e juros. Se foi menor, o valor pago a mais vira crédito ou pode ser devolvido. Os valores são corrigidos pela inflação (IPCA). Na prática: incorporadoras e loteadoras do Lucro Presumido, do Lucro Real e do Simples híbrido que usarem estimativa no redutor devem guardar a memória de cálculo e marcar na agenda o prazo do mês seguinte ao habite-se.",
+      "res": "Na venda de imóveis a partir de 2027, a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios) têm um desconto chamado \"redutor de ajuste\" (o custo do terreno e da obra é tirado do valor sobre o qual se paga o imposto). Às vezes a empresa ainda não sabe o valor exato no início das vendas: por exemplo, contrapartidas exigidas pela prefeitura que ainda não foram feitas, ou terreno pago com um percentual das vendas (permuta financeira). Nesses casos ela usa uma estimativa e depois refaz a conta. Quando a obra termina (habite-se ou documento parecido), o recálculo deve ser feito até o último dia útil do mês seguinte. No caso do terreno pago em percentual, há também um recálculo todo ano, em dezembro. Se a estimativa foi maior que o real, a diferença de imposto é paga até o último dia útil do mês seguinte (no recálculo anual, até o fim de janeiro); depois disso há multa e juros. Se foi menor, o valor pago a mais vira crédito ou pode ser devolvido. Os valores são corrigidos pela inflação (IPCA). Atenção: com o adiamento da CBS e do IBS, o Ato Conjunto RFB/CGIBS nº 30/2026 trocou neste ato 31/12/2026 por 28/02/2027 e 01/01/2027 por 01/03/2027. Na prática: incorporadoras e loteadoras do Lucro Presumido, do Lucro Real e do Simples híbrido que usarem estimativa no redutor devem guardar a memória de cálculo e marcar na agenda o prazo do mês seguinte ao habite-se.",
       "u": "https://atlaspublico.com.br/noticias/receita-e-comite-gestor-do-ibs-fixam-regras-de-recalculo-de-113580",
       "f": "Atlas Público",
       "of": 0
@@ -693,7 +778,7 @@
       ],
       "d": "2026-12-11",
       "lei": "Ato Conjunto RFB/CGIBS nº 11/2026 (redutor de ajuste do IBS/CBS sobre imóveis)",
-      "res": "Explica como descobrir o valor de mercado, em 31/12/2026, dos terrenos e imóveis que não tiverem um valor oficial no cadastro nacional de imóveis (Sinter). Esse valor serve para o \"redutor de ajuste\", um desconto no valor sobre o qual se paga o imposto novo (IBS/CBS) quando o imóvel for vendido a partir de 2027. Pode ser por laudo de avaliação de um profissional (norma NBR 14653) ou por outros valores, como o valor do IPTU, o valor do ITBI pago corrigido pela inflação ou o valor de referência do ITBI da prefeitura. A escolha é informada na primeira venda a partir de 01/01/2027, na nota fiscal de venda de imóvel (modelo 77), e não pode ser mudada depois. Em loteamento e incorporação, a primeira venda já fixa o desconto dos lotes e unidades que ainda não foram vendidos, dividido pela área ou pelo valor de cada um. Na prática: quem tem terrenos e imóveis para vender deve providenciar a avaliação antes da primeira venda de 2027 e guardar laudo e documentos até acabar o prazo em que o Fisco pode cobrar (em regra, 5 anos).",
+      "res": "Explica como descobrir o valor de mercado, em 31/12/2026, dos terrenos e imóveis que não tiverem um valor oficial no cadastro nacional de imóveis (Sinter). Esse valor serve para o \"redutor de ajuste\", um desconto no valor sobre o qual se paga o imposto novo (IBS/CBS) quando o imóvel for vendido a partir de 2027. Pode ser por laudo de avaliação de um profissional (norma NBR 14653) ou por outros valores, como o valor do IPTU, o valor do ITBI pago corrigido pela inflação ou o valor de referência do ITBI da prefeitura. A escolha é informada na primeira venda a partir de 01/01/2027, na nota fiscal de venda de imóvel (modelo 77), e não pode ser mudada depois. Em loteamento e incorporação, a primeira venda já fixa o desconto dos lotes e unidades que ainda não foram vendidos, dividido pela área ou pelo valor de cada um. Atenção: o Ato Conjunto RFB/CGIBS nº 30/2026 trocou neste ato as datas de 31/12/2026 por 28/02/2027 e de 01/01/2027 por 01/03/2027 (menos no art. 8º, I, \"a\", e § 1º), por causa do adiamento da CBS e do IBS. Na prática: quem tem terrenos e imóveis para vender deve providenciar a avaliação antes da primeira venda de 2027 e guardar laudo e documentos até acabar o prazo em que o Fisco pode cobrar (em regra, 5 anos).",
       "u": "https://atlaspublico.com.br/noticias/receita-e-cgibs-definem-como-estimar-e-comprovar-o-valor-de-109931",
       "f": "Atlas Público",
       "of": 0
