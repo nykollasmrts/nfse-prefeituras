@@ -1,5 +1,5 @@
 {
-  "atualizado": "31/12/2026",
+  "atualizado": "01/01/2027",
   "itens": [
     {
       "cidade": "todas",
@@ -842,6 +842,54 @@
       "res": "Entrou em funcionamento o novo modelo da nota fiscal de serviço nacional, que agora tem espaço para os impostos novos (IBS e CBS). O modelo antigo ainda funciona por um tempo, mas o recomendado é que todos os sistemas estejam prontos até 01/01/2027. Na prática: as notas recebidas podem chegar no modelo novo; o sistema usado para importar as notas de serviço recebidas precisa aceitar esse formato (falar com o fornecedor do sistema).",
       "u": "https://fenacon.org.br/reforma-tributaria/nfs-e-releases-1-2-e-3-da-nota-tecnica-009-entram-em-producao-em-08-de-dezembro/",
       "f": "Fenacon",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "mei"
+      ],
+      "d": "2026-12-23",
+      "lei": "Decreto nº 13.219, de 23/12/2026 (DOU extra de 23/12/2026) — salário mínimo de R$ 1.743,00 a partir de 01/01/2027; reflexo no DAS do MEI (LC 123/2006, art. 18-A, § 3º, V, e art. 18-F, III)",
+      "res": "O governo federal fixou o salário mínimo de 2027 em R$ 1.743,00 por mês (R$ 58,10 por dia), valendo desde 01/01/2027. Isso mexe na guia mensal do MEI (microempreendedor individual), o DAS (Documento de Arrecadação do Simples Nacional). A parte do INSS (a contribuição para a aposentadoria) do MEI é 5% do salário mínimo (LC 123/2006, art. 18-A, § 3º, V): passa a R$ 87,15. Para o MEI caminhoneiro é 12% (art. 18-F, III): R$ 209,16. Somam-se os valores fixos de sempre: R$ 1,00 de ICMS (imposto estadual, para comércio e indústria) e R$ 5,00 de ISS (imposto municipal, para serviços). Exemplo: MEI só de serviços paga cerca de R$ 92,15; só de comércio, R$ 88,15; comércio e serviços, R$ 93,15. Na prática: MEI de qualquer setor deve pagar o DAS de janeiro/2027 já com o valor novo, gerando a guia no PGMEI (o programa oficial da guia), que mostra o valor exato.",
+      "u": "https://atlaspublico.com.br/regulacao/dou/decreto-n-13-219-de-23-de-dezembro-de-2026-1067601",
+      "f": "Atlas Público (reprodução do DOU)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "comercio",
+        "industria",
+        "transporte"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-30",
+      "lei": "Ato Conjunto RFB/CGIBS nº 31, de 30/12/2026 (DOU extra de 30/12/2026), arts. 1º, 3º e 10 — volume de combustíveis convertido a 20 °C para calcular a CBS e o IBS (regime específico de combustíveis, Decreto 12.955/2026, arts. 259 a 267)",
+      "res": "Nos combustíveis, a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios) são cobrados por litro, e não por um percentual do preço. Como o líquido aumenta ou diminui de volume com o calor, a Receita Federal e o CGIBS (Comitê Gestor do IBS) mandaram usar sempre o volume corrigido para a temperatura de 20 °C (art. 3º: volume medido × um coeficiente de correção de tabela oficial). Vale para gasolina, diesel, biodiesel B100, etanol hidratado, querosene de aviação e outros vendidos em litros (art. 1º). O volume a 20 °C deve sair nas notas fiscais eletrônicas, e há regra para a diferença de volume por temperatura. Vale para fatos a partir de 01/01/2027 (art. 10), dentro do calendário da reforma tributária (cobrança efetiva a partir de 01/03/2027, pelo acordo no STF). Na prática: distribuidoras, postos, importadores e transportadoras de combustível, de qualquer regime, precisam ajustar sistemas e notas para informar o volume a 20 °C.",
+      "u": "https://cgibs.gov.br/upload/arquivos/202612/31111005-ato-conjunto-rfb-cgibs-31-30-12-261231-110524.pdf",
+      "f": "CGIBS — Comitê Gestor do IBS",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "comercio",
+        "transporte"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-30",
+      "lei": "Ato Conjunto RFB/CGIBS nº 33, de 30/12/2026 (DOU extra de 30/12/2026) — Correios e empresas de courier recolhem a CBS e o IBS das compras internacionais por remessa (Decreto 12.955/2026, art. 175, § 3º; reforma tributária)",
+      "res": "Nas compras do exterior que chegam por remessa internacional (encomendas pelos Correios ou por empresas de entrega expressa, o \"courier\"), quem recebe paga a CBS (o imposto federal novo que substitui o PIS e a COFINS) e o IBS (o imposto novo de estados e municípios) à própria empresa de entrega. Pela regra da Receita Federal e do CGIBS (Comitê Gestor do IBS), essa empresa recolhe o imposto em nome dela, com o CNPJ dela, identificando cada remessa e cada destinatário. Ela também tem de dar ao cliente um comprovante com a CBS e o IBS separados dos outros valores cobrados. Na prática: lojas e empresas de qualquer regime que importam mercadorias por remessa devem guardar esse comprovante da CBS e do IBS; empresas postais e de courier precisam ajustar a cobrança e os registros.",
+      "u": "https://institutoaduaneiro.com.br/aduana-360/2026-12-31/",
+      "f": "Instituto Aduaneiro (IPDA) — Aduana 360 de 31/12/2026",
       "of": 0
     }
   ]
