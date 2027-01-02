@@ -1,6 +1,89 @@
 {
-  "atualizado": "01/01/2027",
+  "atualizado": "02/01/2027",
   "itens": [
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-30",
+      "lei": "Instrução Normativa RFB nº 2.359, de 30/12/2026 (DOU extra de 30/12/2026), art. 1º — muda o art. 147 da IN RFB 2.356/2026: a regra nova de retenção de IR e CSLL só começa em 01/03/2027 (efeito do acordo no STF sobre a reforma tributária, ADIs 8053 e 8071)",
+      "res": "Retenção é quando a empresa que contrata um serviço desconta parte do imposto do prestador e paga direto à Receita Federal. A regra nova que junta a retenção do IR (Imposto de Renda) e da CSLL (Contribuição Social sobre o Lucro) numa norma só, a IN RFB 2.356/2026, ia começar em 01/01/2027. A Receita mudou a data para 01/03/2027, junto com o adiamento da CBS (o imposto federal novo que substitui o PIS e a COFINS) decidido no STF (Supremo Tribunal Federal). Como a norma antiga, a IN SRF 459/2004 (a que manda reter 4,65% de PIS, COFINS e CSLL juntos), só é revogada pela IN 2.356, ela continua valendo até 28/02/2027. As alíquotas de IR (1% e 1,5%) são as mesmas nas duas regras. A Receita ainda não publicou orientação específica sobre a retenção de PIS e COFINS em janeiro e fevereiro. Exemplo: uma nota de limpeza paga em 15/01/2027 segue a regra antiga, não a IN 2.356. Na prática: empresas de todos os setores e regimes que contratam serviços (limpeza, vigilância, manutenção, locação de mão de obra, serviços profissionais, BPO financeiro) devem manter no contas a pagar a regra antiga até 28/02/2027 e confirmar com o contador se retêm os 4,65%; a regra nova de IR e CSLL vale para pagamentos a partir de 01/03/2027.",
+      "u": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.359-de-30-de-dezembro-de-2026-753415409",
+      "f": "Diário Oficial da União (via Atlas Público)",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "geral"
+      ],
+      "regime": [
+        "presumido",
+        "real"
+      ],
+      "d": "2026-12-31",
+      "lei": "Instrução Normativa RFB nº 2.360, de 30/12/2026 (DOU extra de 31/12/2026) — altera a IN RFB 2.305/2025 (corte linear de benefícios fiscais da LC 224/2025 e LC 239/2026), inclui o art. 15-A (Lucro Presumido no 1º trimestre de 2027) e revoga a IN RFB 2.307/2026",
+      "res": "A lei cortou em parte os benefícios fiscais federais (isenções, alíquotas reduzidas, créditos) e aumentou o lucro presumido (o percentual da receita que a lei considera lucro para calcular o imposto). A Receita reescreveu as regras desse corte. Em resumo: quem tinha isenção ou alíquota zero passa a pagar 20% da alíquota normal (art. 7º); quem tinha alíquota reduzida paga 80% da reduzida mais 20% da normal (art. 8º); créditos só podem ser usados até 80% do valor (art. 10); os percentuais de presunção do Lucro Presumido sobem 20% (arts. 13 a 15; exemplo: 32% vira 38,4%). No 1º trimestre de 2027 (art. 15-A): no IRPJ (Imposto de Renda da empresa) o acréscimo de 20% vale para o trimestre inteiro; na CSLL (Contribuição Social sobre o Lucro), o acréscimo é de 10% sobre a receita de janeiro e fevereiro e de 20% sobre a de março. Ficam fora do corte, entre outros, o Simples Nacional, o MEI, o Prouni, entidades filantrópicas e a Zona Franca de Manaus (art. 16 e Anexo Único). A IN RFB 2.307/2026 foi revogada. Vale desde 01/01/2027; para tributos que só podem subir 90 dias depois da lei, desde 01/03/2027. Na prática: empresas do Lucro Presumido de todos os setores devem calcular o IRPJ e a CSLL do 1º trimestre de 2027 com esses percentuais; empresas do Lucro Real e do Presumido que usam benefício fiscal federal devem revisar quanto do benefício continua.",
+      "u": "https://www.in.gov.br/web/dou/-/instrucao-normativa-rfb-n-2.360-de-30-de-dezembro-de-2026-753682761",
+      "f": "Diário Oficial da União (via Atlas Público)",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "transporte",
+        "turismo",
+        "industria",
+        "comercio",
+        "servicos"
+      ],
+      "regime": [
+        "todos"
+      ],
+      "d": "2026-12-18",
+      "lei": "Lei Complementar nº 242, de 18/12/2026 (DOU extra de 18/12/2026), art. 3º — altera a LC 214/2025 (reforma tributária: IBS e CBS), arts. 10-A, 12, 80, 170, 170-A, 283, 284 e 287; vigência em 01/01/2027 (art. 8º)",
+      "res": "Lei nova que muda regras da reforma tributária para dois setores. Aviação: a passagem aérea paga a alíquota de IBS (o imposto novo de estados e municípios que vai substituir o ICMS e o ISS) e de CBS (o imposto federal novo que substitui o PIS e a COFINS) do dia em que o bilhete foi emitido, mesmo se a viagem for remarcada (art. 10-A); em viagem internacional de ida e volta vendida junta, o imposto é calculado sobre metade do valor (art. 12, § 8º); a redução de alíquota vale para toda a malha doméstica da companhia, e quem compra passagem com redução não pode abater o imposto (art. 287); a lei define transporte aéreo regional (art. 284). Reciclagem: a venda de resíduos sólidos e os serviços de coleta, triagem, transporte e logística reversa feitos por catadores e coletores incentivados têm o imposto adiado para a etapa seguinte (diferimento, art. 170-A); o crédito presumido (abatimento automático) de quem compra esses resíduos passa a ser de 9,5% de CBS a partir de 2027 e de 1,7% de IBS em 2029, subindo até 17% em 2033 (art. 170, § 2º). A lei também tira da receita do Simples Nacional e do IR o dinheiro de fomento cultural (Pronac, FNC, audiovisual) recebido para projetos (art. 2º). Na prática: companhias aéreas, agências de turismo e hotéis que atendem tripulações devem ajustar o cálculo do IBS e da CBS; indústrias e comércios que compram material reciclado ganham crédito maior; produtoras culturais de todos os regimes não somam o fomento ao faturamento.",
+      "u": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp242.htm",
+      "f": "Planalto",
+      "of": 1
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "financeiro",
+        "tecnologia"
+      ],
+      "regime": [
+        "real",
+        "presumido"
+      ],
+      "d": "2026-12-16",
+      "lei": "Lei nº 15.588, de 15/12/2026 (DOU de 16/12/2026) — cria a CIDE-Digital, aumenta a CSLL das instituições financeiras (Lei 7.689/1988, art. 3º) e cria IR de 5% sobre LCI, LCA, CRI, CRA e LIG",
+      "res": "Lei federal sancionada sem vetos. Bancos e instituições financeiras: a CSLL (Contribuição Social sobre o Lucro) sobe de 20% para 25% a partir de 01/04/2027 (Lei 7.689/1988, art. 3º). Investimentos: os rendimentos de pessoas físicas em LCI, LCA, CRI, CRA e LIG (títulos que eram isentos de Imposto de Renda) passam a ter IR de 5% retido na fonte a partir de 01/01/2027; os títulos comprados até 31/12/2026 continuam isentos. Grandes empresas digitais: é criada a CIDE-Digital, de 5% sobre a receita com publicidade digital, plataformas de intermediação e uso de dados de usuários no Brasil, só para grupos com receita mundial de pelo menos 750 milhões de euros e receita de pelo menos R$ 100 milhões com esses serviços no país (pode cair até 1,25% para quem emprega muito no Brasil), cobrada a partir de 01/04/2027. Na prática: bancos e financeiras (em geral do Lucro Real) recalculam a CSLL a partir de abril/2027; corretoras e distribuidoras ajustam a retenção de IR nesses títulos novos; grandes plataformas digitais se preparam para a CIDE. Pequenas empresas de tecnologia, do Simples ou do Presumido, não são atingidas pela CIDE-Digital.",
+      "u": "https://rotadajurisprudencia.com.br/2026/12/sancionada-sem-vetos-lei-no-15-588-2026-institui-a-cide-digital-eleva-a-csll-dos-bancos-e-tributa-investimentos/",
+      "f": "Rota da Jurisprudência (texto da lei no Senado: legis.senado.leg.br/norma/44661902)",
+      "of": 0
+    },
+    {
+      "cidade": "todas",
+      "setor": [
+        "financeiro"
+      ],
+      "regime": [
+        "real",
+        "presumido"
+      ],
+      "d": "2026-12-16",
+      "lei": "Ato Conjunto RFB/CGIBS nº 14, de 14/12/2026 — fatores de redução e margens presumidas da CBS e do IBS na importação de serviços financeiros (Decreto 12.955/2026, art. 328; LC 227/2026, art. 11, V; reforma tributária)",
+      "res": "Quando uma empresa no Brasil contrata um serviço financeiro de alguém do exterior e o ganho do estrangeiro vem embutido na operação (a \"margem\", como nos juros), a reforma tributária cobra CBS (o imposto federal novo que substitui o PIS e a COFINS) e IBS (o imposto novo de estados e municípios) só sobre uma parte presumida do valor. A Receita e o CGIBS (Comitê Gestor do IBS) fixaram essa parte: crédito e títulos, 15% do valor; arrendamento mercantil (leasing financeiro), 65%; securitização e factoring, 40%; seguros, 42%; previdência privada e seguro de vida com sobrevivência, 21%; capitalização, 37%. Exemplo: em R$ 100 mil de juros pagos a um banco de fora, o imposto é calculado sobre R$ 15 mil. Vale para fatos a partir de 01/01/2027, com a cobrança da CBS e do IBS adiada para 01/03/2027 pelo acordo no STF. Na prática: bancos, seguradoras, empresas de leasing e factoring e empresas do Lucro Real e do Presumido que tomam empréstimo ou seguro no exterior devem usar esses percentuais no cálculo da CBS e do IBS da importação.",
+      "u": "https://www.cgibs.gov.br/upload/arquivos/202612/16081726-ato-conjunto-rfb-cgibs-14.pdf",
+      "f": "CGIBS",
+      "of": 1
+    },
     {
       "cidade": "todas",
       "setor": [
@@ -699,8 +782,8 @@
         "todos"
       ],
       "d": "2026-12-16",
-      "lei": "Instrução Normativa RFB nº 2.356/2026 (retenção de IR e CSLL na fonte; revoga a IN SRF 459/2004)",
-      "res": "Retenção é quando, ao pagar um serviço, a empresa que contrata desconta parte do imposto do prestador e paga direto à Receita. A Receita juntou numa regra só como reter o Imposto de Renda (IR) e a CSLL, valendo para pagamentos a partir de 01/01/2027. Entre empresas: IR de 1% em limpeza, conservação, manutenção, segurança, vigilância e locação de mão de obra; IR de 1,5% em serviços profissionais, corretagem, comissões e publicidade; e CSLL de 1% sobre o valor da nota. Se o valor a reter der até R$ 10, não precisa reter. O valor retido é pago por guia (DARF) até o dia 20 do mês seguinte (antes, se não for dia útil) e informado na EFD-Reinf (a declaração mensal das retenções). A regra antiga (IN 459/2004) deixa de valer, junto com o fim da retenção de PIS e COFINS em 2027 (LC 214). Na prática: quem contrata serviços deve ajustar o sistema de contas a pagar para os pagamentos de janeiro em diante.",
+      "lei": "Instrução Normativa RFB nº 2.356/2026 (retenção de IR e CSLL na fonte; revoga a IN SRF 459/2004 a partir de 01/03/2027, data dada pela IN RFB 2.359/2026)",
+      "res": "Retenção é quando, ao pagar um serviço, a empresa que contrata desconta parte do imposto do prestador e paga direto à Receita. A Receita juntou numa regra só como reter o Imposto de Renda (IR) e a CSLL, valendo para pagamentos a partir de 01/03/2027 (a data era 01/01/2027 e foi mudada pela IN RFB 2.359/2026). Entre empresas: IR de 1% em limpeza, conservação, manutenção, segurança, vigilância e locação de mão de obra; IR de 1,5% em serviços profissionais, corretagem, comissões e publicidade; e CSLL de 1% sobre o valor da nota. Se o valor a reter der até R$ 10, não precisa reter. O valor retido é pago por guia (DARF) até o dia 20 do mês seguinte (antes, se não for dia útil) e informado na EFD-Reinf (a declaração mensal das retenções). A regra antiga (IN SRF 459/2004) continua até 28/02/2027 e deixa de valer quando a nova começa. Na prática: quem contrata serviços deve ajustar o sistema de contas a pagar para os pagamentos de março/2027 em diante.",
       "u": "https://atlaspublico.com.br/noticias/receita-federal-publica-regras-de-retencao-de-ir-e-csll-a-112255",
       "f": "Atlas Público",
       "of": 0
@@ -793,7 +876,7 @@
       ],
       "d": "2026-12-10",
       "lei": "LC 214/2025, art. 509 (altera Lei 10.833, art. 30)",
-      "res": "A partir de 01/01/2027 (conta a data do pagamento), quem paga uma nota de serviço não desconta mais PIS e COFINS do prestador. Continua só o desconto de 1% de CSLL; as outras retenções (IR, INSS e ISS) seguem como hoje. Na prática: nota paga em janeiro/2027, mesmo que emitida em dezembro, já não tem retenção de PIS e COFINS.",
+      "res": "A partir de 01/01/2027 (conta a data do pagamento), quem paga uma nota de serviço não desconta mais PIS e COFINS do prestador. Continua só o desconto de 1% de CSLL; as outras retenções (IR, INSS e ISS) seguem como hoje. Na prática: nota paga em janeiro/2027, mesmo que emitida em dezembro, já não tem retenção de PIS e COFINS. Atualização: com o adiamento da CBS para 01/03/2027 (acordo no STF), a Receita adiou para 01/03/2027 a regra nova de retenção (IN RFB 2.359/2026), e a IN SRF 459/2004, que manda reter 4,65%, só deixa de valer nessa data; a Receita não publicou orientação específica sobre PIS e COFINS em janeiro e fevereiro, então confirme com o contador.",
       "u": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
       "f": "Planalto",
       "of": 1
